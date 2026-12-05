@@ -215,7 +215,7 @@
   <h3 id="change-detection-with-pipes">
     <a href="#change-detection-with-pipes" class="docs-anchor" tabindex="-1" aria-label="Link to Change detection with pipes">使用管道进行变更检测</a>
   </h3>
-  <p>By default, all pipes are considered <code>pure</code>, which means that they only execute when a primitive input value (such as a <code>字符串</code>, <code>数字</code>, <code>布尔值</code>, or <code>符号</code>) or an object reference (such as <code>数组</code>, <code>对象</code>, <code>函数</code>, or <code>日期</code>) is changed. Pure pipes offer a performance advantage because Angular can avoid calling the transformation function if the passed value has not changed.</p>
+  <p>默认情况下，所有管道都被视为 ，这意味着它们仅在原始输入值（如 、 、 、或 ）或对象引用（如 、 、 、或 ）发生变化时执行。纯管道具有性能优势，因为如果传入的值未发生变化，Angular 可以避免调用转换函数。</p>
 <p>因此，这意味着除非整个对象或数组引用被替换为不同的实例，否则不会检测到对对象属性或数组条目的修改。如果你想要这种级别的变更检测，请参阅 <a href="#detecting-change-within-arrays-or-objects">检测数组或对象内部的更改</a>。</p>
 
   <h2 id="creating-custom-pipes">

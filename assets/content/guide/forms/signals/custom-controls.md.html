@@ -20,7 +20,7 @@
 <p>Signal Forms 可与任何实现了特定接口的组件配合使用。<strong>控件接口</strong> 定义了允许你的组件与表单系统通信的属性和 signal。当你的组件实现这些接口之一时，<code>[formField]</code> 指令会自动将你的控件连接到表单状态、验证和数据绑定。</p>
 
   <h2 id="creating-a-basic-custom-control">
-    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">Creating a basic custom control</a>
+    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">创建基本的自定义控件</a>
   </h2>
   <p>我们从最小实现开始，按需添加功能。</p>
 
@@ -58,7 +58,7 @@
 
     <ol class="docs-ordered-list">
       <li>实现 <a href="/api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> 接口，使 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令能将其识别为表单控件</li>
-<li>Provide a <code>checked</code> model signal</li>
+<li>提供 model signal</li>
 
     </ol>
     <div class="docs-code">
@@ -85,7 +85,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="using-your-custom-control">
-    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Using your custom control">Using your custom control</a>
+    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Using your custom control">使用自定义控件</a>
   </h3>
   <p>创建控件后，只要为它添加 <a href="/api/forms/signals/FormField"><code>FormField</code></a> 指令，就可以在任何原本使用内置输入控件的地方使用它：</p>
 <div class="docs-code">
@@ -133,12 +133,12 @@
 <p><code>[formField]</code> 指令对自定义控件和内置输入的工作方式完全相同。Signal Forms 对它们一视同仁——校验会运行、状态会更新，数据绑定会自动生效。</p>
 
   <h2 id="understanding-control-interfaces">
-    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">Understanding control interfaces</a>
+    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding control interfaces">理解控件接口</a>
   </h2>
   <p>既然你已经了解了自定义控件的实际应用，让我们探索它们如何与 Signal 表单集成。</p>
 
   <h3 id="control-interfaces">
-    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">Control interfaces</a>
+    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="Link to Control interfaces">控件接口</a>
   </h3>
   <p>你创建的 <code>BasicInput</code> 和 <code>BasicToggle</code> 组件实现了特定的控件接口，这些接口告诉 Signal Forms 如何与它们交互。</p>
 
@@ -229,15 +229,15 @@
 </tr>
 <tr>
 <td><code>valid</code></td>
-<td>Whether the field is valid</td>
+<td>字段是否有效</td>
 </tr>
 <tr>
 <td><code>invalid</code></td>
-<td>Whether the field has validation errors</td>
+<td>字段是否存在校验错误</td>
 </tr>
 <tr>
 <td><code>pending</code></td>
-<td>Whether async validation is in progress</td>
+<td>异步校验是否正在进行</td>
 </tr>
 
       </tbody>
@@ -261,7 +261,7 @@
       <tbody>
         <tr>
 <td><code>disabled</code></td>
-<td>Whether the field is disabled</td>
+<td>字段是否被禁用</td>
 </tr>
 <tr>
 <td><code>disabledReasons</code></td>
@@ -273,7 +273,7 @@
 </tr>
 <tr>
 <td><code>hidden</code></td>
-<td>Whether the field is hidden from view</td>
+<td>字段是否从视图中隐藏</td>
 </tr>
 
       </tbody>
@@ -302,7 +302,7 @@
       <tbody>
         <tr>
 <td><code>required</code></td>
-<td>Whether the field is required</td>
+<td>字段是否必填</td>
 </tr>
 <tr>
 <td><code>min</code></td>
@@ -351,7 +351,7 @@
       </tbody>
     </table>
   </div>
-  <p>The "<a href="#adding-state-signals">添加状态信号</a>" section below shows how to implement these properties in your controls.</p>
+  <p>The "<a href="#adding-state-signals">添加状态信号</a>" 小节展示了如何在你的控件中实现这些属性。</p>
 
   <h3 id="how-the-formfield-directive-works">
     <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="Link to How the FormField directive works">FormField 指令如何工作</a>
@@ -393,7 +393,7 @@
 <p>当你绑定 <code>[formField]=&quot;userForm.username&quot;</code> 时，FormField 指令会：</p>
 
     <ol class="docs-ordered-list">
-      <li>Detects your control implements <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
+      <li>检测你的控件是否实现了 <a href="/api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
 <li>在内部访问 <code>userForm.username().value()</code> 并将其绑定到你的控件的 <code>value</code> 模型信号</li>
 <li>将表单状态信号（<a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<code>errors()</code> 等）绑定到你的控件的可选输入信号</li>
 <li>更新通过信号响应式自动发生</li>
@@ -537,7 +537,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="validation-integration">
-    <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">Validation integration</a>
+    <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">验证集成</a>
   </h2>
   <p>控件只显示校验状态，不执行校验。校验发生在表单 schema 中——你的控件会从 FormField 指令接收 <code>invalid()</code> 和 <code>errors()</code> signal 并显示它们（如上面的 StatefulInput 示例所示）。</p>
 <p>FormField 指令还会传递诸如 <code>required</code>、<code>min</code>、<code>max</code>、<code>minLength</code>、<code>maxLength</code> 和 <code>pattern</code> 等校验约束值。你的控件可以使用这些来增强 UI：</p>

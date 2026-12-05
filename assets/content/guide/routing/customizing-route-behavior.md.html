@@ -317,7 +317,7 @@
   </div><p>如果你没有提供自定义的 <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a>，或你的自定义策略继承自 <a href="/api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>，那么现在当路由处于非活动状态时，其注入器将被销毁。</p>
 
   <h4 id="cleanup-with-a-custom-routereusestrategy">
-    <a href="#cleanup-with-a-custom-routereusestrategy" class="docs-anchor" tabindex="-1" aria-label="Link to Cleanup with a custom RouteReuseStrategy">Cleanup with a custom <code>RouteReuseStrategy</code></a>
+    <a href="#cleanup-with-a-custom-routereusestrategy" class="docs-anchor" tabindex="-1" aria-label="Link to Cleanup with a custom RouteReuseStrategy">使用自定义……进行清理                                </a>
   </h4>
   <p>如果你的应用使用了自定义的 <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> <em>并且</em>该策略未继承 <a href="/api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>，则必须实现 <code>shouldDestroyInjector</code>，以告知路由器哪些路由应销毁其注入器：</p>
 <div class="docs-code">
@@ -535,7 +535,7 @@
 <p>路由器在路由匹配阶段、路径匹配发生之前评估自定义匹配器。当匹配器返回成功匹配时，它还可以从 URL 中提取参数，使其像标准路由参数一样对激活的组件可用。</p>
 
   <h3 id="creating-a-custom-matcher">
-    <a href="#creating-a-custom-matcher" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom matcher">Creating a custom matcher</a>
+    <a href="#creating-a-custom-matcher" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a custom matcher">创建自定义匹配器</a>
   </h3>
   <p>自定义匹配器是一个函数，接收 URL 片段并返回包含已消费片段和参数的匹配结果，或返回 null 表示不匹配。匹配器函数在 Angular 计算路由的 path 属性之前运行：</p>
 <div class="docs-code">

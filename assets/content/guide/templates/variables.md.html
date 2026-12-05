@@ -209,7 +209,7 @@
     <a href="#template-variable-scope" class="docs-anchor" tabindex="-1" aria-label="Link to Template variable scope">模板变量作用域</a>
   </h3>
   <p>就像 JavaScript 或 TypeScript 代码中的变量一样，模板变量的作用域限于声明它们的模板。</p>
-<p>Similarly, <a href="guide/directives/structural-directives">结构型指令</a> or <code>&lt;ng-template&gt;</code> declarations create a new nested template scope, much like JavaScript's control flow statements like <code>if</code> and <code>for</code> create new lexical scopes. You cannot access template variables within one of these structural directives from outside of its boundaries.</p>
+<p>Similarly, <a href="guide/directives/structural-directives">结构型指令</a> 或声明会创建新的嵌套模板作用域，很像 JavaScript 的和等控制流语句会创建新的词法作用域。你无法从这些结构型指令之一的边界之外访问其内部的模板变量。</p>
 <p>
       <div class="docs-alert docs-alert-helpful">
         <p><strong>有用提示：</strong>在模板中只定义变量一次，以便运行时值保持可预测。</p>

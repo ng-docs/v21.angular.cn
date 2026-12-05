@@ -21,10 +21,7 @@
     <a href="#changedetectionstrategy" class="docs-anchor" tabindex="-1" aria-label="Link to ChangeDetectionStrategy">ChangeDetectionStrategy</a>
   </h2>
   <p><code>@Component</code> 装饰器接受一个 <code>changeDetection</code> 选项，该选项控制组件的<strong>变更检测模式</strong>。有两种变更检测模式选项。</p>
-<p><strong><a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>/<code>--read-only</code></strong> is, unsurprisingly, the default strategy. In this mode,
-Angular checks whether the component's DOM needs an update whenever any activity may have occurred
-application-wide. Activities that trigger this checking include user interaction, network response,
-timers, and more.</p>
+<p><strong><a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>/<code>--read-only</code></strong> 是默认策略，这并不令人意外。在此模式下，只要应用范围内可能发生了任何活动，Angular 都会检查组件的 DOM 是否需要更新。触发此检查的活动包括用户交互、网络响应、计时器等。</p>
 <p><strong><code>ChangeDetectionStrategy.OnPush</code></strong> 是一种可选模式，可减少 Angular 需要执行的检查量。在此模式下，框架仅在以下情况检查组件的 DOM 是否需要更新：</p>
 
   <ul class="docs-list">

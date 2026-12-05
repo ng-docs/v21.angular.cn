@@ -38,14 +38,14 @@
   </ul>
   
   <h2 id="diagnostic-warning-cases">
-    <a href="#diagnostic-warning-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Diagnostic warning cases">Diagnostic warning cases</a>
+    <a href="#diagnostic-warning-cases" class="docs-anchor" tabindex="-1" aria-label="Link to Diagnostic warning cases">诊断警告案例</a>
   </h2>
   <p>此诊断会标记以下问题模式：</p>
 
   <h3 id="immediate-with-prefetch-triggers">
-    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to immediate with prefetch triggers"><code>immediate</code> with prefetch triggers</a>
+    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to immediate with prefetch triggers">                       配合预取触发器</a>
   </h3>
-  <p><strong>Bad — prefetch never runs</strong></p>
+  <p><strong>错误示例 — 预取从不执行</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -71,7 +71,7 @@
   <h3 id="prefetch-timer-not-earlier-than-main-timer">
     <a href="#prefetch-timer-not-earlier-than-main-timer" class="docs-anchor" tabindex="-1" aria-label="Link to Prefetch timer not earlier than main timer">预取计时器不早于主计时器</a>
   </h3>
-  <p><strong>Bad — prefetch is later than main</strong></p>
+  <p><strong>错误做法——预取晚于主资源</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -82,7 +82,7 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p><strong>Bad — equal timing provides no benefit</strong></p>
+  </div><p><strong>错误做法——相同的时间设置毫无益处</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -108,7 +108,7 @@
   <h3 id="identical-prefetch-and-main-triggers">
     <a href="#identical-prefetch-and-main-triggers" class="docs-anchor" tabindex="-1" aria-label="Link to Identical prefetch and main triggers">相同的预取与主触发器</a>
   </h3>
-  <p><strong>Bad — identical viewport trigger</strong></p>
+  <p><strong>错误做法——视口触发器完全相同</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -119,7 +119,7 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p><strong>Bad — identical interaction target</strong></p>
+  </div><p><strong>错误做法——交互目标完全相同</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

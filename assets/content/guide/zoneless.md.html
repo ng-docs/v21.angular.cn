@@ -31,10 +31,10 @@
   <p>Zoneless 在 Angular v21+ 中是默认选项，因此你无需执行任何操作来启用它。你应确认任何地方都没有使用 <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> 来覆盖默认配置。</p>
 <p>如果你使用的是 Angular v20，请在引导时添加 <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> 以启用无 Zone 变更检测：</p>
 <div class="docs-code" header="standalone bootstrap">
-    <div class="docs-code-header"><h3>standalone bootstrap</h3></div>
+    <div class="docs-code-header"><h3>独立启动引导</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp, {providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]});</span></span></code></pre>
   </div><div class="docs-code" header="NgModule bootstrap">
-    <div class="docs-code-header"><h3>NgModule bootstrap</h3></div>
+    <div class="docs-code-header"><h3>NgModule 引导</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bootstrapModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppModule);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -70,9 +70,7 @@
     <a href="#onpush-compatible-components" class="docs-anchor" tabindex="-1" aria-label="Link to OnPush-compatible components">兼容 <code>OnPush</code> 的组件</a>
   </h3>
   <p>确保组件正在使用上述正确的通知机制的一种方法是使用 <a href="/best-practices/skipping-subtrees#using-onpush">ChangeDetectionStrategy.OnPush</a>。</p>
-<p>The <code>OnPush</code> change detection strategy is not required, but it is a recommended step towards zoneless compatibility for application components. It is not always possible for library components to use <a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>.
-When a library component is a host for user-components which might use <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>/<code>--read-only</code>, it cannot use <code>OnPush</code> because that would prevent the child component from being refreshed if it is not <code>OnPush</code> compatible and relies on ZoneJS to trigger change detection. Components can use the <code>--read-only</code> strategy as long as they notify Angular when change detection needs to run (calling <code>markForCheck</code>, using signals, <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>, etc.).
-Being a host for a user component means using an API such as <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> and not just hosting a portion of a template from a user component (i.e. content projection or using a template ref input).</p>
+<p>变更检测策略并非必需，但它是使应用组件兼容无 Zone 模式的推荐步骤。库组件并不总能使用 <a href="/api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>。当库组件作为用户组件的宿主时，这些用户组件可能使用 <a href="/api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>/，它不能使用，因为如果子组件不兼容并依赖 ZoneJS 触发变更检测，那将阻止该子组件被刷新。只要组件在需要运行变更检测时通知 Angular（调用、使用 signal， <a href="/api/common/AsyncPipe"><code>AsyncPipe</code></a>等）。作为用户组件的宿主意味着要使用诸如 <a href="/api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> 而不只是托管来自用户组件的一部分模板（即内容投影或使用模板引用输入）。</p>
 
   <h3 id="remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable">
     <a href="#remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable" class="docs-anchor" tabindex="-1" aria-label="Link to Remove NgZone.onMicrotaskEmpty, NgZone.onUnstable, NgZone.isStable, or NgZone.onStable">移除 <code>NgZone.onMicrotaskEmpty</code>、<code>NgZone.onUnstable</code>、<code>NgZone.isStable</code> 或 <code>NgZone.onStable</code></a>

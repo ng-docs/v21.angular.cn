@@ -91,7 +91,7 @@ Angular 目前有三种执行此操作的模式，具体取决于 <a href="refer
   <p>三种类型检查模式对内嵌视图的处理方式不同。
 请考虑以下范例。</p>
 <div class="docs-code" header="User interface">
-    <div class="docs-code-header"><h3>User interface</h3></div>
+    <div class="docs-code-header"><h3>用户界面</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -230,9 +230,7 @@ Angular 目前有三种执行此操作的模式，具体取决于 <a href="refer
   </div><p>在这里，在对 <code>AppComponent</code> 的模板进行类型检查期间，<code>[user]="selectedUser"</code> 绑定对应于 <code>UserDetailComponent.user</code> 输入。
 因此，Angular 将 <code>selectedUser</code> 属性（Property）赋值给 <code>UserDetailComponent.user</code>，如果它们的类型不兼容，这将导致错误。
 TypeScript 根据其类型体系检查赋值，并遵循诸如 <code>strictNullChecks</code> 之类的标志，因为它们是在应用中配置的。</p>
-<p>Avoid run-time type errors by providing more specific in-template type requirements to the template type checker.
-Make the input type requirements for your own directives as specific as possible by providing template-guard functions in the directive definition.
-See <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a> in this guide.</p>
+<p>通过向模板类型检查器提供更具体的模板内类型要求来避免运行时类型错误。通过在指令定义中提供模板守卫函数，使你自己的指令的 input 类型要求尽可能具体。请参阅 <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a> 在本指南中。</p>
 
   <h3 id="strict-null-checks">
     <a href="#strict-null-checks" class="docs-anchor" tabindex="-1" aria-label="Link to Strict null checks">严格的 Null 检查</a>
@@ -280,10 +278,7 @@ See <a href="/guide/directives/structural-directives#improving-template-type-che
   <h3 id="advice-for-library-authors">
     <a href="#advice-for-library-authors" class="docs-anchor" tabindex="-1" aria-label="Link to Advice for library authors">给库作者的建议</a>
   </h3>
-  <p>As a library author, you can take several measures to provide an optimal experience for your users.
-First, enabling <code>strictNullChecks</code> and including <code>null</code> in an input's type, as appropriate, communicates to your consumers whether they can provide a nullable value or not.
-Additionally, it is possible to provide type hints that are specific to the template type checker.
-See <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a>, and <a href="#input-setter-coercion">输入 setter 强制转换</a>.</p>
+  <p>作为库作者，你可以采取多种措施为用户提供最佳体验。首先，酌情启用 并在 input 的类型中包含 ，可以向使用者传达他们是否可以提供可为空的值。此外，还可以提供特定于模板类型检查器的类型提示。请参阅 <a href="/guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">改进自定义指令的模板类型检查</a>, and <a href="#input-setter-coercion">输入 setter 强制转换</a>.</p>
 
   <h2 id="input-setter-coercion">
     <a href="#input-setter-coercion" class="docs-anchor" tabindex="-1" aria-label="Link to Input setter coercion">输入 setter 强制转换</a>

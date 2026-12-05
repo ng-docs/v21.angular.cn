@@ -111,7 +111,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>也可以使用组件的构造函数将服务注入到组件中：</p>
 <div class="docs-code" header="hero-list.ts (constructor signature)">
-    <div class="docs-code-header"><h3>hero-list.ts (constructor signature)</h3></div>
+    <div class="docs-code-header"><h3>hero-list.ts（构造函数签名）</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(private heroService: HeroService)</span></span></code></pre>
   </div><p><a href="/api/core/inject"><code>inject</code></a> 方法既可用于类也可用于函数，而构造函数方法自然只能用于类的构造函数。不过，在两种情况下，你只能在有效的<a href="guide/di/dependency-injection-context">注入上下文</a>中注入依赖，通常是在组件构造或初始化期间。</p>
 

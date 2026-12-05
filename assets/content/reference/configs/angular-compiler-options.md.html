@@ -120,9 +120,7 @@
   </div>
   <p>默认值为 <code>'full'</code>。</p>
 <p>对于大多数应用来说，<code>'full'</code> 是正确的编译模式。</p>
-<p>Use <code>'partial'</code> for independently published libraries, such as npm packages.
-<code>'partial'</code> compilations output a stable, intermediate format which better supports usage by applications built at different Angular versions from the library.
-Libraries built at "HEAD" alongside their applications and using the same version of Angular such as in a mono-repository can use <code>'EEEE, MMMM d, y, h:mm:ss a zzzz'</code> since there is no risk of version skew.</p>
+<p>对于独立发布的库（如 npm 包），请使用。编译会输出稳定的中间格式，能更好地支持与库使用不同 Angular 版本构建的应用。与其应用一同基于 "HEAD" 构建且使用相同 Angular 版本的库（例如在单一代码仓库中）可以使用，因为不存在版本偏差的风险。</p>
 
   <h3 id="disableexpressionlowering">
     <a href="#disableexpressionlowering" class="docs-anchor" tabindex="-1" aria-label="Link to disableExpressionLowering"><code>disableExpressionLowering</code></a>
@@ -190,8 +188,7 @@ Libraries built at "HEAD" alongside their applications and using the same versio
   <h3 id="fulltemplatetypecheck">
     <a href="#fulltemplatetypecheck" class="docs-anchor" tabindex="-1" aria-label="Link to fullTemplateTypeCheck"><code>fullTemplateTypeCheck</code></a>
   </h3>
-  <p>When <code>true</code>, the recommended value, enables the binding expression validation phase of the template compiler. This phase uses TypeScript to verify binding expressions.
-For more information, see <a href="tools/cli/template-typecheck">模板类型检查</a>.</p>
+  <p>当设置为（推荐值）时，会启用模板编译器的绑定表达式验证阶段。该阶段使用 TypeScript 验证绑定表达式。更多信息，参见 <a href="tools/cli/template-typecheck">模板类型检查</a>.</p>
 <p>默认为 <code>false</code>，但是当你使用 Angular CLI 命令 <code>ng new --strict</code> 时，它在新项目的配置中被设置为 <code>true</code>。</p>
 <p>
       <div class="docs-alert docs-alert-important">

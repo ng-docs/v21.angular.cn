@@ -175,7 +175,7 @@
   <h2 id="errors">
     <a href="#errors" class="docs-anchor" tabindex="-1" aria-label="Link to Errors">错误</a>
   </h2>
-  <p>There are several hydration related errors you may encounter ranging from node mismatches to cases when the <code>ngSkipHydration</code> was used on an invalid host node. The most common error case that may occur is due to direct DOM manipulation using native APIs that results in hydration being unable to find or match the expected DOM tree structure on the client that was rendered by the server. The other case you may encounter this type of error was mentioned in the <a href="#valid-html-structure">有效的 HTML 结构</a> section earlier. So, make sure the HTML in your templates is using valid structure, and you'll avoid that error case.</p>
+  <p>你可能会遇到几种与水合相关的错误，从节点不匹配到在无效宿主节点上使用的情况。最常见的错误情况是由于使用原生 API 直接操作 DOM，导致水合无法在客户端找到或匹配服务端渲染的预期 DOM 树结构。你可能遇到此类错误的另一种情况已在 <a href="#valid-html-structure">有效的 HTML 结构</a> 前面的小节。因此，请确保模板中的 HTML 使用有效的结构，这样就能避免该错误情况。</p>
 <p>有关水合相关错误的完整参考，请访问<a href="/errors">错误参考指南</a>。</p>
 
   <h2 id="how-to-skip-hydration-for-particular-components">
@@ -208,7 +208,7 @@
   <p>应用稳定性是水合过程的重要组成部分。水合和任何水合后处理仅在应用报告稳定性后才会发生。有许多方法可以延迟稳定性。示例包括设置超时和间隔、未求解的 Promise 和待处理的微任务。在这些情况下，你可能会遇到<a href="errors/NG0506">应用保持不稳定</a>错误，这表明你的应用在 10 秒后仍未达到稳定状态。如果你发现你的应用没有立即水合，请查看是什么影响了应用稳定性，并进行重构以避免造成这些延迟。</p>
 
   <h3 id="debugging-application-stability">
-    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">Debugging Application Stability</a>
+    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">调试应用稳定性</a>
   </h3>
   <p><a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> 实用工具可帮助查明应用为何无法稳定下来。当使用 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 时，此工具在开发模式下默认提供。你也可以手动将其添加到应用提供者中，以便用于生产构建或在不使用 hydration 的 SSR 场景中。如果应用稳定所需时间超过预期，该特性会向控制台记录信息。</p>
 <div class="docs-code">

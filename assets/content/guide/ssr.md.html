@@ -420,7 +420,7 @@
 
 <p>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> The above tokens will be <code>null</code> in the following scenarios:<ul class="docs-list">
+        <p><strong>IMPORTANT:</strong> 上述令牌将用于以下场景：<ul class="docs-list">
   <li>当应用在浏览器中渲染时（客户端渲染）。</li>
   <li>要配置此项，请按以下方式更新您的 <code>angular.json</code> 文件：</li>
   <li>在开发期间的路由提取过程中（在请求时）。</li>
@@ -524,7 +524,7 @@
   </div><p>仅当认证头<strong>不会</strong>影响响应内容时才启用（例如用于分析 API 的公共 token）。</p>
 
   <h3 id="perrequest-overrides">
-    <a href="#perrequest-overrides" class="docs-anchor" tabindex="-1" aria-label="Link to Per‑request overrides">Per‑request overrides</a>
+    <a href="#perrequest-overrides" class="docs-anchor" tabindex="-1" aria-label="Link to Per‑request overrides">按请求覆盖</a>
   </h3>
   <p>你可以使用 <code>transferCache</code> 请求选项覆盖特定请求的缓存行为。</p>
 <div class="docs-code">
@@ -533,7 +533,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/profile'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: {includeHeaders: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'CustomHeader'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]}});</span></span></code></pre>
   </div>
   <h3 id="disabling-caching">
-    <a href="#disabling-caching" class="docs-anchor" tabindex="-1" aria-label="Link to Disabling caching">Disabling caching</a>
+    <a href="#disabling-caching" class="docs-anchor" tabindex="-1" aria-label="Link to Disabling caching">禁用缓存</a>
   </h3>
   <p>你可以全局或单独禁用从服务器发送的请求的 HTTP 缓存。</p>
 
@@ -597,7 +597,7 @@
   <h3 id="nodejs">
     <a href="#nodejs" class="docs-anchor" tabindex="-1" aria-label="Link to Node.js">Node.js</a>
   </h3>
-  <p>The <code>@angular/ssr/node</code> extends <code>@angular/ssr</code> specifically for Node.js environments. It provides APIs that make it easier to implement server-side rendering within your Node.js application. For a complete list of functions and usage examples, refer to the <a href="api/ssr/node/AngularNodeAppEngine"><code>@angular/ssr/node</code> API 参考</a> API reference.</p>
+  <p>专门为 Node.js 环境进行了扩展。它提供的 API 可以更轻松地在 Node.js 应用中实现服务端渲染。有关完整的函数列表和用法示例，请参阅 <a href="api/ssr/node/AngularNodeAppEngine"><code>@angular/ssr/node</code> API 参考</a> API 参考。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// server.ts</span></span>
@@ -632,7 +632,7 @@
   <h3 id="non-nodejs">
     <a href="#non-nodejs" class="docs-anchor" tabindex="-1" aria-label="Link to Non-Node.js">Non-Node.js</a>
   </h3>
-  <p>The <code>@angular/ssr</code> provides essential APIs for server-side rendering your Angular application on platforms other than Node.js. It leverages the standard <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>已收到包含主体的完整响应。</code></a> objects from the Web API, enabling you to integrate Angular SSR into various server environments. For detailed information and examples, refer to the <a href="api/ssr/AngularAppEngine"><code>@angular/ssr</code> API 参考</a>.</p>
+  <p>提供了在 Node.js 之外的平台上对 Angular 应用进行服务端渲染所需的基本 API。它利用了标准的 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>已收到包含主体的完整响应。</code></a> Web API 中的 对象，使你能够将 Angular SSR 集成到各种服务器环境。有关详细信息和示例，请参阅 <a href="api/ssr/AngularAppEngine"><code>@angular/ssr</code> API 参考</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// server.ts</span></span>

@@ -258,14 +258,14 @@
     <p>验证在交互字段的每次值变化时运行。隐藏和禁用字段不运行验证——它们的验证规则会被跳过，直到字段再次变为可交互。</p>
 
   <h3 id="validation-timing">
-    <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Validation timing">Validation timing</a>
+    <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="Link to Validation timing">验证时机</a>
   </h3>
   <p>验证规则按以下顺序执行：</p>
 
     <ol class="docs-ordered-list">
       <li><strong>同步验证</strong> - 值变化时运行所有同步验证规则</li>
 <li><strong>异步校验</strong> - 异步校验规则仅在所有同步校验规则通过后才运行</li>
-<li><strong>字段状态更新</strong> - The <code>valid()</code>, <code>invalid()</code>, <code>errors()</code>, and <code>pending()</code> signals update</li>
+<li><strong>字段状态更新</strong> - 、 、 、和 信号会更新</li>
 
     </ol>
     <p>同步校验规则（如 <code>required()</code>、<code>email()</code>）会立即完成。异步校验规则（如 <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a>）可能需要一些时间，并在执行期间将 <code>pending()</code> 信号设置为 <code>true</code>。</p>
@@ -328,11 +328,11 @@
       </thead>
       <tbody>
         <tr>
-<td>Value is <code>null</code></td>
+<td>值为                  </td>
 <td><code>null</code>,</td>
 </tr>
 <tr>
-<td>Value is an empty string</td>
+<td>值为空字符串</td>
 <td><code>&#39;&#39;</code></td>
 </tr>
 
@@ -556,7 +556,7 @@
   </div>
   
   <h2 id="validation-of-array-items">
-    <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="Link to Validation of array items">Validation of array items</a>
+    <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="Link to Validation of array items">数组项的校验</a>
   </h2>
   <p>表单可以包含嵌套对象数组（例如订单项列表）。要对数组中的每一项应用校验规则，请在 schema 函数内使用 <a href="/api/forms/signals/applyEach"><code>applyEach()</code></a>。<a href="/api/forms/signals/applyEach"><code>applyEach()</code></a> 会遍历数组路径，并为每一项提供一个路径，你可以在该路径上像顶层字段一样应用校验器。</p>
 <div class="docs-code">
@@ -632,7 +632,7 @@ NOTE: This section covers the errors that validation rules produce. For displayi
   <p>内置校验规则会自动设置 <code>kind</code> 属性。<code>message</code> 属性是可选的——你可以通过校验规则选项提供自定义消息。</p>
 
   <h3 id="custom-error-messages">
-    <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="Link to Custom error messages">Custom error messages</a>
+    <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="Link to Custom error messages">自定义错误消息</a>
   </h3>
   <p>所有内置校验规则都接受 <code>message</code> 选项以自定义错误文本：</p>
 <div class="docs-code">
@@ -702,7 +702,7 @@ NOTE: This section covers the errors that validation rules produce. For displayi
   <p>虽然内置验证规则处理常见情况，但你常常需要为业务规则、复杂格式或领域特定约束编写自定义验证逻辑。</p>
 
   <h3 id="using-validate">
-    <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">Using validate()</a>
+    <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="Link to Using validate()">使用 validate()</a>
   </h3>
   <p><a href="/api/forms/signals/validate"><code>validate()</code></a> 函数用于创建自定义校验规则。它接收一个可访问字段上下文的校验函数，并返回：</p>
 
@@ -718,11 +718,11 @@ NOTE: This section covers the errors that validation rules produce. For displayi
       <tbody>
         <tr>
 <td>错误对象</td>
-<td>Value is invalid</td>
+<td>值无效</td>
 </tr>
 <tr>
 <td><code>null</code> or <code>undefined</code></td>
-<td>Value is valid</td>
+<td>值有效</td>
 </tr>
 
       </tbody>
@@ -821,7 +821,7 @@ NOTE: This section covers the errors that validation rules produce. For displayi
 <p>校验失败时返回带有 <code>kind</code> 和 <code>message</code> 的错误对象。校验通过时返回 <code>null</code> 或 <code>undefined</code>。</p>
 
   <h3 id="using-validatetree">
-    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree()">Using validateTree()</a>
+    <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree()">使用 validateTree()</a>
   </h3>
   <p><a href="/api/forms/signals/validateTree"><code>validateTree()</code></a> 函数创建自定义验证规则，可针对多个字段，或为整个子树提供复杂的验证逻辑。</p>
 <div class="docs-code">
@@ -965,7 +965,7 @@ NOTE: This section covers the errors that validation rules produce. For displayi
   <p>异步验证处理需要外部数据源的验证，例如在服务器上检查用户名是否可用或针对 API 进行验证。</p>
 
   <h3 id="using-validatehttp">
-    <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateHttp()">Using validateHttp()</a>
+    <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateHttp()">使用 validateHttp()</a>
   </h3>
   <p><a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 函数执行基于 HTTP 的验证：</p>
 <div class="docs-code">
@@ -1013,7 +1013,7 @@ NOTE: This section covers the errors that validation rules produce. For displayi
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> validation rule:</p>
+  </div><p>The <a href="/api/forms/signals/validateHttp"><code>validateHttp()</code></a> 验证规则：</p>
 
     <ol class="docs-ordered-list">
       <li>调用由 <code>request</code> 函数返回的 URL 或请求</li>

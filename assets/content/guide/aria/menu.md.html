@@ -718,8 +718,8 @@
   <ul class="docs-list">
     <li>构建站点导航（改用导航地标）</li>
 <li>创建表单选择框（请使用 <a href="guide/aria/select">Select</a> 组件）</li>
-<li>Switching between content panels (use <a href="guide/aria/tabs">选项卡</a>)</li>
-<li>Showing collapsible content (use <a href="guide/aria/accordion">Accordion</a>)</li>
+<li>在内容面板之间切换（使用 <a href="guide/aria/tabs">选项卡</a>)</li>
+<li>显示可折叠内容（使用 <a href="guide/aria/accordion">Accordion</a>)</li>
 
   </ul>
   
@@ -734,7 +734,7 @@
 <li><strong>复选框和单选按钮</strong> - 切换与选择菜单项</li>
 <li><strong>禁用项</strong> - 具有焦点管理的软禁用或硬禁用状态</li>
 <li><strong>自动关闭行为</strong> - 可选择在选中后关闭</li>
-<li><strong>RTL 支持</strong> - Right-to-left language navigation</li>
+<li><strong>RTL 支持</strong> - 从右到左语言导航</li>
 
   </ul>
   
@@ -1415,7 +1415,7 @@
     </div><p>当用户选择项或按 Escape 时，菜单自动关闭。</p>
 
   <h3 id="context-menu">
-    <a href="#context-menu" class="docs-anchor" tabindex="-1" aria-label="Link to Context menu">Context menu</a>
+    <a href="#context-menu" class="docs-anchor" tabindex="-1" aria-label="Link to Context menu">上下文菜单</a>
   </h3>
   <p>当用户右键单击元素时，上下文菜单会出现在光标位置。</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/menu/src/menu-context/app/app.ts" preview="true" hidecode="true">
@@ -2072,7 +2072,7 @@
     </div><p>独立菜单非常适合始终可见的操作列表或导航。</p>
 
   <h3 id="disabled-menu-items">
-    <a href="#disabled-menu-items" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled menu items">Disabled menu items</a>
+    <a href="#disabled-menu-items" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled menu items">禁用的菜单项</a>
   </h3>
   <p>使用 <code>disabled</code> 输入禁用特定菜单项。使用 <code>softDisabled</code> 控制聚焦行为。</p>
 <div class="docs-tab-group" style="display: none;">
@@ -2901,7 +2901,7 @@
 <td><code>value</code></td>
 <td><code>any</code></td>
 <td>—</td>
-<td><strong>Required.</strong> Value for this item</td>
+<td><strong>Required.</strong> 此项的值</td>
 </tr>
 <tr>
 <td><code>disabled</code></td>
@@ -2949,7 +2949,7 @@
 <tr>
 <td><code>expanded</code></td>
 <td><code>Signal&lt;boolean&gt;</code></td>
-<td>Whether the submenu is expanded</td>
+<td>子菜单是否已展开</td>
 </tr>
 <tr>
 <td><code>hasPopup</code></td>
@@ -2991,7 +2991,7 @@
 <td><code>menu</code></td>
 <td><a href="/api/aria/menu/Menu"><code>Menu</code></a></td>
 <td>—</td>
-<td><strong>Required.</strong> The menu to trigger</td>
+<td><strong>Required.</strong> 要触发的菜单</td>
 </tr>
 <tr>
 <td><code>disabled</code></td>
@@ -3028,7 +3028,7 @@
         <tr>
 <td><code>expanded</code></td>
 <td><code>Signal&lt;boolean&gt;</code></td>
-<td>Whether the menu is currently open</td>
+<td>菜单当前是否打开</td>
 </tr>
 <tr>
 <td><code>hasPopup</code></td>
@@ -3068,7 +3068,7 @@
 <tr>
 <td><code>toggle</code></td>
 <td>none</td>
-<td>Toggles the menu open/closed</td>
+<td>切换菜单的打开/关闭</td>
 </tr>
 
       </tbody>
