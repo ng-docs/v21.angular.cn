@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    宽泛的类别，涵盖应用程序需要的任何值、函数或功能。服务通常是一个具有明确且定义良好用途的类。组件是可与依赖注入（DI）一起使用的一种类。</p>
+    </header>
+    <p>服务是一个宽泛的类别，涵盖应用程序需要的任何值、函数或功能。服务通常是一个具有明确且定义良好用途的类。组件是可与依赖注入（DI）一起使用的一种类。</p>
 <p>Angular distinguishes components from services to improve modularity and reusability.
 By separating a component's view-related features from other types of processing, you can keep your component classes lean and efficient.</p>
 <p>Ideally, your component's responsibility is to enable the user experience and nothing more.
@@ -26,7 +27,7 @@ Angular helps you follow these principles by making it easy to organize your app
   </h2>
   <p>这是一个将日志记录到浏览器控制台的服务类的范例：</p>
 <div class="docs-code" header="logger.service.ts (class)">
-    <div class="docs-code-header"><h3>src/app/logger.service.ts (类)</h3></div>
+    <div class="docs-code-header"><h3>logger.service.ts (class)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Logger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">msg</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(msg);</span></span>
@@ -42,7 +43,7 @@ Angular helps you follow these principles by making it easy to organize your app
 例如，这里有一个依赖于 <code>Logger</code> 服务的 <code>HeroService</code>，它还使用 <code>BackendService</code> 来获取英雄。
 该服务反过来可能依赖于 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 服务从服务器异步获取英雄：</p>
 <div class="docs-code" header="hero.service.ts">
-    <div class="docs-code-header"><h3>src/app/hero.service.ts</h3></div>
+    <div class="docs-code-header"><h3>hero.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -75,7 +76,7 @@ Angular helps you follow these principles by making it easy to organize your app
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> service</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> heroes/hero</span></span></code></pre>
   </div><p>此命令创建以下默认的 <code>HeroService</code>：</p>
 <div class="docs-code" header="heroes/hero.service.ts (CLI-generated)">
-    <div class="docs-code-header"><h3>src/app/heroes/hero.service.ts (CLI 生成)</h3></div>
+    <div class="docs-code-header"><h3>heroes/hero.service.ts (CLI-generated)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -86,7 +87,7 @@ Angular helps you follow these principles by making it easy to organize your app
 The <code>providedIn: &#39;root&#39;</code> metadata specifies that the <code>HeroService</code> is available throughout your application.</p>
 <p>添加一个 <code>getHeroes()</code> 方法，该方法从 <code>mock.heroes.ts</code> 返回英雄，以获取英雄模拟数据：</p>
 <div class="docs-code" header="hero.service.ts">
-    <div class="docs-code-header"><h3>src/app/hero.service.ts</h3></div>
+    <div class="docs-code-header"><h3>hero.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HEROES} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './mock-heroes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>

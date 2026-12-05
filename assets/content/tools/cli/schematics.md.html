@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    基于模板的代码生成器，支持复杂的逻辑。
+    </header>
+    <p>原理图是一个基于模板的代码生成器，支持复杂的逻辑。
 它是一组用于通过生成或修改代码来转换软件项目的指令集。
 原理图被打包到集合中，并使用 npm 安装。</p>
 <p>原理图集合可以成为创建、修改和维护任何软件项目的强大工具，但对于自定义 Angular 项目以满足你所在组织的特定需求尤其有用。
@@ -106,7 +107,14 @@ Angular CLI 使用原理图将转换应用于 Web 应用项目。
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    @angular/material</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                  7.2.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 7.3.1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/material</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    rxjs</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                                      6.3.3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 6.4.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> rxjs</span></span></code></pre>
   </div><p>如果将一组要更新的库传递给命令，它将更新这些库、它们的对等依赖项以及依赖于它们的对等依赖项。</p>
-<p><strong>提示：</strong> 如果存在不一致（例如，如果对等依赖项无法通过简单的 <a href="https://semver.io" target="_blank">semver</a> 范围匹配），则该命令会生成错误，并且不会更改工作区中的任何内容。angular-cli/blob/main/docs/specifications/update.md" target="_blank">Update Command</a>。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 如果存在不一致（例如，如果对等依赖项无法通过简单的 <a href="https://semver.io" target="_blank">semver</a> 范围匹配），则该命令会生成错误，并且不会更改工作区中的任何内容。</p>
+      </div>
+      </p>
+<p>我们建议你不要默认强制更新所有依赖项。
+请先尝试更新特定的依赖项。</p>
+<p>有关 <code>ng update</code> 命令如何工作的更多信息，请参阅<a href="https://github.com/angular/angular-cli/blob/main/docs/specifications/update.md" target="_blank">Update Command</a>。</p>
 <p>如果你创建了库的新版本，其中引入了潜在的重大更改，则可以提供 <em>update 原理图</em>，以使 <code>ng update</code> 命令能够自动求解正在更新的项目中的任何此类更改。</p>
 <p>例如，假设你要更新 Angular Material 库。</p>
 <div class="docs-code shell">

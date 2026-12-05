@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/content/examples/built-in-directives/src/app/item-detail/item-detail.component.ts", "src/content/examples/built-in-directives/src/app/item-detail/item-detail.component.html"],
+  "sourcesContent": ["import {Component, input} from '@angular/core';\n\nimport {Item} from '../item';\n\n@Component({\n  selector: 'app-item-detail',\n  templateUrl: './item-detail.component.html',\n  styleUrls: ['./item-detail.component.css'],\n})\nexport class ItemDetailComponent {\n  readonly item = input<Item | undefined>();\n}\n", "<div>\n  <span>{{ item()?.name }}</span>\n</div>\n"],
+  "mappings": ";;;;;;;;;;;;;;;;AAAA;;AASM,IAAO,sBAAP,MAAO,qBAAmB;EACrB,OAAO,MAAK,GAAA,YAAA,CAAA,QAAA,EAAA,WAAA,OAAA,CAAA;;IAAA,CAAA;GAAA;;qCADV,sBAAmB;EAAA;yEAAnB,sBAAmB,WAAA,CAAA,CAAA,iBAAA,CAAA,GAAA,QAAA,EAAA,MAAA,CAAA,GAAA,MAAA,EAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,6BAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACThC,MAAA,4BAAA,GAAA,KAAA,EAAK,GAAA,MAAA;AACG,MAAA,iBAAA,CAAA;AAAkB,MAAA,0BAAA,EAAO;;;;AAAzB,MAAA,oBAAA,CAAA;AAAA,MAAA,6BAAA,UAAA,IAAA,KAAA,MAAA,OAAA,OAAA,QAAA,IAAA;;;;;sEDQK,qBAAmB,CAAA;UAL/B;uBACW,mBAAiB,UAAA,qDAAA,CAAA;;;;6EAIhB,qBAAmB,EAAA,WAAA,uBAAA,UAAA,yFAAA,YAAA,GAAA,CAAA;AAAA,GAAA;",
+  "names": []
+}

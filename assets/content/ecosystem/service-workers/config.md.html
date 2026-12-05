@@ -10,6 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
+    </header>
     <p>本主题介绍 Service Worker 配置文件的属性。</p>
 
   <h2 id="modifying-the-configuration">
@@ -109,7 +110,15 @@
     <a href="#assetgroups" class="docs-anchor" tabindex="-1" aria-label="Link to assetGroups"><code>assetGroups</code></a>
   </h3>
   <p><em>资产</em>是应用版本的一部分资源，它们会随应用一起更新。它们可以包括从页面来源加载的资源，以及从 CDN 和其他外部 URL 加载的第三方资源。由于并非所有此类外部 URL 都可能在构建时已知，因此可以匹配 URL 模式。</p>
-<p><strong>提示：</strong> 为了让 Service Worker 处理从不同来源加载的资源，请确保在每个来源的服务器上正确配置了 <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a>。hiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 为了让 Service Worker 处理从不同来源加载的资源，请确保在每个来源的服务器上正确配置了 <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a>。</p>
+      </div>
+      </p>
+<p>此字段包含一个资产组数组，每个资产组都定义了一组资产资源以及缓存它们所依据的策略。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "assetGroups"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      …</span></span>
@@ -119,7 +128,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>提示：</strong> 当 ServiceWorker 处理请求时，它会按照资产组在 <code>ngsw-config.json</code> 中出现的顺序检查资产组。第一个与请求资源匹配的资产组将处理该请求。策略。此策略确定何时获取资源以及检测到更改时会发生什么。</p>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 当 ServiceWorker 处理请求时，它会按照资产组在 <code>ngsw-config.json</code> 中出现的顺序检查资产组。第一个与请求资源匹配的资产组将处理该请求。</p>
+      </div>
+      </p>
+<p>建议你将更具体的资产组放在列表的更靠前的位置。例如，匹配 <code>/foo.js</code> 的资产组应出现在匹配 <code>*.js</code> 的资产组之前。</p>
+<p>每个资产组都指定一组资源和一个管理它们的策略。此策略确定何时获取资源以及检测到更改时会发生什么。</p>
 <p>资产组遵循此处显示的 Typescript 接口：</p>
 <div class="docs-code">
     
@@ -137,7 +152,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>每个 <code>AssetGroup</code> 均由以下资产组属性定义。</p>
 
-  <h4 id="name">名称</h4>
+  <h4 id="name">
+    <a href="#name" class="docs-anchor" tabindex="-1" aria-label="Link to name"><code>name</code></a>
+  </h4>
   <p><code>name</code> 是必填项。它用于标识配置版本之间此特定的资产组。</p>
 
   <h4 id="installmode">
@@ -271,8 +288,15 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>提示：</strong> 当 ServiceWorker 处理请求时，它会按照数据组在 <code>ngsw-config.json</code> 中出现的顺序检查数据组。
-第一个与请求的资源匹配的数据组将处理该请求。以下 Typescript 接口：</p>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 当 ServiceWorker 处理请求时，它会按照数据组在 <code>ngsw-config.json</code> 中出现的顺序检查数据组。
+第一个与请求的资源匹配的数据组将处理该请求。</p>
+      </div>
+      </p>
+<p>建议您将更具体的数据组放在列表的更上方。
+例如，匹配 <code>/api/foo.json</code> 的数据组应出现在匹配 <code>/api/*.json</code> 的数据组之前。</p>
+<p>数据组遵循以下 Typescript 接口：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DataGroup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -292,7 +316,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>每个 <code>DataGroup</code> 均由以下数据组属性定义。</p>
 
-  <h4 id="name">名称</h4>
+  <h4 id="name">
+    <a href="#name" class="docs-anchor" tabindex="-1" aria-label="Link to name"><code>name</code></a>
+  </h4>
   <p>与 <code>assetGroups</code> 类似，每个数据组都有一个 <code>name</code> 来唯一标识它。</p>
 
   <h4 id="urls">
@@ -308,7 +334,9 @@
 
   </ul>
   
-  <h4 id="version">版本</h4>
+  <h4 id="version">
+    <a href="#version" class="docs-anchor" tabindex="-1" aria-label="Link to version"><code>version</code></a>
+  </h4>
   <p>有时，API 会以不向后兼容的方式更改格式。
 新版本的应用可能与旧的 API 格式不兼容，因此可能与来自该 API 的现有缓存资源不兼容。</p>
 <p><code>version</code> 提供了一种机制来表明，正在缓存的资源已经以向后不兼容的方式更新，并且应该丢弃旧的缓存条目（即来自先前版本的条目）。</p>
@@ -323,7 +351,14 @@
     <a href="#maxsize" class="docs-anchor" tabindex="-1" aria-label="Link to maxSize"><code>maxSize</code></a>
   </h5>
   <p>缓存中条目或响应的最大数量。</p>
-<p><strong>重要提示：</strong> 开放式缓存可能会以无限制的方式增长，并最终超出存储配额，从而导致驱逐。x="-1" aria-label="Link to maxAge"><code>maxAge</code></a>
+<p>
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>重要提示：</strong> 开放式缓存可能会以无限制的方式增长，并最终超出存储配额，从而导致驱逐。</p>
+      </div>
+      </p>
+
+  <h5 id="maxage">
+    <a href="#maxage" class="docs-anchor" tabindex="-1" aria-label="Link to maxAge"><code>maxAge</code></a>
   </h5>
   <p><code>maxAge</code> 参数指示响应在被视为无效和驱逐之前允许在缓存中保留多长时间。<code>maxAge</code> 是一个持续时间字符串，使用以下单位后缀：</p>
 
@@ -448,7 +483,9 @@
   </div>
   <p>例如，字符串 <code>1h30m</code> 转换为在过期时间前一小时 30 分钟。</p>
 
-  <h5 id="strategy">此策略在 URL 空间中创建了清晰的边界。Angular 处理 <code>/app</code> 和 <code>/admin</code> 路径，同时忽略其他所有内容。当迁移遗留应用程序时，这种模式效果很好，其中 Angular 控制特定部分，而遗留系统维护其他部分。</h5>
+  <h5 id="strategy">
+    <a href="#strategy" class="docs-anchor" tabindex="-1" aria-label="Link to strategy"><code>strategy</code></a>
+  </h5>
   <p>Angular Service Worker 可以对数据资源使用两种缓存策略中的任何一种。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -473,8 +510,17 @@
       </tbody>
     </table>
   </div>
-  <p><strong>提示：</strong> 您还可以模拟第三种策略 <a href="https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#stale-while-revalidate" target="_blank">staleWhileRevalidate</a>，如果缓存数据可用，则返回缓存数据，但也会在后台从网络获取新数据以备下次使用。
-要使用此策略，请在 <code>cacheConfig</code> 中将 <code>strategy</code> 设置为 <code>freshness</code>，并将 <code>timeout</code> 设置为 <code>0u</code>。li>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 您还可以模拟第三种策略 <a href="https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#stale-while-revalidate" target="_blank">staleWhileRevalidate</a>，如果缓存数据可用，则返回缓存数据，但也会在后台从网络获取新数据以备下次使用。
+要使用此策略，请在 <code>cacheConfig</code> 中将 <code>strategy</code> 设置为 <code>freshness</code>，并将 <code>timeout</code> 设置为 <code>0u</code>。</p>
+      </div>
+      </p>
+<p>这实际上执行以下操作：</p>
+
+    <ol class="docs-ordered-list">
+      <li>首先尝试从网络获取。</li>
+<li>如果网络请求没有立即完成，即在 0 毫秒超时后，则忽略缓存期限并回退到缓存的值。</li>
 <li>网络请求完成后，更新缓存以用于将来的请求。</li>
 <li>如果缓存中不存在该资源，则仍然等待网络请求。</li>
 
@@ -547,7 +593,14 @@
   </li>
 
   </ul>
-  <p><strong>提示：</strong> 要配置是否将导航请求发送到网络，请参阅 <a href="#navigationrequeststrategy">navigationRequestStrategy</a> 部分和 <a href="#application-max-age">applicationMaxAge</a> 部分。equest-urls" class="docs-anchor" tabindex="-1" aria-label="Link to Matching navigation request URLs">匹配导航请求 URL</a>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 要配置是否将导航请求发送到网络，请参阅 <a href="#navigationrequeststrategy">navigationRequestStrategy</a> 部分和 <a href="#application-max-age">applicationMaxAge</a> 部分。</p>
+      </div>
+      </p>
+
+  <h4 id="matching-navigation-request-urls">
+    <a href="#matching-navigation-request-urls" class="docs-anchor" tabindex="-1" aria-label="Link to Matching navigation request URLs">匹配导航请求 URL</a>
   </h4>
   <p>虽然这些默认条件在大多数情况下都适用，但有时需要配置不同的规则。
 例如，您可能想要忽略特定的路由（例如那些不属于 Angular 应用的路由），并将它们传递到服务器。</p>
@@ -586,9 +639,24 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>&#39;performance&#39;</code></td>
+<td align="left"><code>'performance'</code></td>
 <td align="left">默认设置。提供指定的 <a href="#index-file">索引文件</a>，该文件通常会被缓存。</td>
 </tr>
 <tr>
-<td align="left"><code>&#39;freshness&#39;</code></td>
-<td align="left">Passes the requests through to the network and falls back to the <code>performance</code> behavior when offline. This value is useful when the server redirects the navigation requests elsewhere using a <code>3xx</code> HTTP redirect status code. Reasons for using this value include: <ul> <li> 当身份验证不由应用处理时，重定向到身份验证网站 </li> <li> 在网站重新设计后，重定向特定 URL 以避免破坏现有链接/书签 </li> <li> 当页面暂时关闭时，重定向到其他网站，例如服务器状态页面 </li> </ul><p>这个可选属性使您可以配置 Service Worker 缓存任何请求的时长。在 <code>maxAge</code> 内，文件将从缓存中提供。超出此时间后，所有请求都将仅从网络提供，包括资产和数据请求。</p>
+<td align="left"><code>'freshness'</code></td>
+<td align="left">Passes the requests through to the network and falls back to the <code>performance</code> behavior when offline. This value is useful when the server redirects the navigation requests elsewhere using a <code>3xx</code> HTTP redirect status code. Reasons for using this value include: <ul> <li>当身份验证不由应用处理时，重定向到身份验证网站</li> <li>在网站重新设计后，重定向特定 URL 以避免破坏现有链接/书签</li> <li>当页面暂时关闭时，重定向到其他网站，例如服务器状态页面</li> </ul></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> <code>freshness</code> 策略通常会导致向服务器发送更多请求，这可能会增加响应延迟。建议您尽可能使用默认的 performance 策略。</p>
+      </div>
+      </p>
+
+  <h3 id="applicationmaxage">
+    <a href="#applicationmaxage" class="docs-anchor" tabindex="-1" aria-label="Link to applicationMaxAge"><code>applicationMaxAge</code></a>
+  </h3>
+  <p>这个可选属性使您可以配置 Service Worker 缓存任何请求的时长。在 <code>maxAge</code> 内，文件将从缓存中提供。超出此时间后，所有请求都将仅从网络提供，包括资产和数据请求。</p>

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    </strong>提供了一种构建 Angular 应用的简化方式。独立组件、指令和管道旨在通过减少对 <a href="/api/core/NgModule"><code>NgModule</code></a> 的需求来简化创作体验。现有应用可以选择性地、渐进地采用新的独立风格，而不会有任何破坏性更改。</p>
+    </header>
+    <p><strong>独立组件</strong>提供了一种构建 Angular 应用的简化方式。独立组件、指令和管道旨在通过减少对 <a href="/api/core/NgModule"><code>NgModule</code></a> 的需求来简化创作体验。现有应用可以选择性地、渐进地采用新的独立风格，而不会有任何破坏性更改。</p>
 
     <div class="docs-video-container">
       <iframe
@@ -72,7 +73,15 @@
     <a href="#migrations-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Migrations steps">迁移步骤</a>
   </h2>
   <p>迁移过程由三个步骤组成。你必须多次运行它，并手动检查项目是否按预期构建和运行。</p>
-<p><strong>注意：</strong> 虽然原理图可以自动更新大多数代码，但某些边缘情况需要开发人员干预。你应该计划在迁移的每个步骤之后应用手动修复。此外，原理图生成的新代码可能与你的代码格式规则不匹配。 standalone”（将所有组件、指令和管道转换为独立）</li>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 虽然原理图可以自动更新大多数代码，但某些边缘情况需要开发人员干预。你应该计划在迁移的每个步骤之后应用手动修复。此外，原理图生成的新代码可能与你的代码格式规则不匹配。</p>
+      </div>
+      </p>
+<p>按照下面列出的顺序运行迁移，并在每个步骤之间验证你的代码是否构建和运行：</p>
+
+    <ol class="docs-ordered-list">
+      <li>运行 <code>ng g @angular/core:standalone</code> 并选择 “Convert all components, directives and pipes to standalone”（将所有组件、指令和管道转换为独立）</li>
 <li>运行 <code>ng g @angular/core:standalone</code> 并选择 “Remove unnecessary NgModule classes”（移除不必要的 NgModule 类）</li>
 <li>运行 <code>ng g @angular/core:standalone</code> 并选择 “Bootstrap the project using standalone APIs”（使用独立 API 引导项目）</li>
 <li>运行任何代码检查和格式化检查，修复所有失败，并提交结果</li>
@@ -109,7 +118,15 @@
     <a href="#convert-declarations-to-standalone" class="docs-anchor" tabindex="-1" aria-label="Link to Convert declarations to standalone">将对象声明转换为独立</a>
   </h3>
   <p>在此模式下，迁移通过移除 <code>standalone: false</code> 并将依赖项添加到其 <code>imports</code> 数组中，将所有组件、指令和管道转换为独立。</p>
-<p><strong>有帮助：</strong>在此步骤中，原理图会忽略引导组件的 NgModules，因为它们可能是由 <code>bootstrapModule</code> 使用的根模块，而不是独立兼容的 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>。原理图会在 <a href="#switch-to-standalone-bootstrapping-api">“切换到独立引导 API”</a> 步骤中自动转换这些声明。ki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// shared.module.ts</span></span>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>在此步骤中，原理图会忽略引导组件的 NgModules，因为它们可能是由 <code>bootstrapModule</code> 使用的根模块，而不是独立兼容的 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>。原理图会在 <a href="#switch-to-standalone-bootstrapping-api">“切换到独立引导 API”</a> 步骤中自动转换这些声明。</p>
+      </div>
+      </p>
+<p><strong>之前：</strong></p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// shared.module.ts</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/CommonModule">CommonModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [Greeter],</span></span>

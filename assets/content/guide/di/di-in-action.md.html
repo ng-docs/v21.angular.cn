@@ -10,9 +10,16 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    der>
+    </header>
     <p>This guide explores additional features of dependency injection (DI) in Angular.</p>
-<p>使用 <code>@Inject</code> 的自定义提供者nt's DOM element">使用自定义提供者可以为隐式依赖（例如内置浏览器 API）提供具体的实现。
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>使用 <code>@Inject</code> 的自定义提供者</p>
+      </div>
+      </p>
+
+  <h2 id="inject-the-components-dom-element">
+    <a href="#inject-the-components-dom-element" class="docs-anchor" tabindex="-1" aria-label="Link to Inject the component's DOM element">使用自定义提供者可以为隐式依赖（例如内置浏览器 API）提供具体的实现。
 下面的示例使用一个 <a href="/api/core/InjectionToken"><code>InjectionToken</code></a> 来将浏览器的 <a href="https://developer.mozilla.org/docs/Web/API/Window/localStorage" target="_blank">localStorage</a> API 作为依赖提供给 <code>BrowserStorageService</code>：</a>
   </h2>
   <p>Although developers generally avoid it, some visual effects and third-party tools require you to access the DOM directly.
@@ -81,7 +88,7 @@ For example, in its <code>providers</code> array.
 The <code>providers</code> array is a property of the <a href="/api/core/Component"><code>@Component()</code></a> decorator function, which must appear before the class definition.
 Such circular references can be resolved using <a href="/api/core/forwardRef"><code>forwardRef</code></a>.</p>
 <div class="docs-code" header="app.component.ts">
-    <div class="docs-code-header"><h3>src/app/app.component.ts</h3></div>
+    <div class="docs-code-header"><h3>app.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">PARENT_MENU_ITEM</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >结构型指令是应用于 <code>&lt;ng-template&gt;</code> 元素的指令，它们有条件地或重复地渲染 <code>&lt;ng-template&gt;</code> 的内容。</p>
+    </header>
+    <p>结构型指令是应用于 <code>&lt;ng-template&gt;</code> 元素的指令，它们有条件地或重复地渲染 <code>&lt;ng-template&gt;</code> 的内容。</p>
 
   <h2 id="example-use-case">
     <a href="#example-use-case" class="docs-anchor" tabindex="-1" aria-label="Link to Example use case">用例范例</a>
@@ -24,7 +25,15 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The data is: {{ data }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>结构型指令可以等待数据变为可用，然后渲染其 <code>&lt;ng-template&gt;</code>。</p>
-<p><strong>提示：</strong> 请注意，Angular 的 <code>&lt;ng-template&gt;</code> 元素定义了一个默认情况下不渲染任何内容的模板，如果你只是将元素包裹在 <code>&lt;ng-template&gt;</code> 中而不应用结构型指令，这些元素将不会被渲染。f="#structural-directive-shorthand" class="docs-anchor" tabindex="-1" aria-label="Link to Structural directive shorthand">结构型指令简写</a>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 请注意，Angular 的 <code>&lt;ng-template&gt;</code> 元素定义了一个默认情况下不渲染任何内容的模板，如果你只是将元素包裹在 <code>&lt;ng-template&gt;</code> 中而不应用结构型指令，这些元素将不会被渲染。</p>
+      </div>
+      </p>
+<p>欲知详情，请参阅 <a href="api/core/ng-template">ng-template API</a> 文档。</p>
+
+  <h2 id="structural-directive-shorthand">
+    <a href="#structural-directive-shorthand" class="docs-anchor" tabindex="-1" aria-label="Link to Structural directive shorthand">结构型指令简写</a>
   </h2>
   <p>Angular 支持结构型指令的简写语法，从而避免了显式编写 <code>&lt;ng-template&gt;</code> 元素的需要。</p>
 <p>结构型指令可以通过在指令属性选择器前加上星号 (<code>*</code>) 直接应用于元素，例如 <code>*select</code>。Angular 将结构型指令前面的星号转换为一个 <code>&lt;ng-template&gt;</code>，该 <code>&lt;ng-template&gt;</code> 宿主该指令并包围该元素及其后代。</p>
@@ -66,21 +75,27 @@
     <a href="#generate-the-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Generate the directive">生成指令</a>
   </h3>
   
-      <p>Using the Angular CLI, run the following command, where <code>select</code> is the name of the directive:</p>
+      <p>使用 Angular CLI，运行以下命令，其中 <code>select</code> 是指令的名称：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> directive</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> select</span></span></code></pre>
-  </div><p>Angular creates the directive class and specifies the CSS selector, <code>[select]</code>, that identifies the directive in a template.</p>
+  </div><p>Angular 创建指令类并指定 CSS 选择器 <code>[select]</code>，该选择器在模板中标识该指令。</p>
 
-    "#make-the-directive-structural" class="docs-anchor" tabindex="-1" aria-label="Link to Make the directive structural">使指令成为结构型指令</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="make-the-directive-structural">
+    <a href="#make-the-directive-structural" class="docs-anchor" tabindex="-1" aria-label="Link to Make the directive structural">使指令成为结构型指令</a>
   </h3>
   
-      <p>Import <a href="/api/core/TemplateRef"><code>TemplateRef</code></a>, and <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a>. Inject <a href="/api/core/TemplateRef"><code>TemplateRef</code></a> and <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> in the directive as private properties.</p>
+      <p>导入 <a href="/api/core/TemplateRef"><code>TemplateRef</code></a> 和 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a>。将 <code>TemplateRef</code> 和 <code>ViewContainerRef</code> 作为私有属性注入到指令中。</p>
 <div class="docs-code">
     
-    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">指令</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ViewContainerRef">ViewContainerRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ViewContainerRef">ViewContainerRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">指令</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[select]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SelectDirective</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -88,10 +103,16 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> viewContainerRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ViewContainerRef">ViewContainerRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    ef="#add-the-selectfrom-input" class="docs-anchor" tabindex="-1" aria-label="Link to Add the 'selectFrom' input">添加 'selectFrom' 输入</a>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-the-selectfrom-input">
+    <a href="#add-the-selectfrom-input" class="docs-anchor" tabindex="-1" aria-label="Link to Add the 'selectFrom' input">添加 'selectFrom' 输入</a>
   </h3>
   
-      <p>Add a <code>selectFrom</code> <a href="/api/core/input"><code>input()</code></a> property.</p>
+      <p>添加一个 <code>selectFrom</code> <a href="/api/core/input"><code>input()</code></a> 属性。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SelectDirective</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -99,6 +120,8 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  selectFrom</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">DataSource</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
+    </li>
+    
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
@@ -106,7 +129,7 @@
     <a href="#add-the-business-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Add the business logic">添加业务逻辑</a>
   </h3>
   
-      <p>With <code>SelectDirective</code> now scaffolded as a structural directive with its input, you can now add the logic to fetch the data and render the template with it:</p>
+      <p>现在 <code>SelectDirective</code> 已被搭建为具有输入的结构型指令，你现在可以添加逻辑来获取数据并使用它渲染模板：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SelectDirective</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -121,7 +144,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    ontext">添加模板类型检查支持</a>。</p>
+    </li>
+    
+    </ol>
+    <p>就是这样 - <code>SelectDirective</code> 已经启动并运行。后续步骤可能是<a href="#typing-the-directives-context">添加模板类型检查支持</a>。</p>
 
   <h2 id="structural-directive-syntax-reference">
     <a href="#structural-directive-syntax-reference" class="docs-anchor" tabindex="-1" aria-label="Link to Structural directive syntax reference">结构型指令语法参考</a>
@@ -189,7 +215,7 @@
       <tbody>
         <tr>
 <td align="left"><code>prefix</code> 和不带修饰的 <code>expression</code></td>
-<td align="left"><code>[prefix]=&quot;expression&quot;</code></td>
+<td align="left"><code>[prefix]="expression"</code></td>
 </tr>
 <tr>
 <td align="left"><code>keyExp</code></td>
@@ -197,7 +223,7 @@
 </tr>
 <tr>
 <td align="left"><code>let local</code></td>
-<td align="left"><code>let-local=&quot;export&quot;</code></td>
+<td align="left"><code>let-local="export"</code></td>
 </tr>
 
       </tbody>
@@ -220,24 +246,24 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>*myDir=&quot;let item of [1,2,3]&quot;</code></td>
-<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]=&quot;[1, 2, 3]&quot;&gt;</code></td>
+<td align="left"><code>*myDir="let item of [1,2,3]"</code></td>
+<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]="[1, 2, 3]"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*myDir=&quot;let item of [1,2,3] as items; trackBy: myTrack; index as i&quot;</code></td>
-<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]=&quot;[1,2,3]&quot; let-items=&quot;myDirOf&quot; [myDirTrackBy]=&quot;myTrack&quot; let-i=&quot;index&quot;&gt;</code></td>
+<td align="left"><code>*myDir="let item of [1,2,3] as items; trackBy: myTrack; index as i"</code></td>
+<td align="left"><code>&lt;ng-template myDir let-item [myDirOf]="[1,2,3]" let-items="myDirOf" [myDirTrackBy]="myTrack" let-i="index"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*ngComponentOutlet=&quot;componentClass&quot;;</code></td>
-<td align="left"><code>&lt;ng-template [ngComponentOutlet]=&quot;componentClass&quot;&gt;</code></td>
+<td align="left"><code>*ngComponentOutlet="componentClass";</code></td>
+<td align="left"><code>&lt;ng-template [ngComponentOutlet]="componentClass"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*ngComponentOutlet=&quot;componentClass; inputs: myInputs&quot;;</code></td>
-<td align="left"><code>&lt;ng-template [ngComponentOutlet]=&quot;componentClass&quot; [ngComponentOutletInputs]=&quot;myInputs&quot;&gt;</code></td>
+<td align="left"><code>*ngComponentOutlet="componentClass; inputs: myInputs";</code></td>
+<td align="left"><code>&lt;ng-template [ngComponentOutlet]="componentClass" [ngComponentOutletInputs]="myInputs"&gt;</code></td>
 </tr>
 <tr>
-<td align="left"><code>*myDir=&quot;exp as value&quot;</code></td>
-<td align="left"><code>&lt;ng-template [myDir]=&quot;exp&quot; let-value=&quot;myDir&quot;&gt;</code></td>
+<td align="left"><code>*myDir="exp as value"</code></td>
+<td align="left"><code>&lt;ng-template [myDir]="exp" let-value="myDir"&gt;</code></td>
 </tr>
 
       </tbody>

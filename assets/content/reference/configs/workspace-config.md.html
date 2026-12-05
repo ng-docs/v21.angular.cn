@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    于 Angular 工作区根目录下的 <code>angular.json</code> 文件提供了工作区范围和项目特定的配置默认值。这些默认值用于 Angular CLI 提供的构建和开发工具。
+    </header>
+    <p>位于 Angular 工作区根目录下的 <code>angular.json</code> 文件提供了工作区范围和项目特定的配置默认值。这些默认值用于 Angular CLI 提供的构建和开发工具。
 配置中给定的路径值是相对于根工作区目录的。</p>
 
   <h2 id="general-json-structure">
@@ -57,7 +58,16 @@
   </div>
   <p>你使用 <code>ng new app-name</code> 创建的初始应用在 "projects" 下列出：</p>
 <p>当你使用 <code>ng generate library</code> 创建一个库项目时，该库项目也会被添加到 <code>projects</code> 部分。</p>
-<p><strong>注意：</strong> 配置文件中的 <code>projects</code> 部分与工作区文件结构并不完全对应。   <li>由 <code>ng new</code> 创建的初始应用位于工作区文件结构的顶层。</li>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>注意：</strong> 配置文件中的 <code>projects</code> 部分与工作区文件结构并不完全对应。</p>
+      </div>
+      </p>
+<!-- markdownlint-disable-next-line MD032 -->
+
+
+  <ul class="docs-list">
+    <li>由 <code>ng new</code> 创建的初始应用位于工作区文件结构的顶层。</li>
 <li>默认情况下，其他应用和库位于 <code>projects</code> 目录下。</li>
 
   </ul>
@@ -220,7 +230,7 @@
 <td align="left"><code>prefix</code></td>
 <td align="left">当使用 <code>ng generate</code> 生成新的组件、指令和管道时，Angular 会预先添加到选择器中的字符串。可以自定义此字符串以标识应用或特性区域。</td>
 <td align="left"><code>string</code></td>
-<td align="left"><code>&#39;app&#39;</code></td>
+<td align="left"><code>'app'</code></td>
 </tr>
 <tr>
 <td align="left"><code>i18n</code></td>
@@ -451,7 +461,14 @@ Architect 是一个外壳，它运行指定的构建器以根据目标配置执�
       </tbody>
     </table>
   </div>
-  <p><strong>提示：</strong> 配置文件中的所有选项都必须使用 <code>camelCase</code>，而不是像命令行中使用的 <code>dash-case</code>。"docs-anchor" tabindex="-1" aria-label="Link to Build target">构建目标</a>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 配置文件中的所有选项都必须使用 <code>camelCase</code>，而不是像命令行中使用的 <code>dash-case</code>。</p>
+      </div>
+      </p>
+
+  <h2 id="build-target">
+    <a href="#build-target" class="docs-anchor" tabindex="-1" aria-label="Link to Build target">构建目标</a>
   </h2>
   <p><code>architect</code> 下的每个目标都具有以下属性：</p>
 
@@ -791,7 +808,22 @@ Architect 是一个外壳，它运行指定的构建器以根据目标配置执�
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// But now this works as well</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'variables'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>可以使用多个选项来微调应用的优化。 href="/tools/cli/build#critical-css-inlining">启用脚本输出的优化。</a></li>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p>可以使用多个选项来微调应用的优化。</p>
+      </div>
+      </p>
+
+  <h3 id="optimization-configuration">
+    <a href="#optimization-configuration" class="docs-anchor" tabindex="-1" aria-label="Link to Optimization configuration">选项</a>
+  </h3>
+  <p>详情</p>
+
+  <ul class="docs-list">
+    <li>值类型</li>
+<li>默认值</li>
+<li>scripts</li>
+<li><a href="/tools/cli/build#critical-css-inlining">启用脚本输出的优化。</a></li>
 <li>boolean</li>
 
   </ul>
@@ -992,7 +1024,20 @@ Architect 是一个外壳，它运行指定的构建器以根据目标配置执�
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>stringe" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p>string</p>
+      </div>
+      </p>
+
+  <h4 id="source-maps-without-sources-content">
+    <a href="#source-maps-without-sources-content" class="docs-anchor" tabindex="-1" aria-label="Link to Source maps without sources content">无（必要）</a>
+  </h4>
+  <p>output</p>
+<p>应用的生成的 HTML 索引文件的输出路径。将使用提供的完整路径，并将其视为相对于应用的配置输出路径。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>

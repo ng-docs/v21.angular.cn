@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     <p>路由重定向允许您自动将用户从一个路由导航到另一个路由。可以将其想象成邮件转发，即寄往一个地址的邮件被发送到另一个地址。这对于处理旧版 URL、实现默认路由或管理访问控制非常有用。</p>
+    </header>
+    <p>路由重定向允许您自动将用户从一个路由导航到另一个路由。可以将其想象成邮件转发，即寄往一个地址的邮件被发送到另一个地址。这对于处理旧版 URL、实现默认路由或管理访问控制非常有用。</p>
 
   <h2 id="how-to-configure-redirects">
     <a href="#how-to-configure-redirects" class="docs-anchor" tabindex="-1" aria-label="Link to How to configure redirects">如何配置重定向</a>
@@ -40,7 +41,9 @@
 
     </ol>
     
-  <h2 id="understanding-pathmatch">理解 <code>pathMatch</code></h2>
+  <h2 id="understanding-pathmatch">
+    <a href="#understanding-pathmatch" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding pathMatch">理解 <code>pathMatch</code></a>
+  </h2>
   <p>路由上的 <code>pathMatch</code> 属性使开发人员能够控制 Angular 如何将 URL 与路由匹配。</p>
 <p><code>pathMatch</code> 接受两个值：</p>
 
@@ -55,11 +58,11 @@
       </thead>
       <tbody>
         <tr>
-<td><code>&#39;full&#39;</code></td>
+<td><code>'EEEE, MMMM d, y, h:mm:ss a zzzz'</code></td>
 <td>整个 URL 路径必须完全匹配</td>
 </tr>
 <tr>
-<td><code>&#39;prefix&#39;</code></td>
+<td><code>'prefix'</code></td>
 <td>只需要匹配 URL 的开头部分</td>
 </tr>
 
@@ -101,9 +104,12 @@
 <p>任何后续页面（例如 <code>/login</code>、<code>/about</code>、<code>/product/id</code> 等）都将被忽略，并且不会触发重定向。</p>
 <p>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Be careful when configuring a redirect on the root page (i.e., <code>&quot;/&quot;</code> or <code>&quot;&quot;</code>). If you do not set <code>pathMatch: 'full'</code>, the router will redirect all URLs.</p>
+        <p><strong>提示：</strong>在根页面（即 <code>"/"</code> 或 <code>""</code>）上配置重定向时要小心。如果您不设置 <code>pathMatch: 'full'</code>，路由器将重定向所有 URL。</p>
       </div>
-          
+      </p>
+<p>为了进一步说明这一点，如果上一节中的 <code>news</code> 示例改用 <code>pathMatch: 'full'</code>：</p>
+<div class="docs-code">
+    
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [{path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'news'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/blog'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'full'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}];</span></span></code></pre>
   </div><p>这意味着：</p>
 

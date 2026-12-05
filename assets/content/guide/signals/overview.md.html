@@ -169,9 +169,12 @@
   </div>
   <p>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Check out Angular's <a href="essentials/signals">要点</a> before diving into this comprehensive guide.</p>
+        <p><strong>提示：</strong> 在深入学习本综合指南之前，请查看 Angular 的 <a href="essentials/signals">Essentials</a>。</p>
       </div>
-       <a href="#what-are-signals" class="docs-anchor" tabindex="-1" aria-label="Link to What are signals?">什么是 Signal？</a>
+      </p>
+
+  <h2 id="what-are-signals">
+    <a href="#what-are-signals" class="docs-anchor" tabindex="-1" aria-label="Link to What are signals?">什么是 Signal？</a>
   </h2>
   <p><strong>Signal</strong> 是对值的包装器，当该值发生变化时，它会通知感兴趣的使用者。Signal 可以包含任何值，从原始类型到复杂的数据结构。</p>
 <p>你可以通过调用 signal 的 getter 函数来读取其值，这允许 Angular 跟踪 signal 的使用位置。</p>
@@ -376,7 +379,9 @@ For more information see the <a href="/guide/signals/linked-signal">Dependent st
   </h2>
   <p>Synchronous or asynchronous derivations are recommended when we want to react to state changes. However, this doesn't cover all the possible use cases, and you'll sometimes find yourself in a situation where you need to react to signal changes on non-reactive apis. Use <a href="/api/core/effect"><code>effect</code></a> or <a href="/api/core/afterRenderEffect"><code>afterRenderEffect</code></a> for those specific usecases. For more information see <a href="/guide/signals/effect">Side effects for non-reactive APIs</a> guide.</p>
 
-  <h2 id="reading-signals-in-onpush-components">在 <code>OnPush</code> 组件中读取 signal</h2>
+  <h2 id="reading-signals-in-onpush-components">
+    <a href="#reading-signals-in-onpush-components" class="docs-anchor" tabindex="-1" aria-label="Link to Reading signals in OnPush components">在 <code>OnPush</code> 组件中读取 signal</a>
+  </h2>
   <p>当你在 <code>OnPush</code> 组件的模板中读取 signal 时，Angular 会将该 signal 跟踪为该组件的依赖项。当该 signal 的值发生更改时，Angular 会自动<a href="api/core/ChangeDetectorRef#markforcheck">标记</a>该组件，以确保在下次变更检测运行时对其进行更新。有关 <code>OnPush</code> 组件的更多信息，请参阅<a href="best-practices/skipping-subtrees">跳过组件子树</a>指南。</p>
 
   <h2 id="advanced-topics">
@@ -398,7 +403,13 @@ For more information see the <a href="/guide/signals/linked-signal">Dependent st
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// trigger any updates.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">data.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'test'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
   </div><p>可以为可写和计算型 signal 提供相等性函数。</p>
-<p><strong>提示：</strong> 默认情况下，signal 使用引用相等性（<a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object/is" target="_blank"><code>Object.is()</code></a> 比较）。>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 默认情况下，signal 使用引用相等性（<a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object/is" target="_blank"><code>Object.is()</code></a> 比较）。</p>
+      </div>
+      </p>
+
+  <h3 id="type-checking-signals">
     <a href="#type-checking-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Type checking signals">类型检查信号</a>
   </h3>
   <p>You can use <a href="/api/core/isSignal"><code>isSignal</code></a> to check if a value is a <a href="/api/core/Signal"><code>Signal</code></a>:</p>

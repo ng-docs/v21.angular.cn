@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     v17 及更高版本中，新的构建体系提供了一种改进的构建 Angular 应用的方式。这个新的构建体系包括：</p>
+    </header>
+    <p>在 v17 及更高版本中，新的构建体系提供了一种改进的构建 Angular 应用的方式。这个新的构建体系包括：</p>
 
   <ul class="docs-list">
     <li>使用 ESM 的现代输出格式，带有动态导入表达式以支持惰性模块加载。</li>
@@ -23,8 +24,15 @@
   <p>这个新的构建体系是稳定的，并且完全支持与 Angular 应用一起使用。
 你可以将使用 <code>browser</code> 构建器的应用迁移到新的构建体系。
 如果使用自定义构建器，请参阅该构建器的文档，以了解可能的迁移选项。</p>
-<p><strong>重要提示：</strong> 现有的基于 webpack 的构建体系仍然被认为是稳定且完全支持的。
-应用可以继续使用 <code>browser</code> 构建器，并且项目可以选择在更新期间不进行迁移。to For new applications">对于新应用</a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 现有的基于 webpack 的构建体系仍然被认为是稳定且完全支持的。
+应用可以继续使用 <code>browser</code> 构建器，并且项目可以选择在更新期间不进行迁移。</p>
+      </div>
+      </p>
+
+  <h2 id="for-new-applications">
+    <a href="#for-new-applications" class="docs-anchor" tabindex="-1" aria-label="Link to For new applications">对于新应用</a>
   </h2>
   <p>默认情况下，新应用将通过 <code>application</code> 构建器使用这个新的构建体系。</p>
 
@@ -34,7 +42,14 @@
   <p>根据项目的需求，可以使用自动化和手动步骤。
 从 v18 开始，更新过程将询问你是否希望通过自动化迁移将现有应用迁移到新的构建体系。
 在迁移之前，请考虑查看<a href="#known-issues">已知问题</a>部分，因为它可能包含与你的项目相关的信息。</p>
-<p><strong>提示：</strong> 如果使用 SSR，请记住删除应用服务器代码中的任何 CommonJS 假设，例如 <code>require</code>、<code>__filename</code>、<code>__dirname</code> 或 <a href="https://nodejs.org/api/modules.html#the-module-scope" target="_blank">CommonJS 模块作用域</a>中的其他结构。所有应用代码都应该是 ESM 兼容的。这不适用于第三方依赖。ted migration (Recommended)">自动化迁移（推荐）</a>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 如果使用 SSR，请记住删除应用服务器代码中的任何 CommonJS 假设，例如 <code>require</code>、<code>__filename</code>、<code>__dirname</code> 或 <a href="https://nodejs.org/api/modules.html#the-module-scope" target="_blank">CommonJS 模块作用域</a>中的其他结构。所有应用代码都应该是 ESM 兼容的。这不适用于第三方依赖。</p>
+      </div>
+      </p>
+
+  <h3 id="automated-migration-recommended">
+    <a href="#automated-migration-recommended" class="docs-anchor" tabindex="-1" aria-label="Link to Automated migration (Recommended)">自动化迁移（推荐）</a>
   </h3>
   <p>自动化迁移将调整 <code>angular.json</code> 中的应用配置以及代码和样式表，以移除以前 webpack 特有的特性用法。
 虽然许多更改可以自动化，并且大多数应用不需要任何进一步的更改，但每个应用都是独一无二的，可能需要进行一些手动更改。
@@ -101,7 +116,9 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular-devkit/build-angular:browser-esbuild"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">...</span></span></code></pre>
   </div>
-  <h4 id="manual-migration-to-the-new-application-builder">手动迁移到新的 <code>application</code> 构建器</h4>
+  <h4 id="manual-migration-to-the-new-application-builder">
+    <a href="#manual-migration-to-the-new-application-builder" class="docs-anchor" tabindex="-1" aria-label="Link to Manual migration to the new application builder">手动迁移到新的 <code>application</code> 构建器</a>
+  </h4>
   <p>名为 <code>application</code> 的构建器也在 <code>@angular-devkit/build-angular</code> 包中可用，该包存在于 Angular CLI 生成的应用中。
 此构建器是所有通过 <code>ng new</code> 创建的新应用的默认设置。</p>
 <p>以下是你通常在应用的 <code>angular.json</code> 中找到的内容：</p>
@@ -174,9 +191,18 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> serve</span></span></code></pre>
   </div><p>你可以继续将过去与开发服务器一起使用的<a href="/cli/serve">命令行选项</a>用于开发服务器。</p>
-<p><strong>提示：</strong> 使用开发服务器时，你可能会在启动时看到很小的无样式内容闪烁 (FOUC)，因为服务器正在初始化。
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 使用开发服务器时，你可能会在启动时看到很小的无样式内容闪烁 (FOUC)，因为服务器正在初始化。
 开发服务器会尝试延迟处理样式表，直到首次使用时才处理，以缩短重建时间。
-这不会发生在开发服务器之外的构建中。是开发服务器使用的一种技术，用于避免在仅更改应用的一部分时重新加载整个页面。
+这不会发生在开发服务器之外的构建中。</p>
+      </div>
+      </p>
+
+  <h3 id="hot-module-replacement">
+    <a href="#hot-module-replacement" class="docs-anchor" tabindex="-1" aria-label="Link to Hot module replacement">热模块替换</a>
+  </h3>
+  <p>热模块替换 (HMR) 是开发服务器使用的一种技术，用于避免在仅更改应用的一部分时重新加载整个页面。
 在许多情况下，更改可以立即显示在浏览器中，从而在开发应用时改进编辑/刷新周期。
 虽然目前不支持通用的基于 JavaScript 的热模块替换 (HMR)，但可以使用几种更具体的 HMR 形式：</p>
 
@@ -242,10 +268,20 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
   </h2>
   <p>应用构建体系的主要优势之一是提高了构建和重建速度。
 但是，新的应用构建体系还提供了 <code>browser</code> 构建器中没有的其他特性。</p>
-<p><strong>重要提示：</strong> 此处描述的 <code>application</code> 构建器的新特性默认情况下与 <code>karma</code> 测试构建器不兼容，因为它在内部使用 <code>browser</code> 构建器。
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 此处描述的 <code>application</code> 构建器的新特性默认情况下与 <code>karma</code> 测试构建器不兼容，因为它在内部使用 <code>browser</code> 构建器。
 用户可以选择通过将 <code>karma</code> 构建器的 <code>builderMode</code> 选项设置为 <code>application</code> 来选择使用 <code>application</code> 构建器。
 此选项目前处于开发者预览状态。
-如果你发现任何问题，请<a href="https://github.com/angular/angular-cli/issues" target="_blank">在此处</a>报告。Webpack 配置一起使用。
+如果你发现任何问题，请<a href="https://github.com/angular/angular-cli/issues" target="_blank">在此处</a>报告。</p>
+      </div>
+      </p>
+
+  <h3 id="build-time-value-replacement-with-define">
+    <a href="#build-time-value-replacement-with-define" class="docs-anchor" tabindex="-1" aria-label="Link to Build-time value replacement with define">使用 <code>define</code> 进行构建时值替换</a>
+  </h3>
+  <p><code>define</code> 选项允许在构建时将代码中存在的标识符替换为另一个值。
+这类似于 Webpack 的 <code>DefinePlugin</code> 的行为，该插件以前与一些使用第三方构建器的自定义 Webpack 配置一起使用。
 该选项可以在 <code>angular.json</code> 配置文件中或在命令行中使用。
 在 <code>angular.json</code> 中配置 <code>define</code> 对于值是常量并且可以签入到源码控制中的情况很有用。</p>
 <p>在配置文件中，该选项采用对象的形式。
@@ -264,9 +300,17 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span></code></pre>
-  </div><p><strong>提示：</strong> 所有替换值都在配置文件中定义为字符串。
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 所有替换值都在配置文件中定义为字符串。
 如果替换项旨在成为实际的字符串字面量，则应将其括在单引号中。
-这允许灵活地使用任何有效的 JSON 类型以及不同的标识符作为替换。项使用 <code>IDENTIFIER=VALUE</code> 的格式。</p>
+这允许灵活地使用任何有效的 JSON 类型以及不同的标识符作为替换。</p>
+      </div>
+      </p>
+<p>对于可能在每次构建执行时更改的值（例如 git 提交哈希或环境变量），首选命令行用法。
+CLI 将合并来自命令行的 <code>--define</code> 值和来自 <code>angular.json</code> 的 <code>define</code> 值，并将两者都包含在构建中。
+如果同一标识符同时存在于两者中，则命令行用法优先。
+对于命令行用法，<code>--define</code> 选项使用 <code>IDENTIFIER=VALUE</code> 的格式。</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --define</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> SOME_NUMBER=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --define</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "ANOTHER='these will overwrite existing'"</span></span></code></pre>
@@ -289,9 +333,21 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">declare</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> API_RETRY</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div><p>默认项目配置已设置为使用项目源码目录中存在的任何类型定义文件。
 如果项目的 TypeScript 配置已更改，则可能需要对其进行调整以引用新添加的类型定义文件。</p>
-<p><strong>重要提示：</strong> 此选项不会替换 Angular 元数据（例如 Component 或 Directive 装饰器）中包含的标识符。"#file-extension-loader-customization" class="docs-anchor" tabindex="-1" aria-label="Link to File extension loader customization">文件扩展名加载器自定义</a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 此选项不会替换 Angular 元数据（例如 Component 或 Directive 装饰器）中包含的标识符。</p>
+      </div>
+      </p>
+
+  <h3 id="file-extension-loader-customization">
+    <a href="#file-extension-loader-customization" class="docs-anchor" tabindex="-1" aria-label="Link to File extension loader customization">文件扩展名加载器自定义</a>
   </h3>
-  <p><strong>重要提示：</strong> 此特性仅适用于 <code>application</code> 构建器。应用中。
+  <p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 此特性仅适用于 <code>application</code> 构建器。</p>
+      </div>
+      </p>
+<p>某些项目可能需要控制如何将具有特定文件扩展名的所有文件加载并捆绑到应用中。
 当使用 <code>application</code> 构建器时，可以使用 <code>loader</code> 选项来处理这些情况。
 该选项允许项目定义要用于指定文件扩展名的加载器类型。
 然后，可以使用 import 语句或动态 import 表达式在应用代码中使用具有已定义扩展名的文件。
@@ -394,10 +450,12 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(icon); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// "data:image/svg+xml;..."</span></span></code></pre>
   </div><p>对于浏览器输出代码，将启用 <code>browser</code> 条件。</p>
-<p>优化构建由 <code>optimization</code> 选项的值确定。
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p>优化构建由 <code>optimization</code> 选项的值确定。
 当 <code>optimization</code> 设置为 <code>true</code>，或者更具体地说，如果 <code>optimization.scripts</code> 设置为 <code>true</code>，则该构建被认为是优化的。
 此分类适用于 <code>ng build</code> 和 <code>ng serve</code>。
-在一个新项目中，<code>ng build</code> 默认为优化构建，而 <code>ng serve</code> 默认为非优化构建。g serve</code> 默认为非优化构建。</p>
+在一个新项目中，<code>ng build</code> 默认为优化构建，而 <code>ng serve</code> 默认为非优化构建。</p>
       </div>
       </p>
 
@@ -445,13 +503,13 @@ Vite 提供了<a href="https://vite.dev/guide/dep-pre-bundling" target="_blank">
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>ESM 默认导入与命名空间导入</p>
-<p>默认情况下，TypeScript 允许将默认导出作为命名空间导入导入，然后在调用表达式中使用。
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p>默认情况下，TypeScript 允许将默认导出作为命名空间导入导入，然后在调用表达式中使用。
 遗憾的是，这与 ECMAScript 规范有所不同。
 新构建体系中的底层捆绑器 (<code>esbuild</code>) 期望 ESM 代码符合规范。
 如果你的应用使用了不正确的包导入类型，构建体系现在将生成警告。
 但是，为了使 TypeScript 接受正确的用法，必须在应用的 <code>tsconfig</code> 文件中启用一个 TypeScript 选项。
-启用后，<a href="https://www.typescriptlang.org/tsconfig#esModuleInterop" target="_blank"><code>esModuleInterop</code></a> 选项可以更好地与 ECMAScript 规范保持一致，并且也是 TypeScript 团队推荐的。
-启用后，你可以将包导入更新为符合 ECMAScript 的形式（如果适用）。使 TypeScript 接受正确的用法，必须在应用的 <code>tsconfig</code> 文件中启用一个 TypeScript 选项。
 启用后，<a href="https://www.typescriptlang.org/tsconfig#esModuleInterop" target="_blank"><code>esModuleInterop</code></a> 选项可以更好地与 ECMAScript 规范保持一致，并且也是 TypeScript 团队推荐的。
 启用后，你可以将包导入更新为符合 ECMAScript 的形式（如果适用）。</p>
       </div>

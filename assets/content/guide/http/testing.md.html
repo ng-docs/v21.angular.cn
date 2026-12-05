@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>对于任何外部依赖，你都必须模拟 HTTP 后端，以便你的测试可以模拟与远程服务器的交互。<code>@angular/common/http/testing</code> 库提供了一些工具，可以捕获应用发出的请求，对它们进行断言，并模拟响应以模拟后端的行为。</p>
 <p>这个测试库是为这样一种模式设计的：应用先执行代码并发出请求。然后，测试会期望某些请求已经被发出或尚未发出，针对这些请求执行断言，并最终通过“刷新”每个预期的请求来提供响应。</p>
 <p>最后，测试可以验证应用没有发出任何意外的请求。</p>
@@ -77,7 +77,12 @@ IMPORTANT: Keep in mind to provide <a href="/api/common/http/provideHttpClient">
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Finally, we can assert that no other requests were made.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">verify</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
-  </div><p><strong>注意：</strong> 如果测试发出了多个符合给定标准的请求，<code>expectOne</code> 将会失败。One</code> 的扩展形式来同时匹配请求方法：</p>
+  </div><p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 如果测试发出了多个符合给定标准的请求，<code>expectOne</code> 将会失败。</p>
+      </div>
+      </p>
+<p>作为对 <code>req.method</code> 进行断言的替代方法，你可以使用 <code>expectOne</code> 的扩展形式来同时匹配请求方法：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expectOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -87,7 +92,12 @@ IMPORTANT: Keep in mind to provide <a href="/api/common/http/provideHttpClient">
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'Request to load the configuration'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p><strong>提示：</strong> 期望 API 针对请求的完整 URL 进行匹配，包括任何查询参数。步骤中：</p>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 期望 API 针对请求的完整 URL 进行匹配，包括任何查询参数。</p>
+      </div>
+      </p>
+<p>最后一步，验证没有剩余的未完成请求，这很常见，你可以将其移至 <code>afterEach()</code> 步骤中：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">afterEach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

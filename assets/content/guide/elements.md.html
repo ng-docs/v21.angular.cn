@@ -10,7 +10,7 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    r>
+    </header>
     <p><em>Angular Element</em> 是打包为<em>自定义元素</em>（也称为 Web Components）的 Angular 组件，自定义元素是一种以框架无关的方式定义新的 HTML 元素的 Web 标准。</p>
 <p><a href="https://developer.mozilla.org/docs/Web/Web_Components/Using_custom_elements" target="_blank">自定义元素</a>是 Web 平台的一项特性，在 Angular 支持的所有浏览器上均可用。
 自定义元素扩展了 HTML，允许你定义一个标签，其内容由 JavaScript 代码创建和控制。
@@ -59,16 +59,36 @@
 <p>转换过程实现了 <a href="/api/elements/NgElementConstructor"><code>NgElementConstructor</code></a> 接口，并创建一个构造函数类，该类配置为生成组件的自举实例。</p>
 <p>使用浏览器原生的 <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry/define" target="_blank"><code>customElements.define()</code></a> 函数来注册配置的构造函数及其关联的自定义元素标签到浏览器的 <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry" target="_blank"><code>CustomElementRegistry</code></a>。
 当浏览器遇到已注册元素的标签时，它会使用该构造函数来创建自定义元素实例。</p>
-<p><strong>重要提示：</strong> 避免使用组件的选择器作为自定义元素标签名。
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 避免使用组件的选择器作为自定义元素标签名。
 这可能会导致意外行为，因为 Angular 会为一个 DOM 元素创建两个组件实例：
-一个常规 Angular 组件和第二个使用自定义元素的组件。 an Angular component, providing a bridge between the data and logic defined in the component and standard DOM APIs.
+一个常规 Angular 组件和第二个使用自定义元素的组件。</p>
+      </div>
+      </p>
+
+  <h3 id="mapping">
+    <a href="#mapping" class="docs-anchor" tabindex="-1" aria-label="Link to Mapping">映射</a>
+  </h3>
+  <p>A custom element <em>hosts</em> an Angular component, providing a bridge between the data and logic defined in the component and standard DOM APIs.
 Component properties and logic map directly into HTML attributes and the browser's event system.</p>
 
   <ul class="docs-list">
-    <li>创建 API 会解析组件以查找输入属性，并为自定义元素定义相应的属性。
+    <li><p>创建 API 会解析组件以查找输入属性，并为自定义元素定义相应的属性。
 它会转换属性名，使其与不区分大小写的自定义元素兼容。
 生成的属性名使用连字符分隔的小写形式。
-例如，对于一个具有 <code>inputProp = input({alias: 'myInputProp'})</code> 的组件，相应的自定义元素会定义一个 <code>my-input-prop</code> 属性。ks = output&lt;string&gt;({alias: 'myClick'});</code> 会导致分派名为 "myClick" 的事件。xample-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: A Popup Service">范例：弹出服务</a>
+例如，对于一个具有 <code>inputProp = input({alias: 'myInputProp'})</code> 的组件，相应的自定义元素会定义一个 <code>my-input-prop</code> 属性。</p>
+</li>
+<li><p>组件的输出会作为 HTML <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">自定义事件</a>进行分派，自定义事件的名称与输出名称匹配。
+  例如，对于一个具有 <code>valueChanged = output()</code> 的组件，相应的自定义元素会分派名为 "valueChanged" 的事件，并且发出的数据存储在事件的 <code>detail</code> 属性上。
+  如果你提供了别名，则会使用该别名；例如，<code>clicks = output&lt;string&gt;({alias: 'myClick'});</code> 会导致分派名为 "myClick" 的事件。</p>
+</li>
+
+  </ul>
+  <p>有关更多信息，请参阅 Web Component 文档，了解 <a href="https://developer.mozilla.org/docs/Web/Guide/Events/Creating_and_triggering_events#Creating_custom_events" target="_blank">创建自定义事件</a>。</p>
+
+  <h2 id="example-a-popup-service">
+    <a href="#example-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="Link to Example: A Popup Service">范例：弹出服务</a>
   </h2>
   <p>以前，当你想在运行时向应用添加组件时，你必须定义一个<em>动态组件</em>，然后你必须加载它，将其附着到 DOM 中的元素，并连接所有依赖项、变更检测和事件处理。</p>
 <p>通过使用 Angular 自定义元素，可以自动提供所有基础架构和框架，从而使过程更简单、更透明 —— 你只需定义你想要的事件处理类型即可。

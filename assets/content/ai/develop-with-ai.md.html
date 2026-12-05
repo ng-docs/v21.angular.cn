@@ -10,14 +10,20 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <p>使用大型语言模型 (LLM) 生成代码是开发者日益关注的领域。虽然 LLM 通常能够生成可用的代码，但为像 Angular 这样不断发展的框架生成代码可能是一个挑战。</p>
+    </header>
+    <p>使用大型语言模型 (LLM) 生成代码是开发者日益关注的领域。虽然 LLM 通常能够生成可用的代码，但为像 Angular 这样不断发展的框架生成代码可能是一个挑战。</p>
 <p>高级指令和提示是支持具有领域特定细节的现代代码生成的新兴标准。本节包含精选内容和资源，以支持更准确的 Angular 和 LLM 代码生成。</p>
 
   <h2 id="custom-prompts-and-system-instructions">
     <a href="#custom-prompts-and-system-instructions" class="docs-anchor" tabindex="-1" aria-label="Link to Custom Prompts and System Instructions">自定义提示和系统指令</a>
   </h2>
   <p>通过使用以下自定义的、特定领域的其中一个文件，来改善您使用 LLM 生成代码的体验。</p>
-<p><strong>注意：</strong> 这些文件将定期更新，以保持与 Angular 的约定同步。具中，或作为上下文包含在您的提示中。</p>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 这些文件将定期更新，以保持与 Angular 的约定同步。</p>
+      </div>
+      </p>
+<p>这是一组帮助 LLM 生成遵循 Angular 最佳实践的正确代码的说明。此文件可以作为系统指令包含在您的 AI 工具中，或作为上下文包含在您的提示中。</p>
 <div class="docs-code compact" path="packages/core/resources/best-practices.md">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.</span></span>
@@ -95,33 +101,33 @@
       <tbody>
         <tr>
 <td align="left">Firebase Studio</td>
-<td align="left">airules.md</td>
-<td align="left">配置 <code>airules.md</code></td>
+<td align="left"><a download href="/assets/context/airules.md" target="_blank">airules.md</a></td>
+<td align="left"><a href="https://firebase.google.com/docs/studio/set-up-gemini#custom-instructions" target="_blank">配置 <code>airules.md</code></a></td>
 </tr>
 <tr>
 <td align="left">Copilot 驱动的 IDE</td>
-<td align="left">copilot-instructions.md</td>
-<td align="left">配置 <code>.github/copilot-instructions.md</code></td>
+<td align="left"><a download="copilot-instructions.md" href="/assets/context/guidelines.md" target="_blank">copilot-instructions.md</a></td>
+<td align="left"><a href="https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions" target="_blank">配置 <code>.github/copilot-instructions.md</code></a></td>
 </tr>
 <tr>
 <td align="left">Cursor</td>
-<td align="left">cursor.md</td>
-<td align="left">配置 <code>cursorrules.md</code></td>
+<td align="left"><a download href="/assets/context/angular-20.mdc" target="_blank">cursor.md</a></td>
+<td align="left"><a href="https://docs.cursor.com/context/rules" target="_blank">配置 <code>cursorrules.md</code></a></td>
 </tr>
 <tr>
 <td align="left">JetBrains IDE</td>
-<td align="left">guidelines.md</td>
-<td align="left">配置 <code>guidelines.md</code></td>
+<td align="left"><a download href="/assets/context/guidelines.md" target="_blank">guidelines.md</a></td>
+<td align="left"><a href="https://www.jetbrains.com/help/junie/customize-guidelines.html" target="_blank">配置 <code>guidelines.md</code></a></td>
 </tr>
 <tr>
 <td align="left">VS Code</td>
-<td align="left">.instructions.md</td>
-<td align="left">配置 <code>.instructions.md</code></td>
+<td align="left"><a download=".instructions.md" href="/assets/context/guidelines.md" target="_blank">.instructions.md</a></td>
+<td align="left"><a href="https://code.visualstudio.com/docs/copilot/copilot-customization#_custom-instructions" target="_blank">配置 <code>.instructions.md</code></a></td>
 </tr>
 <tr>
 <td align="left">Windsurf</td>
-<td align="left">guidelines.md</td>
-<td align="left">配置 <code>guidelines.md</code></td>
+<td align="left"><a download href="/assets/context/guidelines.md" target="_blank">guidelines.md</a></td>
+<td align="left"><a href="https://docs.windsurf.com/windsurf/cascade/memories#rules" target="_blank">配置 <code>guidelines.md</code></a></td>
 </tr>
 
       </tbody>
@@ -134,7 +140,9 @@
   <p>Angular CLI 包含一个实验性的 <a href="https://modelcontextprotocol.io/" target="_blank">模型上下文协议 (MCP) 服务器</a>，它允许您开发环境中的 AI 助手与 Angular CLI 进行交互。</p>
 <p><a href="/ai/mcp"><strong>了解如何设置 Angular CLI MCP 服务器</strong></a></p>
 
-  <h2 id="providing-context-with-llmstxt">使用 <code>llms.txt</code> 提供上下文</h2>
+  <h2 id="providing-context-with-llmstxt">
+    <a href="#providing-context-with-llmstxt" class="docs-anchor" tabindex="-1" aria-label="Link to Providing Context with llms.txt">使用 <code>llms.txt</code> 提供上下文</a>
+  </h2>
   <p><code>llms.txt</code> 是一个为网站设计的建议标准，旨在帮助 LLM 更好地理解和处理其内容。Angular 团队已开发了此文件的两个版本，以帮助 LLM 和使用 LLM 进行代码生成的工具创建更好的现代 Angular 代码。</p>
 
   <ul class="docs-list">

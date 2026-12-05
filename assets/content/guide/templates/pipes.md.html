@@ -10,13 +10,21 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        </header>
+    </header>
     
   <h2 id="overview">
     <a href="#overview" class="docs-anchor" tabindex="-1" aria-label="Link to Overview">概览</a>
   </h2>
   <p>Pipes are special operators in Angular template expressions that allow you to transform data declaratively in your template. Pipes let you declare a transformation function once and then use that transformation across multiple templates. Angular pipes use the vertical bar character (<code>|</code>), inspired by the <a href="https://en.wikipedia.org/wiki/Pipeline_(Unix)" target="_blank">Unix pipe</a>.</p>
-<p><strong>注意：</strong> Angular 的管道语法与标准 JavaScript 不同，后者使用竖线字符作为 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR" target="_blank">按位 OR 运算符</a>。Angular 模板表达式不支持按位运算符。light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> Angular 的管道语法与标准 JavaScript 不同，后者使用竖线字符作为 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR" target="_blank">按位 OR 运算符</a>。Angular 模板表达式不支持按位运算符。</p>
+      </div>
+      </p>
+<p>这里有一个范例，展示了 Angular 提供的一些内置管道：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/CurrencyPipe">CurrencyPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/DatePipe">DatePipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/TitleCasePipe">TitleCasePipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -236,7 +244,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h3 id="using-the-pipe-decorator">使用 <code>@Pipe</code> 装饰器</h3>
+  <h3 id="using-the-pipe-decorator">
+    <a href="#using-the-pipe-decorator" class="docs-anchor" tabindex="-1" aria-label="Link to Using the @Pipe decorator">使用 <code>@Pipe</code> 装饰器</a>
+  </h3>
   <p>创建自定义管道时，从 <a href="/api/core/Pipe"><code>Pipe</code></a> 包导入<code>@angular/core</code>，并将其用作 TypeScript 类的装饰器。</p>
 <div class="docs-code">
     
@@ -259,7 +269,9 @@
 
   </ul>
   
-  <h3 id="implement-the-pipetransform-interface">实现 <code>PipeTransform</code> 接口</h3>
+  <h3 id="implement-the-pipetransform-interface">
+    <a href="#implement-the-pipetransform-interface" class="docs-anchor" tabindex="-1" aria-label="Link to Implement the PipeTransform interface">实现 <code>PipeTransform</code> 接口</a>
+  </h3>
   <p>除了 <a href="/api/core/Pipe"><code>@Pipe</code></a> 装饰器之外，自定义管道还应始终实现来自 <code>@angular/core</code> 的 <a href="/api/core/PipeTransform"><code>PipeTransform</code></a> 接口。</p>
 <div class="docs-code">
     
@@ -317,7 +329,7 @@
   <p>当你希望管道检测数组或对象内部的变化时，必须通过传递 <code>pure</code> 标志并将其值设为 <code>false</code>，将其标记为非纯函数。</p>
 <p>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> 除非绝对必要，否则应避免创建非纯管道，因为如果不小心使用，它们可能会导致显著的性能损失。</p>
+        <p><strong>IMPORTANT:</strong> Avoid creating impure pipes unless absolutely necessary, as they can incur a significant performance penalty if used without care.</p>
       </div>
       </p>
 <div class="docs-code">

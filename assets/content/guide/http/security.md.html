@@ -12,7 +12,14 @@
   </div>
     </header>
     <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 内置支持两种常见的 HTTP 安全机制：XSSI 防护和 XSRF/CSRF 防护。</p>
-<p><strong>提示：</strong> 还可以考虑为你的 API 采用<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy" target="_blank">内容安全策略</a>。ref="#xssi-protection" class="docs-anchor" tabindex="-1" aria-label="Link to XSSI protection">XSSI 保护</a>
+<p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 还可以考虑为你的 API 采用<a href="https://developer.mozilla.org/docs/Web/HTTP/Headers/Content-Security-Policy" target="_blank">内容安全策略</a>。</p>
+      </div>
+      </p>
+
+  <h2 id="xssi-protection">
+    <a href="#xssi-protection" class="docs-anchor" tabindex="-1" aria-label="Link to XSSI protection">XSSI 保护</a>
   </h2>
   <p>跨站脚本包含 (XSSI) 是一种 <a href="https://en.wikipedia.org/wiki/Cross-site_scripting" target="_blank">跨站脚本</a> 攻击，在这种攻击中，攻击者将来自你的 API 端点的 JSON 数据作为 <code>&lt;script&gt;</code> 加载到他们控制的页面上。然后可以使用不同的 JavaScript 技术来访问这些数据。</p>
 <p>防止 XSSI 的一种常用技术是使用“不可执行前缀”（通常为 <code>)]}',\n</code>）来提供 JSON 响应。此前缀会阻止 JSON 响应被解释为有效的可执行 JavaScript。当 API 作为数据加载时，可以在 JSON 解析之前剥离此前缀。</p>

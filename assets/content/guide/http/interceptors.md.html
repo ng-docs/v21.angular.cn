@@ -12,9 +12,16 @@
   </div>
     </header>
     <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 支持一种称为<em>拦截器</em>的中间件形式。</p>
-<p><strong>要点：</strong> 拦截器是一种中间件，它允许从各个请求中抽象出围绕重试、缓存、日志记录和身份验证的通用模式。预测的行为，尤其是在复杂的设置中。本指南中的示例使用了函数式拦截器，我们将在最后专门介绍<a href="#di-based-interceptors">基于 DI 的拦截器</a>。</p>
+<p>
+      <div class="docs-alert docs-alert-tldr">
+        <p><strong>要点：</strong> 拦截器是一种中间件，它允许从各个请求中抽象出围绕重试、缓存、日志记录和身份验证的通用模式。</p>
+      </div>
+      </p>
+<p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 支持两种拦截器：函数式和基于 DI 的。我们推荐使用函数式拦截器，因为它们具有更可预测的行为，尤其是在复杂的设置中。本指南中的示例使用了函数式拦截器，我们将在最后专门介绍<a href="#di-based-interceptors">基于 DI 的拦截器</a>。</p>
 
-  <h2 id="interceptors">Interceptors</h2>
+  <h2 id="interceptors">
+    <a href="#interceptors" class="docs-anchor" tabindex="-1" aria-label="Link to Interceptors">Interceptors</a>
+  </h2>
   <p>拦截器通常是你可以为每个请求运行的函数，并且具有广泛的能力来影响请求和响应的内容和整体流程。你可以安装多个拦截器，它们形成一个拦截器链，其中每个拦截器在将请求或响应转发到链中的下一个拦截器之前处理该请求或响应。</p>
 <p>你可以使用拦截器来实现各种常见模式，例如：</p>
 
@@ -76,7 +83,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>提示：</strong> 拦截器自然地将响应与其传出的请求关联起来，因为它们在捕获请求对象的闭包中转换响应流。 to Modifying requests">修改请求</a>
+  </div><p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 拦截器自然地将响应与其传出的请求关联起来，因为它们在捕获请求对象的闭包中转换响应流。</p>
+      </div>
+      </p>
+
+  <h2 id="modifying-requests">
+    <a href="#modifying-requests" class="docs-anchor" tabindex="-1" aria-label="Link to Modifying requests">修改请求</a>
   </h2>
   <p><a href="/api/common/http/HttpRequest"><code>HttpRequest</code></a> 和 <a href="/api/common/http/HttpResponse"><code>HttpResponse</code></a> 实例的大多数方面都是<em>不可变的</em>，拦截器无法直接修改它们。相反，拦截器通过使用 <code>.clone()</code> 操作克隆这些对象来应用更改，并指定新实例中应更改的属性。这可能涉及对值本身执行不可变更新（例如 <a href="/api/common/http/HttpHeaders"><code>HttpHeaders</code></a> 或 <a href="/api/common/http/HttpParams"><code>HttpParams</code></a>）。</p>
 <p>例如，要向请求添加标头：</p>
@@ -86,7 +100,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  headers: req.headers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'X-New-Header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'new header value'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>这种不变性使得大多数拦截器在相同的 <a href="/api/common/http/HttpRequest"><code>HttpRequest</code></a> 被提交到拦截器链多次时具有幂等性。这可能由于多种原因发生，包括请求在失败后被重试时。</p>
-<p><strong>重要提示：</strong> 请求或响应的主体<strong>不</strong>受深度变更的保护。如果拦截器必须变更主体，请注意处理在同一请求上多次运行的情况。index="-1" aria-label="Link to Dependency injection in interceptors">拦截器中的依赖注入</a>
+<p>
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>重要提示：</strong> 请求或响应的主体<strong>不</strong>受深度变更的保护。如果拦截器必须变更主体，请注意处理在同一请求上多次运行的情况。</p>
+      </div>
+      </p>
+
+  <h2 id="dependency-injection-in-interceptors">
+    <a href="#dependency-injection-in-interceptors" class="docs-anchor" tabindex="-1" aria-label="Link to Dependency injection in interceptors">拦截器中的依赖注入</a>
   </h2>
   <p>拦截器在注册它们的注入器的<em>注入上下文</em>中运行，并且可以使用 Angular 的 <code>inject</code> API 来检索依赖。</p>
 <p>例如，假设一个应用有一个名为 <code>AuthService</code> 的服务，它为传出的请求创建身份验证令牌。拦截器可以注入并使用此服务：</p>

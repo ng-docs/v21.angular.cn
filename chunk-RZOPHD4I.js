@@ -1,0 +1,252 @@
+import {
+  CdkConnectedOverlay,
+  OverlayModule
+} from "./chunk-J6CKSWTO.js";
+import "./chunk-JCLLU2DW.js";
+import "./chunk-HA6LGROH.js";
+import "./chunk-7WF2PSPB.js";
+import {
+  Listbox,
+  Option
+} from "./chunk-X6TB2HKP.js";
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxPopup,
+  ComboboxPopupContainer
+} from "./chunk-J7FJCXWS.js";
+import "./chunk-YPWB45Z3.js";
+import "./chunk-I7LYFJPQ.js";
+import "./chunk-7FCNAJGT.js";
+import "./chunk-BODWXLDW.js";
+import "./chunk-FOG7UO3T.js";
+import "./chunk-EHXI2UJT.js";
+import "./chunk-KUQAUNBA.js";
+import "./chunk-ROSAJFP3.js";
+import "./chunk-FVAHI5WK.js";
+import "./chunk-O377YNYL.js";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewChild,
+  ViewChildren,
+  afterRenderEffect,
+  computed,
+  forwardRef,
+  init_core,
+  setClassMetadata,
+  viewChild,
+  viewChildren,
+  ɵsetClassDebugInfo,
+  ɵɵadvance,
+  ɵɵdefineComponent,
+  ɵɵelement,
+  ɵɵelementEnd,
+  ɵɵelementStart,
+  ɵɵnextContext,
+  ɵɵproperty,
+  ɵɵpureFunction1,
+  ɵɵqueryAdvance,
+  ɵɵreference,
+  ɵɵrepeater,
+  ɵɵrepeaterCreate,
+  ɵɵtemplate,
+  ɵɵtext,
+  ɵɵtextInterpolate,
+  ɵɵviewQuerySignal
+} from "./chunk-Z4P4KNOJ.js";
+import "./chunk-R327OCYJ.js";
+
+// src/content/examples/aria/multiselect/src/limited/material/app/app.ts
+init_core();
+init_core();
+var _c0 = (a0) => ({ origin: a0, usePopover: "inline", matchWidth: true });
+var _forTrack0 = ($index, $item) => $item.value;
+function App_ng_template_9_ng_template_0_For_3_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 11)(1, "span", 12);
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "span", 13);
+    \u0275\u0275text(4, "check");
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const label_r1 = ctx.$implicit;
+    \u0275\u0275property("value", label_r1.value)("label", label_r1.value)("disabled", label_r1.disabled());
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(label_r1.value);
+  }
+}
+function App_ng_template_9_ng_template_0_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 9)(1, "div", 10);
+    \u0275\u0275repeaterCreate(2, App_ng_template_9_ng_template_0_For_3_Template, 5, 4, "div", 11, _forTrack0);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(2);
+    \u0275\u0275repeater(ctx_r1.labels);
+  }
+}
+function App_ng_template_9_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275template(0, App_ng_template_9_ng_template_0_Template, 4, 0, "ng-template", 8);
+  }
+  if (rf & 2) {
+    \u0275\u0275nextContext();
+    const origin_r3 = \u0275\u0275reference(2);
+    \u0275\u0275property("cdkConnectedOverlay", \u0275\u0275pureFunction1(2, _c0, origin_r3))("cdkConnectedOverlayOpen", true);
+  }
+}
+var App = class _App {
+  /** The combobox listbox popup. */
+  listbox = viewChild(Listbox, ...ngDevMode ? [{ debugName: "listbox" }] : (
+    /* istanbul ignore next */
+    []
+  ));
+  /** The options available in the listbox. */
+  options = viewChildren(Option, ...ngDevMode ? [{ debugName: "options" }] : (
+    /* istanbul ignore next */
+    []
+  ));
+  /** A reference to the ng aria combobox. */
+  combobox = viewChild(Combobox, ...ngDevMode ? [{ debugName: "combobox" }] : (
+    /* istanbul ignore next */
+    []
+  ));
+  /** The string that is displayed in the combobox. */
+  displayValue = computed(() => {
+    const values = this.listbox()?.values() || [];
+    if (values.length === 0) {
+      return "Select 2 labels";
+    }
+    if (values.length === 1) {
+      return values[0];
+    }
+    return `${values[0]} & ${values[1]}`;
+  }, ...ngDevMode ? [{ debugName: "displayValue" }] : (
+    /* istanbul ignore next */
+    []
+  ));
+  /** The labels that are available for selection. */
+  labels = [
+    { value: "Important", disabled: computed(() => this.isOptionDisabled("Important")) },
+    { value: "Starred", disabled: computed(() => this.isOptionDisabled("Starred")) },
+    { value: "Work", disabled: computed(() => this.isOptionDisabled("Work")) },
+    { value: "Personal", disabled: computed(() => this.isOptionDisabled("Personal")) },
+    { value: "To Do", disabled: computed(() => this.isOptionDisabled("To Do")) },
+    { value: "Later", disabled: computed(() => this.isOptionDisabled("Later")) },
+    { value: "Read", disabled: computed(() => this.isOptionDisabled("Read")) },
+    { value: "Travel", disabled: computed(() => this.isOptionDisabled("Travel")) }
+  ];
+  constructor() {
+    afterRenderEffect(() => {
+      const option = this.options().find((opt) => opt.active());
+      setTimeout(() => option?.element.scrollIntoView({ block: "nearest" }), 50);
+    });
+    afterRenderEffect(() => {
+      if (!this.combobox()?.expanded()) {
+        setTimeout(() => this.listbox()?.element.scrollTo(0, 0), 150);
+      }
+    });
+  }
+  isOptionDisabled(value) {
+    const values = this.listbox()?.values();
+    if (!values || values.length < 2) {
+      return false;
+    }
+    return !values.includes(value);
+  }
+  static \u0275fac = function App_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _App)();
+  };
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _App, selectors: [["app-root"]], viewQuery: function App_Query(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275viewQuerySignal(ctx.listbox, Listbox, 5)(ctx.options, Option, 5)(ctx.combobox, Combobox, 5);
+    }
+    if (rf & 2) {
+      \u0275\u0275queryAdvance(3);
+    }
+  }, decls: 10, vars: 1, consts: [["origin", ""], ["ngCombobox", "", "readonly", "", 1, "material-select"], [1, "select"], [1, "combobox-label"], [1, "selected-label-text"], ["aria-label", "Label dropdown", "placeholder", "Select a label", "ngComboboxInput", ""], ["translate", "no", "aria-hidden", "true", 1, "example-arrow", "material-symbols-outlined"], ["ngComboboxPopupContainer", ""], [3, "cdkConnectedOverlay", "cdkConnectedOverlayOpen"], [1, "example-popup-container"], ["ngListbox", "", "multi", ""], ["ngOption", "", 3, "value", "label", "disabled"], [1, "example-option-text"], ["translate", "no", "aria-hidden", "true", 1, "example-option-check", "material-symbols-outlined"]], template: function App_Template(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275elementStart(0, "div", 1)(1, "div", 2, 0)(3, "span", 3)(4, "span", 4);
+      \u0275\u0275text(5);
+      \u0275\u0275elementEnd()();
+      \u0275\u0275element(6, "input", 5);
+      \u0275\u0275elementStart(7, "span", 6);
+      \u0275\u0275text(8, "arrow_drop_down");
+      \u0275\u0275elementEnd()();
+      \u0275\u0275template(9, App_ng_template_9_Template, 1, 4, "ng-template", 7);
+      \u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      \u0275\u0275advance(5);
+      \u0275\u0275textInterpolate(ctx.displayValue());
+    }
+  }, dependencies: [
+    Combobox,
+    ComboboxInput,
+    ComboboxPopupContainer,
+    Listbox,
+    Option,
+    OverlayModule,
+    CdkConnectedOverlay
+  ], styles: ['@import "https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined";\n\n\n[_nghost-%COMP%] {\n  display: flex;\n  justify-content: center;\n  font-family: var(--inter-font);\n  --primary: var(--hot-pink);\n  --on-primary: var(--page-background);\n}\n.docs-light-mode[_ngcontent-%COMP%] {\n  --on-primary: #fff;\n}\n.select[_ngcontent-%COMP%] {\n  display: flex;\n  position: relative;\n  align-items: center;\n  border-radius: 3rem;\n  color: var(--on-primary);\n  background-color: var(--primary);\n  border: 1px solid color-mix(in srgb, var(--primary) 80%, transparent);\n}\n.select[_ngcontent-%COMP%]:hover {\n  background-color: color-mix(in srgb, var(--primary) 90%, transparent);\n}\n.select[_ngcontent-%COMP%]:has([ngComboboxInput][aria-disabled=true]) {\n  opacity: 0.6;\n  cursor: default;\n}\n[ngComboboxInput][_ngcontent-%COMP%] {\n  opacity: 0;\n  border: none;\n  cursor: pointer;\n  height: 3rem;\n  padding: 0 2.5rem;\n}\n[ngCombobox][_ngcontent-%COMP%]:focus-within   .select[_ngcontent-%COMP%] {\n  outline: 2px solid var(--primary);\n  outline-offset: 2px;\n}\n.combobox-label[_ngcontent-%COMP%] {\n  gap: 1rem;\n  left: 1.5rem;\n  display: flex;\n  position: absolute;\n  align-items: center;\n  pointer-events: none;\n}\n.example-arrow[_ngcontent-%COMP%] {\n  right: 1rem;\n  position: absolute;\n  pointer-events: none;\n  transition: transform 150ms ease-in-out;\n}\n[ngComboboxInput][aria-expanded=true][_ngcontent-%COMP%]    ~ .example-arrow[_ngcontent-%COMP%] {\n  transform: rotate(180deg);\n}\n.example-popup-container[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 0.5rem;\n  margin-top: 8px;\n  border-radius: 2rem;\n  background-color: var(--septenary-contrast);\n  font-size: 0.9rem;\n  max-height: 13rem;\n  opacity: 1;\n  visibility: visible;\n  transition:\n    max-height 150ms ease-out,\n    visibility 0s,\n    opacity 25ms ease-out;\n}\n[ngListbox][_ngcontent-%COMP%] {\n  gap: 2px;\n  padding: 2px;\n  height: 100%;\n  display: flex;\n  overflow: auto;\n  flex-direction: column;\n}\n[ngCombobox][_ngcontent-%COMP%]:has([ngComboboxInput][aria-expanded=false])   .example-popup-container[_ngcontent-%COMP%] {\n  max-height: 0;\n  opacity: 0;\n  visibility: hidden;\n  transition:\n    max-height 150ms ease-in,\n    visibility 0s 150ms,\n    opacity 150ms ease-in;\n}\n[ngCombobox][_ngcontent-%COMP%]:has([ngComboboxInput][aria-expanded=true])   [ngListbox][_ngcontent-%COMP%] {\n  display: flex;\n}\n[ngOption][_ngcontent-%COMP%] {\n  display: flex;\n  cursor: pointer;\n  align-items: center;\n  padding: 0 1rem;\n  min-height: 3rem;\n  border-radius: 3rem;\n}\n[ngOption][_ngcontent-%COMP%]:hover, \n[ngOption][data-active=true][_ngcontent-%COMP%] {\n  background-color: color-mix(in srgb, var(--primary-contrast) 5%, transparent);\n}\n[ngOption][data-active=true][_ngcontent-%COMP%] {\n  outline-offset: -2px;\n  outline: 2px solid var(--primary);\n}\n[ngOption][aria-selected=true][_ngcontent-%COMP%] {\n  color: var(--primary);\n  background-color: color-mix(in srgb, var(--primary) 10%, transparent);\n}\n[ngOption][_ngcontent-%COMP%]:not([aria-selected=true])   .example-option-check[_ngcontent-%COMP%] {\n  display: none;\n}\n[ngOption][aria-disabled=true][_ngcontent-%COMP%] {\n  opacity: 0.6;\n  cursor: default;\n}\n[ngOption][aria-disabled=true][_ngcontent-%COMP%]:hover {\n  background-color: transparent;\n}\n.example-option-check[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n}\n.example-option-text[_ngcontent-%COMP%] {\n  flex: 1;\n}\n/*# sourceMappingURL=app.css.map */'], changeDetection: 0 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(App, [{
+    type: Component,
+    args: [{ selector: "app-root", imports: [
+      Combobox,
+      ComboboxInput,
+      ComboboxPopup,
+      ComboboxPopupContainer,
+      Listbox,
+      Option,
+      OverlayModule
+    ], changeDetection: ChangeDetectionStrategy.OnPush, template: `<div ngCombobox class="material-select" readonly>
+  <div #origin class="select">
+    <span class="combobox-label">
+      <span class="selected-label-text">{{ displayValue() }}</span>
+    </span>
+    <input aria-label="Label dropdown" placeholder="Select a label" ngComboboxInput />
+    <span class="example-arrow material-symbols-outlined" translate="no" aria-hidden="true"
+      >arrow_drop_down</span
+    >
+  </div>
+
+  <ng-template ngComboboxPopupContainer>
+    <ng-template
+      [cdkConnectedOverlay]="{origin, usePopover: 'inline', matchWidth: true}"
+      [cdkConnectedOverlayOpen]="true"
+    >
+      <div class="example-popup-container">
+        <div ngListbox multi>
+          @for (label of labels; track label.value) {
+            <div ngOption [value]="label.value" [label]="label.value" [disabled]="label.disabled()">
+              <span class="example-option-text">{{ label.value }}</span>
+              <span
+                class="example-option-check material-symbols-outlined"
+                translate="no"
+                aria-hidden="true"
+                >check</span
+              >
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>
+  </ng-template>
+</div>
+`, styles: ['@import "https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined";\n\n/* src/content/examples/aria/multiselect/src/limited/material/app/app.css */\n:host {\n  display: flex;\n  justify-content: center;\n  font-family: var(--inter-font);\n  --primary: var(--hot-pink);\n  --on-primary: var(--page-background);\n}\n.docs-light-mode {\n  --on-primary: #fff;\n}\n.select {\n  display: flex;\n  position: relative;\n  align-items: center;\n  border-radius: 3rem;\n  color: var(--on-primary);\n  background-color: var(--primary);\n  border: 1px solid color-mix(in srgb, var(--primary) 80%, transparent);\n}\n.select:hover {\n  background-color: color-mix(in srgb, var(--primary) 90%, transparent);\n}\n.select:has([ngComboboxInput][aria-disabled=true]) {\n  opacity: 0.6;\n  cursor: default;\n}\n[ngComboboxInput] {\n  opacity: 0;\n  border: none;\n  cursor: pointer;\n  height: 3rem;\n  padding: 0 2.5rem;\n}\n[ngCombobox]:focus-within .select {\n  outline: 2px solid var(--primary);\n  outline-offset: 2px;\n}\n.combobox-label {\n  gap: 1rem;\n  left: 1.5rem;\n  display: flex;\n  position: absolute;\n  align-items: center;\n  pointer-events: none;\n}\n.example-arrow {\n  right: 1rem;\n  position: absolute;\n  pointer-events: none;\n  transition: transform 150ms ease-in-out;\n}\n[ngComboboxInput][aria-expanded=true] ~ .example-arrow {\n  transform: rotate(180deg);\n}\n.example-popup-container {\n  width: 100%;\n  padding: 0.5rem;\n  margin-top: 8px;\n  border-radius: 2rem;\n  background-color: var(--septenary-contrast);\n  font-size: 0.9rem;\n  max-height: 13rem;\n  opacity: 1;\n  visibility: visible;\n  transition:\n    max-height 150ms ease-out,\n    visibility 0s,\n    opacity 25ms ease-out;\n}\n[ngListbox] {\n  gap: 2px;\n  padding: 2px;\n  height: 100%;\n  display: flex;\n  overflow: auto;\n  flex-direction: column;\n}\n[ngCombobox]:has([ngComboboxInput][aria-expanded=false]) .example-popup-container {\n  max-height: 0;\n  opacity: 0;\n  visibility: hidden;\n  transition:\n    max-height 150ms ease-in,\n    visibility 0s 150ms,\n    opacity 150ms ease-in;\n}\n[ngCombobox]:has([ngComboboxInput][aria-expanded=true]) [ngListbox] {\n  display: flex;\n}\n[ngOption] {\n  display: flex;\n  cursor: pointer;\n  align-items: center;\n  padding: 0 1rem;\n  min-height: 3rem;\n  border-radius: 3rem;\n}\n[ngOption]:hover,\n[ngOption][data-active=true] {\n  background-color: color-mix(in srgb, var(--primary-contrast) 5%, transparent);\n}\n[ngOption][data-active=true] {\n  outline-offset: -2px;\n  outline: 2px solid var(--primary);\n}\n[ngOption][aria-selected=true] {\n  color: var(--primary);\n  background-color: color-mix(in srgb, var(--primary) 10%, transparent);\n}\n[ngOption]:not([aria-selected=true]) .example-option-check {\n  display: none;\n}\n[ngOption][aria-disabled=true] {\n  opacity: 0.6;\n  cursor: default;\n}\n[ngOption][aria-disabled=true]:hover {\n  background-color: transparent;\n}\n.example-option-check {\n  font-size: 0.9rem;\n}\n.example-option-text {\n  flex: 1;\n}\n/*# sourceMappingURL=app.css.map */\n'] }]
+  }], () => [], { listbox: [{ type: ViewChild, args: [forwardRef(() => Listbox), { isSignal: true }] }], options: [{ type: ViewChildren, args: [forwardRef(() => Option), { isSignal: true }] }], combobox: [{ type: ViewChild, args: [forwardRef(() => Combobox), { isSignal: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(App, { className: "App", filePath: "src/content/examples/aria/multiselect/src/limited/material/app/app.ts", lineNumber: 33 });
+})();
+export {
+  App
+};
+//# sourceMappingURL=chunk-RZOPHD4I.js.map

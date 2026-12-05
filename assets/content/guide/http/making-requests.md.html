@@ -10,8 +10,17 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        <p><code>HttpClient</code> 提供了对应不同 HTTP 动词的方法，用于发起请求以加载数据或在服务器上应用更改。每个方法都会返回一个 RxJS <code>Observable</code>，订阅该 Observable 后会发送请求，并在服务器响应时发出结果。</p>
-<p><strong>注意：</strong> 由 <code>HttpClient</code> 创建的 <code>Observable</code> 可以被订阅任意次数，并且每次订阅都会发起一个新的后端请求。ass="docs-anchor" tabindex="-1" aria-label="Link to Fetching JSON data">获取 JSON 数据</a>
+    </header>
+    <p><code>HttpClient</code> 提供了对应不同 HTTP 动词的方法，用于发起请求以加载数据或在服务器上应用更改。每个方法都会返回一个 RxJS <code>Observable</code>，订阅该 Observable 后会发送请求，并在服务器响应时发出结果。</p>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 由 <code>HttpClient</code> 创建的 <code>Observable</code> 可以被订阅任意次数，并且每次订阅都会发起一个新的后端请求。</p>
+      </div>
+      </p>
+<p>通过传递给请求方法的选项对象，可以调整请求的各种属性以及返回的响应类型。</p>
+
+  <h2 id="fetching-json-data">
+    <a href="#fetching-json-data" class="docs-anchor" tabindex="-1" aria-label="Link to Fetching JSON data">获取 JSON 数据</a>
   </h2>
   <p>从后端获取数据通常需要使用 <code>HttpClient.get()</code> 方法发起 GET 请求。此方法接受两个参数：要从中获取数据的字符串端点 URL，以及一个用于配置请求的<em>可选选项</em>对象。</p>
 <p>例如，使用 <code>HttpClient.get()</code> 方法从假设的 API 获取配置数据：</p>
@@ -23,9 +32,17 @@
   </div><p>请注意泛型类型参数，它指定服务器返回的数据将为 <code>Config</code> 类型。此参数是可选的，如果省略它，则返回的数据将具有 <code>Object</code> 类型。</p>
 <p>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> When dealing with data of uncertain structure and potential <code>undefined</code> or <code>null</code> values, consider using the <code>unknown</code> type instead of <code>对象</code> as the response type.</p>
+        <p><strong>提示：</strong> 当处理结构不确定的数据以及潜在的 <code>undefined</code> 或 <code>null</code> 值时，请考虑使用 <code>unknown</code> 类型而不是 <code>Object</code> 作为响应类型。</p>
       </div>
-      code> 不会验证实际返回数据是否与此类型匹配。es of data">获取其他类型的数据</a>
+      </p>
+<p>
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>重要：</strong>请求方法的泛型类型是对服务器返回数据的类型<strong>断言</strong>。<code>HttpClient</code> 不会验证实际返回数据是否与此类型匹配。</p>
+      </div>
+      </p>
+
+  <h2 id="fetching-other-types-of-data">
+    <a href="#fetching-other-types-of-data" class="docs-anchor" tabindex="-1" aria-label="Link to Fetching other types of data">获取其他类型的数据</a>
   </h2>
   <p>默认情况下，<code>HttpClient</code> 假定服务器返回 JSON 数据。在与非 JSON API 交互时，您可以告知 <code>HttpClient</code> 在发起请求时期望和返回的响应类型。这可以通过 <code>responseType</code> 选项来完成。</p>
 
@@ -33,7 +50,7 @@
     <table>
       <thead>
         <tr>
-<th><code>responseType</code> 值</th>
+<th><strong><code>responseType</code> 值</strong></th>
 <th><strong>返回的响应类型</strong></th>
 </tr>
 
@@ -44,15 +61,15 @@
 <td>给定泛型类型的 JSON 数据</td>
 </tr>
 <tr>
-<td><code>&#39;text&#39;</code></td>
+<td><code>'text'</code></td>
 <td>字符串数据</td>
 </tr>
 <tr>
-<td><code>&#39;arraybuffer&#39;</code></td>
+<td><code>'arraybuffer'</code></td>
 <td><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank"><code>ArrayBuffer</code></a>，其中包含原始响应字节</td>
 </tr>
 <tr>
-<td><code>&#39;blob&#39;</code></td>
+<td><code>'blob'</code></td>
 <td><a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a> 实例</td>
 </tr>
 
@@ -89,7 +106,7 @@
     <table>
       <thead>
         <tr>
-<th><code>body</code> 类型</th>
+<th><strong><code>body</code> 类型</strong></th>
 <th><strong>序列化为</strong></th>
 </tr>
 
@@ -108,7 +125,7 @@
 <td>来自缓冲区的原始数据</td>
 </tr>
 <tr>
-<td>Blob</td>
+<td><a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a></td>
 <td>具有 <code>Blob</code> 内容类型的原始数据</td>
 </tr>
 <tr>
@@ -123,7 +140,14 @@
       </tbody>
     </table>
   </div>
-  <p><strong>重要提示：</strong> 请记住 <code>.subscribe()</code> 变更请求 <code>Observable</code>，以便实际触发请求。ting-url-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Setting URL parameters">API</a>
+  <p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 请记住 <code>.subscribe()</code> 变更请求 <code>Observable</code>，以便实际触发请求。</p>
+      </div>
+      </p>
+
+  <h2 id="setting-url-parameters">
+    <a href="#setting-url-parameters" class="docs-anchor" tabindex="-1" aria-label="Link to Setting URL parameters">API</a>
   </h2>
   <p>使用 <code>params</code> 选项指定应包含在请求 URL 中的请求参数。</p>
 <p>传递对象字面量是配置 URL 参数的最简单方法：</p>
@@ -137,7 +161,14 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
   </div><p>或者，如果你需要对参数的构造或序列化进行更多控制，可以传递一个 <a href="/api/common/http/HttpParams"><code>HttpParams</code></a> 实例。</p>
-<p><strong>重要提示：</strong><a href="/api/common/http/HttpParams"><code>HttpParams</code></a> 的实例是<em>不可变的</em>，不能直接更改。相反，像 <code>append()</code> 这样的变更方法会返回一个应用了变更的新 <a href="/api/common/http/HttpParams"><code>HttpParams</code></a> 实例。iki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> baseParams</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpParams">HttpParams</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'filter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'all'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong><a href="/api/common/http/HttpParams"><code>HttpParams</code></a> 的实例是<em>不可变的</em>，不能直接更改。相反，像 <code>append()</code> 这样的变更方法会返回一个应用了变更的新 <a href="/api/common/http/HttpParams"><code>HttpParams</code></a> 实例。</p>
+      </div>
+      </p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> baseParams</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpParams">HttpParams</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'filter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'all'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -207,7 +238,14 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
   </div><p>为了方便起见，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 默认返回一个服务器返回的数据（响应体）的<code>Observable</code>。有时检查实际响应是可取的，例如检索特定的响应标头。</p>
-<p>要访问完整的响应，请将 <code>observe</code> 选项设置为 <code>'response'</code>：k:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> baseHeaders</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpHeaders">HttpHeaders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'X-Debug-Level'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'minimal'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p>要访问完整的响应，请将 <code>observe</code> 选项设置为 <code>'response'</code>：</p>
+      </div>
+      </p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> baseHeaders</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/HttpHeaders">HttpHeaders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'X-Debug-Level'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'minimal'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -241,7 +279,12 @@
   </h2>
   <p>要观察事件流，请将 <code>observe</code> 选项设置为 <code>'events'</code>：</p>
 <p><code>observe</code> 的字面量值</p>
-<p>因为 <code>observe</code> 的值会影响 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 返回的类型，所以它必须具有字面量类型而不是 <code>string</code> 类型。将请求选项提取到变量或辅助方法中，则可能需要显式地将其指定为字面量，例如 <code>observe: 'events' as const</code>。</p>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>因为 <code>observe</code> 的值会影响 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 返回的类型，所以它必须具有字面量类型而不是 <code>string</code> 类型。</p>
+      </div>
+      </p>
+<p>如果传递给请求方法的选项对象是字面量对象，则会自动发生这种情况；但是，如果要将请求选项提取到变量或辅助方法中，则可能需要显式地将其指定为字面量，例如 <code>observe: 'events' as const</code>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
@@ -272,34 +315,34 @@
     <table>
       <thead>
         <tr>
-<th>请求已调度到服务器</th>
+<th><strong>请求已调度到服务器</strong></th>
 <th><strong>HttpEventType.UploadProgress</strong></th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td><a href="/api/common/http/HttpEventType#Sent"><code>HttpEventType.Sent</code></a></td>
+<td><a href="/api/common/http/HttpEventType#Sent"><code>一个 <a href="/api/common/http/HttpUploadProgressEvent"><code>HttpUploadProgressEvent</code></a>，报告上传请求正文的进度</code></a></td>
 <td>HttpEventType.ResponseHeader</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#UploadProgress"><code>HttpEventType.UploadProgress</code></a></td>
+<td><a href="/api/common/http/HttpEventType#UploadProgress"><code>已接收到响应头，包括状态和标头</code></a></td>
 <td>HttpEventType.DownloadProgress</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#ResponseHeader"><code>HttpEventType.ResponseHeader</code></a></td>
+<td><a href="/api/common/http/HttpEventType#ResponseHeader"><code>一个 <a href="/api/common/http/HttpDownloadProgressEvent"><code>HttpDownloadProgressEvent</code></a>，报告下载响应正文的进度</code></a></td>
 <td>HttpEventType.Response</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#DownloadProgress"><code>HttpEventType.DownloadProgress</code></a></td>
+<td><a href="/api/common/http/HttpEventType#DownloadProgress"><code>已接收到整个响应，包括响应主体</code></a></td>
 <td>HttpEventType.User</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#Response"><code>HttpEventType.Response</code></a></td>
+<td><a href="/api/common/http/HttpEventType#Response"><code>来自 Http 拦截机制的自定义事件。</code></a></td>
 <td>处理请求失败</td>
 </tr>
 <tr>
-<td><a href="/api/common/http/HttpEventType#User"><code>HttpEventType.User</code></a></td>
+<td><a href="/api/common/http/HttpEventType#User"><code>HTTP 请求可能失败的三种方式：</code></a></td>
 <td>来自 HTTP 拦截器的自定义事件。</td>
 </tr>
 
@@ -327,7 +370,14 @@
     <a href="#timeouts" class="docs-anchor" tabindex="-1" aria-label="Link to Timeouts">高级 fetch 选项</a>
   </h3>
   <p>在使用 <a href="/api/common/http/withFetch"><code>withFetch()</code></a> 提供者时，Angular 的 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 提供了对高级 fetch API 选项的访问，这些选项可以提高性能和用户体验。这些选项仅在使用 fetch 后端时可用。</p>
-<p>Fetch 选项class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>Fetch 选项</p>
+      </div>
+      </p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    timeout: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  })</span></span>
@@ -435,7 +485,16 @@
 <li><code>mode</code> 选项控制请求如何处理跨域请求并确定响应类型。</li>
 
   </ul>
-  <p>可用的 <code>mode</code> 值：'cors'</code>：允许带 CORS 的跨域请求（默认）</p>
+  <p>
+      <div class="docs-alert docs-alert-tip">
+        <p>可用的 <code>mode</code> 值：</p>
+      </div>
+      </p>
+
+  <h4 id="request-mode">
+    <a href="#request-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Request mode"><code>'same-origin'</code>：仅允许同源请求，跨域请求失败</a>
+  </h4>
+  <p><code>'cors'</code>：允许带 CORS 的跨域请求（默认）</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Same-origin requests only</span></span>
@@ -472,7 +531,14 @@
 <li><code>redirect</code> 选项指定如何处理来自服务器的重定向响应。</li>
 
   </ul>
-  <p>可用的 <code>redirect</code> 值：x="-1" aria-label="Link to Redirect handling"><code>'follow'</code>：自动跟随重定向（默认）</a>
+  <p>
+      <div class="docs-alert docs-alert-tip">
+        <p>可用的 <code>redirect</code> 值：</p>
+      </div>
+      </p>
+
+  <h4 id="redirect-handling">
+    <a href="#redirect-handling" class="docs-anchor" tabindex="-1" aria-label="Link to Redirect handling"><code>'follow'</code>：自动跟随重定向（默认）</a>
   </h4>
   <p><code>'error'</code>：将重定向视为错误</p>
 <div class="docs-code">
@@ -516,7 +582,9 @@
 <li><code>credentials</code> 选项控制是否将 cookie、授权标头和其他凭证与跨域请求一起发送。这对于身份验证场景尤其重要。</li>
 
   </ul>
-  <p><strong>重要提示：</strong><code>withCredentials</code> 选项优先于 <code>credentials</code> 选项。如果同时指定了两者，则 <code>withCredentials: true</code> 始终会导致 <code>credentials: 'include'</code>，而忽略显式的 <code>credentials</code> 值。e>credentials: 'include'</code>，而忽略显式的 <code>credentials</code> 值。</p>
+  <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>重要提示：</strong><code>withCredentials</code> 选项优先于 <code>credentials</code> 选项。如果同时指定了两者，则 <code>withCredentials: true</code> 始终会导致 <code>credentials: 'include'</code>，而忽略显式的 <code>credentials</code> 值。</p>
       </div>
       </p>
 
@@ -571,11 +639,32 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">data</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Equivalent to credentials: 'include'</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
-  </div><p><code>'same-origin'</code>：仅为同源请求发送凭证（默认）li>
+  </div><p>
+      <div class="docs-alert docs-alert-important">
+        <p><code>'same-origin'</code>：仅为同源请求发送凭证（默认）</p>
+      </div>
+      </p>
+<p><code>'include'</code>：始终发送凭证，即使是跨域请求</p>
+
+  <ul class="docs-list">
+    <li><strong>提示：</strong>当您需要将身份验证 cookie 或标头发送到支持 CORS 的不同域时，请使用 <code>credentials: 'include'</code>。为避免混淆，请避免混合使用 <code>credentials</code> 和 <code>withCredentials</code> 选项。</li>
+<li>引用者</li>
 <li><code>referrer</code> 选项允许您控制随请求发送的引用者信息。这对于隐私和安全考虑很重要。</li>
 
   </ul>
-  <p><code>referrer</code> 选项接受：iki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send a specific referrer URL</span></span>
+  <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><code>referrer</code> 选项接受：</p>
+      </div>
+      </p>
+
+  <h4 id="referrer">
+    <a href="#referrer" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer">有效的 URL 字符串：设置要发送的特定引用者 URL</a>
+  </h4>
+  <p>空字符串 <code>''</code>：不发送引用者信息</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send a specific referrer URL</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    referrer: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://example.com/page'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
@@ -600,7 +689,14 @@
 <li><code>integrity</code> 选项允许您通过提供预期内容的加密哈希来验证响应未被篡改。这对于从 CDN 加载脚本或其他资源特别有用。</li>
 
   </ul>
-  <p><strong>重要提示：</strong><code>integrity</code> 选项要求响应内容与提供的哈希值完全匹配。如果内容不匹配，请求将因网络错误而失败。ferrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">Referrer policy</a>
+  <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>重要提示：</strong><code>integrity</code> 选项要求响应内容与提供的哈希值完全匹配。如果内容不匹配，请求将因网络错误而失败。</p>
+      </div>
+      </p>
+
+  <h4 id="referrer-policy">
+    <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">Referrer policy</a>
   </h4>
   <p>The <code>referrerPolicy</code> option controls how much referrer information , the URL of the page making the request is sent along with an HTTP request. This setting affects both privacy and analytics, allowing you to balance data visibility with security considerations.</p>
 <div class="docs-code">
@@ -652,19 +748,40 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">script</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Script content is verified against the hash</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
-  </div><p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 上的每个请求方法都会构造并返回所请求响应类型的 <code>Observable</code>。在使用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 时，理解这些 <code>Observable</code> 的工作方式很重要。</div>
+  </div><p>
+      <div class="docs-alert docs-alert-important">
+        <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 上的每个请求方法都会构造并返回所请求响应类型的 <code>Observable</code>。在使用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 时，理解这些 <code>Observable</code> 的工作方式很重要。</p>
+      </div>
       </p>
-<p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 生成的是 RxJS 所称的“冷”<code>Observable</code>，这意味着在订阅 <code>Observable</code> 之前不会发生实际的请求。只有那时，请求才会被实际分派到服务器。多次订阅同一个 <code>Observable</code> 会触发多个后端请求。每次订阅都是独立的。立的。</p>
+<p>
+      <div class="docs-alert docs-alert-tip">
+        <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 生成的是 RxJS 所称的“冷”<code>Observable</code>，这意味着在订阅 <code>Observable</code> 之前不会发生实际的请求。只有那时，请求才会被实际分派到服务器。多次订阅同一个 <code>Observable</code> 会触发多个后端请求。每次订阅都是独立的。</p>
       </div>
       </p>
 
-  <h2 id="http-observables"><strong>提示：</strong>您可以将 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> <code>Observable</code>s 视为实际服务器请求的<em>蓝图</em>。</h2>
+  <h2 id="http-observables">
+    <a href="#http-observables" class="docs-anchor" tabindex="-1" aria-label="Link to HTTP Observables">HTTP <code>Observable</code>s</a>
+  </h2>
   <p>一旦订阅，取消订阅将中止正在进行的请求。如果 <code>Observable</code> 是通过 <code>async</code> 管道订阅的，这将非常有用，因为它会在用户离开当前页面时自动取消请求。此外，如果将 <code>Observable</code> 与 RxJS 组合器（如 <code>switchMap</code>）一起使用，则此取消将清除任何过时的请求。</p>
 <p>响应返回后，来自 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 的 <code>Observable</code> 通常会完成（尽管拦截器可能会影响这一点）。</p>
-<p>由于自动完成，如果 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 订阅未被清理，通常没有内存泄漏的风险。但是，与任何异步操作一样，我们强烈建议在销毁使用它们的组件时清理订阅，因为否则订阅回调可能会在尝试与已销毁的组件交互时运行并遇到错误。：</strong>使用 <code>async</code> 管道或 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 操作来订阅 <code>Observable</code>s 可确保正确处理订阅。</p>
+<p>
+      <div class="docs-alert docs-alert-tip">
+        <p>由于自动完成，如果 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 订阅未被清理，通常没有内存泄漏的风险。但是，与任何异步操作一样，我们强烈建议在销毁使用它们的组件时清理订阅，因为否则订阅回调可能会在尝试与已销毁的组件交互时运行并遇到错误。</p>
+      </div>
+      </p>
+<p><strong>提示：</strong>使用 <code>async</code> 管道或 <a href="/api/core/rxjs-interop/toSignal"><code>toSignal</code></a> 操作来订阅 <code>Observable</code>s 可确保正确处理订阅。</p>
 <p>最佳实践</p>
 <p>虽然 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 可以直接从组件注入和使用，但通常我们建议您创建可重用的、可注入的服务，这些服务可以隔离和封装数据访问逻辑。例如，此 <code>UserService</code> 封装了根据用户 ID 请求用户数据的逻辑：</p>
-<p>在组件中，你可以将 <code>@if</code> 与 <code>async</code> 管道结合使用，以便仅在数据加载完成后才渲染数据的 UI：While <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can be injected and used directly from components, generally we recommend you create reusable, injectable services which isolate and encapsulate data access logic. For example, this <code>UserService</code> encapsulates the logic to request data for a user by their id:</p>
+<p>
+      <div class="docs-alert docs-alert-tip">
+        <p>在组件中，你可以将 <code>@if</code> 与 <code>async</code> 管道结合使用，以便仅在数据加载完成后才渲染数据的 UI：</p>
+      </div>
+      </p>
+
+  <h2 id="best-practices">
+    <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Best practices">最佳实践</a>
+  </h2>
+  <p>While <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can be injected and used directly from components, generally we recommend you create reusable, injectable services which isolate and encapsulate data access logic. For example, this <code>UserService</code> encapsulates the logic to request data for a user by their id:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providedIn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>

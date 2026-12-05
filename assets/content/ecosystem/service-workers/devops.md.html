@@ -42,7 +42,12 @@ JS 捆绑包可能会引用许多惰性代码块，并且惰性代码块的文�
 <p>应用的版本标识符由所有资源的内容决定，如果其中任何一个发生更改，它也会随之更改。
 在实践中，版本由 <code>ngsw.json</code> 文件的内容决定，其中包括所有已知内容的哈希值。
 如果任何缓存的文件发生更改，则该文件的哈希值会在 <code>ngsw.json</code> 中更改。此更改会导致 Angular Service Worker 将这组活动文件视为新版本。</p>
-<p><strong>提示：</strong> 构建过程使用来自 <code>ngsw-config.json</code> 的信息创建清单文件 <code>ngsw.json</code>。ular 应用始终拥有一致的文件集。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 构建过程使用来自 <code>ngsw-config.json</code> 的信息创建清单文件 <code>ngsw.json</code>。</p>
+      </div>
+      </p>
+<p>借助 Angular Service Worker 的版本控制行为，应用服务器可以确保 Angular 应用始终拥有一致的文件集。</p>
 
   <h4 id="update-checks">
     <a href="#update-checks" class="docs-anchor" tabindex="-1" aria-label="Link to Update checks">更新检查</a>
@@ -93,7 +98,16 @@ Service Worker 忽略了这些约束，并有效地长时间缓存整个应用�
 <p>Angular Service Worker 提供了一个保证：正在运行的应用会继续运行同一应用版本。
 如果在新的 Web 浏览器选项卡中打开应用的另一个实例，则会提供最新版本的应用。
 因此，该新选项卡可以运行与原始选项卡不同版本的应用。</p>
-<p><strong>重要提示：</strong> 此保证比普通 Web 部署模型提供的保证<strong>更强</strong>。如果没有 Service Worker，则无法保证惰性加载的代码与应用的初始代码来自同一版本。全模式并暂时停用它。</li>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 此保证比普通 Web 部署模型提供的保证<strong>更强</strong>。如果没有 Service Worker，则无法保证惰性加载的代码与应用的初始代码来自同一版本。</p>
+      </div>
+      </p>
+<p>Angular Service Worker 可能会在错误情况下更改正在运行的应用的版本，例如：</p>
+
+  <ul class="docs-list">
+    <li>当前版本由于哈希失败而变为无效。</li>
+<li>不相关的错误导致 Service Worker 进入安全模式并暂时停用它。</li>
 
   </ul>
   <p>当没有选项卡使用应用版本时，Angular Service Worker 会清理应用版本。</p>
@@ -228,7 +242,14 @@ Service Worker 仅缓存对非变异请求（例如 <code>GET</code> 和 <code>H
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Clients:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 7b79a015-69af-4d3d-9ae6-95ba90c79486,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 5bc08295-aaf2-42f3-a4cc-9e4ef9100f65</span></span></code></pre>
   </div><p>在此范例中，Service Worker 缓存了一个版本的应用，并用于为两个不同的选项卡提供服务。</p>
-<p><strong>提示：</strong> 此版本哈希是上面列出的“最新的清单文件哈希”。两个客户端都使用最新版本。每个客户端都通过其在浏览器中 <code>Clients</code> API 中的 ID 列出。-label="Link to Idle task queue">空闲任务队列</a>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 此版本哈希是上面列出的“最新的清单文件哈希”。两个客户端都使用最新版本。每个客户端都通过其在浏览器中 <code>Clients</code> API 中的 ID 列出。</p>
+      </div>
+      </p>
+
+  <h4 id="idle-task-queue">
+    <a href="#idle-task-queue" class="docs-anchor" tabindex="-1" aria-label="Link to Idle task queue">空闲任务队列</a>
   </h4>
   <div class="docs-code shell" hidecopy="true">
     
@@ -258,7 +279,16 @@ Service Worker 仅缓存对非变异请求（例如 <code>GET</code> 和 <code>H
 
   <ul class="docs-list">
     <li><p>使用开发者工具时，Service Worker 会在后台保持运行，并且永远不会重新启动。这可能会导致打开开发者工具时的行为与用户可能体验到的行为有所不同。</p>
-" aria-label="Link to Service worker safety">Service Worker 安全性</a>
+</li>
+<li><p>如果在“缓存存储”查看器中查看，则缓存经常会过期。右键单击“缓存存储”标题，然后刷新缓存。</p>
+</li>
+<li><p>在 Service Worker 窗格中停止并启动 Service Worker 会检查更新</p>
+</li>
+
+  </ul>
+  
+  <h2 id="service-worker-safety">
+    <a href="#service-worker-safety" class="docs-anchor" tabindex="-1" aria-label="Link to Service worker safety">Service Worker 安全性</a>
   </h2>
   <p>错误或损坏的配置可能会导致 Angular Service Worker 以意外的方式运行。如果发生这种情况，Angular Service Worker 包含多种故障保护机制，以防管理员需要快速停用 Service Worker。</p>
 
@@ -275,12 +305,22 @@ Service Worker 仅缓存对非变异请求（例如 <code>GET</code> 和 <code>H
 <p><code>@angular/service-worker</code> NPM 包中还包含一个小型脚本 <code>safety-worker.js</code>。加载后，它会从浏览器中注销自身并删除 Service Worker 缓存。此脚本可以用作最后的手段，以摆脱已安装在客户端页面上的不需要的 Service Worker。</p>
 <!-- vale Angular.Google_Acronyms = YES -->
 
-<p><strong>重要提示：</strong> 您不能直接注册此 Worker，因为具有缓存状态的旧客户端可能看不到安装了不同 Worker 脚本的新 <code>index.html</code>。直到确定所有用户都已成功注销旧的 Worker。对于大多数站点，这意味着您应该永远在旧的 Service Worker URL 上提供安全 Worker。此脚本可用于停用 <code>@angular/service-worker</code> 并删除相应的缓存。它还会删除过去可能在您的站点上提供的任何其他 Service Worker。</p>
+<p>
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>重要提示：</strong> 您不能直接注册此 Worker，因为具有缓存状态的旧客户端可能看不到安装了不同 Worker 脚本的新 <code>index.html</code>。</p>
+      </div>
+      </p>
+<p>相反，您必须在要注销的 Service Worker 脚本的 URL 上提供 <code>safety-worker.js</code> 的内容。您必须继续这样做，直到确定所有用户都已成功注销旧的 Worker。对于大多数站点，这意味着您应该永远在旧的 Service Worker URL 上提供安全 Worker。此脚本可用于停用 <code>@angular/service-worker</code> 并删除相应的缓存。它还会删除过去可能在您的站点上提供的任何其他 Service Worker。</p>
 
   <h3 id="changing-your-applications-location">
     <a href="#changing-your-applications-location" class="docs-anchor" tabindex="-1" aria-label="Link to Changing your application's location">更改应用的地址</a>
   </h3>
-  <p><strong>重要提示：</strong> Service Worker 在重定向后不起作用。您可能已经遇到错误 <code>The script resource is behind a redirect, which is disallowed</code>。om</code>）到新地址（在此范例中为 <code>www.example.com</code>）的重定向，则 Worker 将停止工作。此外，对于完全从 Service Worker 加载站点的用户，重定向甚至不会触发。在 <code>example.com</code> 注册的旧 Worker 尝试更新并向旧地址 <code>example.com</code> 发送请求。此请求被重定向到新地址 <code>www.example.com</code> 并产生错误：<code>The script resource is behind a redirect, which is disallowed</code>。</p>
+  <p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> Service Worker 在重定向后不起作用。您可能已经遇到错误 <code>The script resource is behind a redirect, which is disallowed</code>。</p>
+      </div>
+      </p>
+<p>如果您必须更改应用的地址，这可能会成为问题。如果您设置了从旧地址（例如 <code>example.com</code>）到新地址（在此范例中为 <code>www.example.com</code>）的重定向，则 Worker 将停止工作。此外，对于完全从 Service Worker 加载站点的用户，重定向甚至不会触发。在 <code>example.com</code> 注册的旧 Worker 尝试更新并向旧地址 <code>example.com</code> 发送请求。此请求被重定向到新地址 <code>www.example.com</code> 并产生错误：<code>The script resource is behind a redirect, which is disallowed</code>。</p>
 <p>为了解决这个问题，您可能需要使用上述技术之一停用旧的 Worker：<a href="#fail-safe">故障保护</a> 或 <a href="#safety-worker">安全 Worker</a>。</p>
 
   <h2 id="more-on-angular-service-workers">

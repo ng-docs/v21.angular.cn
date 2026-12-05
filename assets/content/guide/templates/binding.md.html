@@ -185,7 +185,14 @@
   </div><p>Angular 不保证渲染元素上 CSS 类的任何特定顺序。</p>
 <p>当将 <code>class</code> 绑定到数组或对象时，Angular 使用三等号运算符 (<code>===</code>) 将先前的值与当前值进行比较。当你修改这些值时，必须创建一个新的对象或数组实例，以便 Angular 应用任何更新。</p>
 <p>如果一个元素对同一个 CSS 类有多个绑定，Angular 会按照其样式优先级顺序来求解冲突。</p>
-<p><strong>注意：</strong>类绑定不支持单个键中的空格分隔的类名。它们也不支持对象上的变异，因为绑定的引用保持不变。如果您需要其中之一，请使用 <a href="/api/common/NgClass">ngClass</a> 指令。Property）</a>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong>类绑定不支持单个键中的空格分隔的类名。它们也不支持对象上的变异，因为绑定的引用保持不变。如果您需要其中之一，请使用 <a href="/api/common/NgClass">ngClass</a> 指令。</p>
+      </div>
+      </p>
+
+  <h3 id="css-style-properties">
+    <a href="#css-style-properties" class="docs-anchor" tabindex="-1" aria-label="Link to CSS style properties">CSS 样式属性（Property）</a>
   </h3>
   <p>你也可以直接绑定到元素上的 CSS 样式属性（Property）。</p>
 <!-- prettier-ignore -->

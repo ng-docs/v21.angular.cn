@@ -13,7 +13,15 @@
     </header>
     <p>决定在屏幕上为用户显示什么是应用开发中的常见任务。很多时候，这个决定是通过编程方式使用条件来做出的。</p>
 <p>为了在模板中表达条件显示，Angular 使用 <code>@if</code> 模板语法。</p>
-<p>注意：在基础指南中了解更多关于<a href="/essentials/templates#control-flow-with-if-and-for">控制流</a>的信息。示的语法是 <code>@if</code>。</p>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>注意：在基础指南中了解更多关于<a href="/essentials/templates#control-flow-with-if-and-for">控制流</a>的信息。</p>
+      </div>
+      </p>
+<p>在本活动中，你将学习如何在模板中使用条件。</p>
+<hr/>
+
+<p>在模板中启用元素条件显示的语法是 <code>@if</code>。</p>
 <p>下面是如何在组件中使用 <code>@if</code> 语法的示例：</p>
 <div class="docs-code">
     
@@ -41,7 +49,9 @@
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
-  <h3 id="create-a-property-called-isserverrunning">创建一个名为 <code>isServerRunning</code> 的属性</h3>
+  <h3 id="create-a-property-called-isserverrunning">
+    <a href="#create-a-property-called-isserverrunning" class="docs-anchor" tabindex="-1" aria-label="Link to Create a property called isServerRunning">创建一个名为 <code>isServerRunning</code> 的属性</a>
+  </h3>
   
       <p>在 <code>App</code> 类中，添加一个名为 <code>isServerRunning</code> 的 <code>boolean</code> 属性，并将初始值设置为 <code>true</code>。</p>
 
@@ -50,7 +60,9 @@
     <li>
       <span class="docs-step-number" aria-hidden="true"></span>
       
-  <h3 id="use-if-in-the-template">在模板中使用 <code>@if</code></h3>
+  <h3 id="use-if-in-the-template">
+    <a href="#use-if-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Use @if in the template">在模板中使用 <code>@if</code></a>
+  </h3>
   
       <p>更新模板以显示消息 <code>Yes, the server is running</code> （如果 <code>isServerRunning</code> 的值为 <code>true</code>）。</p>
 
@@ -60,10 +72,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="use-else-in-the-template">
-    <a href="#use-else-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Use @else in the template">Use <code>@else</code> in the template</a>
+    <a href="#use-else-in-the-template" class="docs-anchor" tabindex="-1" aria-label="Link to Use @else in the template">在模板中使用 <code>@else</code></a>
   </h3>
   
-      <p>Now Angular supports native template syntax for defining the else case with the <code>@else</code> syntax. Update the template to display the message <code>No, the server is not running</code> as the else case.</p>
+      <p>现在，Angular 支持使用原生模板语法通过 <code>@else</code> 语法定义 else 分支。更新模板以显示消息 <code>No, the server is not running</code> 作为 else 分支。</p>
 <p>这是一个范例：</p>
 <div class="docs-code">
     
@@ -76,4 +88,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">`;</span></span></code></pre>
   </div><p>添加你的代码以填充缺失的标记。</p>
 
+    </li>
     
+    </ol>
+    <p>这种类型的功能称为条件控制流。接下来，你将学习如何在模板中重复条目。</p>

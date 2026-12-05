@@ -10,8 +10,16 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    过在 Angular 应用中导航不同视图时提供流畅的视觉过渡来增强用户体验。 <a href="/guide/routing/overview">Angular Router</a> 内置支持浏览器的视图过渡 API，可在支持的浏览器中实现路由更改之间的无缝动画。</p>
-<p><strong>有帮助：</strong> Router 的原生视图过渡集成目前处于 <a href="/reference/releases#developer-preview">开发者预览版</a>。原生视图过渡是一项相对较新的浏览器功能，在所有浏览器中的支持有限。="Link to How View Transitions work">视图过渡的工作原理</a>
+    </header>
+    <p>路由过渡动画通过在 Angular 应用中导航不同视图时提供流畅的视觉过渡来增强用户体验。 <a href="/guide/routing/overview">Angular Router</a> 内置支持浏览器的视图过渡 API，可在支持的浏览器中实现路由更改之间的无缝动画。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong> Router 的原生视图过渡集成目前处于 <a href="/reference/releases#developer-preview">开发者预览版</a>。原生视图过渡是一项相对较新的浏览器功能，在所有浏览器中的支持有限。</p>
+      </div>
+      </p>
+
+  <h2 id="how-view-transitions-work">
+    <a href="#how-view-transitions-work" class="docs-anchor" tabindex="-1" aria-label="Link to How View Transitions work">视图过渡的工作原理</a>
   </h2>
   <p>视图过渡使用浏览器原生的 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" target="_blank"><code>document.startViewTransition</code> API</a> 在应用程序的不同状态之间创建流畅的动画。该 API 的工作方式是：</p>
 
@@ -115,7 +123,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">::view-transition-old(count) {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  animation-name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: -ua-view-transition-fade-out, rotate-out;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>重要提示：</strong> 在全局样式文件中定义视图过渡动画，而不是在组件样式中。Angular 的<a href="/guide/components/styling#view-encapsulation">视图封装</a>会限制组件样式的范围，这会阻止它们正确地定位过渡伪元素。2 id="advanced-transition-control-with-onviewtransitioncreated">
+  </div><p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 在全局样式文件中定义视图过渡动画，而不是在组件样式中。Angular 的<a href="/guide/components/styling#view-encapsulation">视图封装</a>会限制组件样式的范围，这会阻止它们正确地定位过渡伪元素。</p>
+      </div>
+      </p>
+<p><a href="https://stackblitz.com/edit/stackblitz-starters-fwn4i7?file=src%2Fmain.ts" target="_blank">在 StackBlitz 上尝试更新后的“计数器”示例</a></p>
+
+  <h2 id="advanced-transition-control-with-onviewtransitioncreated">
     <a href="#advanced-transition-control-with-onviewtransitioncreated" class="docs-anchor" tabindex="-1" aria-label="Link to Advanced transition control with onViewTransitionCreated">使用 onViewTransitionCreated 进行高级过渡控制</a>
   </h2>
   <p><code>withViewTransitions</code> 特性接受一个选项对象，其中包含一个 <code>onViewTransitionCreated</code> 回调，用于对视图过渡进行高级控制。此回调：</p>
@@ -196,7 +211,14 @@
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#async_dom_updates_and_waiting_for_content" target="_blank">Chrome 说明</a></li>
 
   </ul>
-  <p><strong>注意：</strong> Angular Router 不提供延迟视图过渡的方法。此设计选择可防止页面在等待额外内容时变得不可交互。正如 Chrome 文档所述：“在此期间，页面是冻结的，因此这里的延迟应保持在最低限度……在某些情况下，最好完全避免延迟，而是使用已有的内容。”s with view transition types">使用视图过渡类型处理多种视图过渡样式</a>
+  <p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> Angular Router 不提供延迟视图过渡的方法。此设计选择可防止页面在等待额外内容时变得不可交互。正如 Chrome 文档所述：“在此期间，页面是冻结的，因此这里的延迟应保持在最低限度……在某些情况下，最好完全避免延迟，而是使用已有的内容。”</p>
+      </div>
+      </p>
+
+  <h3 id="handle-multiple-view-transition-styles-with-view-transition-types">
+    <a href="#handle-multiple-view-transition-styles-with-view-transition-types" class="docs-anchor" tabindex="-1" aria-label="Link to Handle multiple view transition styles with view transition types">使用视图过渡类型处理多种视图过渡样式</a>
   </h3>
   <p>使用视图过渡类型根据导航上下文应用不同的动画样式。</p>
 

@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-      <p>The dependency injection (DI) system relies on a runtime context where the current injector is available.</p>
+    </header>
+    <p>The dependency injection (DI) system relies on a runtime context where the current injector is available.</p>
 <p>This means that injectors only work when you execute code within this context.</p>
 <p>You have an injection context available in the following situations:</p>
 
@@ -23,7 +24,14 @@
 
   </ul>
   <p>Knowing when you are in an injection context allows you to use the <a href="api/core/inject"><code>inject</code></a> function to retrieve dependencies.</p>
-<p>每次 DI 体系实例化一个类时，它都会在注入上下文中执行此操作。这由框架本身处理。该类的构造函数在该运行时上下文中执行，这也允许使用 <a href="api/core/inject"><code>inject</code></a> 函数注入令牌。in-context" class="docs-anchor" tabindex="-1" aria-label="Link to Stack frame in context">上下文中的堆栈帧</a>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>每次 DI 体系实例化一个类时，它都会在注入上下文中执行此操作。这由框架本身处理。该类的构造函数在该运行时上下文中执行，这也允许使用 <a href="api/core/inject"><code>inject</code></a> 函数注入令牌。</p>
+      </div>
+      </p>
+
+  <h2 id="stack-frame-in-context">
+    <a href="#stack-frame-in-context" class="docs-anchor" tabindex="-1" aria-label="Link to Stack frame in context">上下文中的堆栈帧</a>
   </h2>
   <p>Some APIs are designed to run within an injection context. This is the case, for example, with router guards. This allows you to use <a href="api/core/inject"><code>inject</code></a> within the guard function to access services.</p>
 <p>这是 <a href="/api/router/CanActivateFn"><code>CanActivateFn</code></a> 的示例</p>

@@ -10,10 +10,13 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    iv class="docs-alert docs-alert-important">
+    </header>
+    <p>
+      <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> The <code>@angular/animations</code> package is now deprecated. The Angular team recommends using native CSS with <code>animate.enter</code> and <code>animate.leave</code> for animations for all new code. Learn more at the new enter and leave <a href="guide/animations">animation guide</a>. Also see <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> to learn how you can start migrating to pure CSS animations in your apps.</p>
       </div>
-      s into depth on special transition states such as the <code>*</code> wildcard and <code>void</code>. It also shows how these states are used for elements entering and leaving a view.
+      </p>
+<p>This guide goes into depth on special transition states such as the <code>*</code> wildcard and <code>void</code>. It also shows how these states are used for elements entering and leaving a view.
 This section also explores multiple animation triggers, animation callbacks, and sequence-based animation using keyframes.</p>
 
   <h2 id="predefined-states-and-wildcard-matching">
@@ -165,7 +168,9 @@ This section also explores multiple animation triggers, animation callbacks, and
   </div><p>定位正在进入视图的元素比较困难，因为它尚未在 DOM 中。
 使用别名 <code>:enter</code> 和 <code>:leave</code> 来定位从视图中插入或删除的 HTML 元素。</p>
 
-  <h3 id="use-ngif-and-ngfor-with-enter-and-leave">将 <code>*ngIf</code> 和 <code>*ngFor</code> 与 :enter 和 :leave 一起使用</h3>
+  <h3 id="use-ngif-and-ngfor-with-enter-and-leave">
+    <a href="#use-ngif-and-ngfor-with-enter-and-leave" class="docs-anchor" tabindex="-1" aria-label="Link to Use *ngIf and *ngFor with :enter and :leave">将 <code>*ngIf</code> 和 <code>*ngFor</code> 与 :enter 和 :leave 一起使用</a>
+  </h3>
   <p>当任何 <code>*ngIf</code> 或 <code>*ngFor</code> 视图放置在页面上时，<code>:enter</code> 过渡运行，而当这些视图从页面中删除时，<code>:leave</code> 运行。</p>
 <p>
       <div class="docs-alert docs-alert-important">
@@ -196,8 +201,13 @@ HTML 模板包含以下代码。</p>
   </h2>
   <p><a href="/api/animations/transition"><code>transition()</code></a> 函数接受其他选择器值：<code>:increment</code> 和 <code>:decrement</code>。
 当数值增加或减少时，使用这些值来触发过渡。</p>
-<p><strong>有帮助的：</strong>以下示例使用了 <a href="/api/animations/query"><code>query()</code></a> 和 <a href="/api/animations/stagger"><code>stagger()</code></a> 方法。
-有关这些方法的更多信息，请参阅<a href="guide/legacy-animations/complex-sequences">复杂序列</a>页面。/hero-list-page.ts" header="hero-list-page.ts">
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助的：</strong>以下示例使用了 <a href="/api/animations/query"><code>query()</code></a> 和 <a href="/api/animations/stagger"><code>stagger()</code></a> 方法。
+有关这些方法的更多信息，请参阅<a href="guide/legacy-animations/complex-sequences">复杂序列</a>页面。</p>
+      </div>
+      </p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" header="hero-list-page.ts">
     <div class="docs-code-header"><h3>hero-list-page.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'filterAnimation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter, * =&gt; 0, * =&gt; -1'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, []),</span></span>
@@ -316,7 +326,14 @@ HTML 模板包含以下代码。</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/HostBinding">HostBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'@.disabled'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> animationsDisabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>提示：</strong> 在端到端 (E2E) 测试期间，全局禁用动画非常有用。ion-callbacks" class="docs-anchor" tabindex="-1" aria-label="Link to Animation callbacks">动画回调</a>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 在端到端 (E2E) 测试期间，全局禁用动画非常有用。</p>
+      </div>
+      </p>
+
+  <h2 id="animation-callbacks">
+    <a href="#animation-callbacks" class="docs-anchor" tabindex="-1" aria-label="Link to Animation callbacks">动画回调</a>
   </h2>
   <p>动画 <a href="/api/animations/trigger"><code>trigger()</code></a> 函数在开始和结束时发出<em>回调</em>。
 以下示例包含一个具有 <code>openClose</code> 触发器的组件。</p>
@@ -491,12 +508,26 @@ The W3C maintains a list of animatable properties on its <a href="https://www.w3
 <p>对于具有数值的属性，请通过以带引号的字符串形式提供值并带有适当的后缀来定义单位：</p>
 
   <ul class="docs-list">
-    <li>50 像素：
-  <code>'50px'</code>相对字体大小：
-  <code>'3em'</code>code>'100%'</code>>
+    <li><p>50 像素：
+  <code>'50px'</code></p>
+</li>
+<li><p>相对字体大小：
+  <code>'3em'</code></p>
+</li>
+<li><p>百分比：
+  <code>'100%'</code></p>
+</li>
+
+  </ul>
   <p>你也可以将值作为数字提供。在这种情况下，Angular 假定默认单位为像素，即 <code>px</code>。
 将 50 像素表示为 <code>50</code> 与表示 <code>'50px'</code> 相同。</p>
-<p><strong>提示：</strong> 字符串 <code>"50"</code> 将不被视为有效）。wildcards">
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 字符串 <code>"50"</code> 将不被视为有效）。</p>
+      </div>
+      </p>
+
+  <h3 id="automatic-property-calculation-with-wildcards">
     <a href="#automatic-property-calculation-with-wildcards" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic property calculation with wildcards">使用通配符自动计算属性</a>
   </h3>
   <p>有时，维度样式属性的值在运行时才知道。

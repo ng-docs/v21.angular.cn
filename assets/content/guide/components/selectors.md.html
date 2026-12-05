@@ -10,7 +10,13 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。Web/CSS/CSS_selectors" target="_blank">CSS 选择器</a>，它决定了组件的使用方式：</p>
+    </header>
+    <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。</p>
+      </div>
+      </p>
+<p>每个组件都定义了一个 <a href="https://developer.mozilla.org/docs/Web/CSS/CSS_selectors" target="_blank">CSS 选择器</a>，它决定了组件的使用方式：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -71,7 +77,9 @@
 <p>Angular 组件选择器不支持组合器，包括 <a href="https://developer.mozilla.org/docs/Web/CSS/Descendant_combinator" target="_blank">后代组合器</a> 或 <a href="https://developer.mozilla.org/docs/Web/CSS/Child_combinator" target="_blank">子组合器</a>。</p>
 <p>Angular 组件选择器不支持指定 <a href="https://developer.mozilla.org/docs/Web/SVG/Namespaces_Crash_Course" target="_blank">命名空间</a>。</p>
 
-  <h3 id="the-not-pseudo-class"><code>:not</code> 伪类</h3>
+  <h3 id="the-not-pseudo-class">
+    <a href="#the-not-pseudo-class" class="docs-anchor" tabindex="-1" aria-label="Link to The :not pseudo-class"><code>:not</code> 伪类</a>
+  </h3>
   <p>Angular 支持 <a href="https://developer.mozilla.org/docs/Web/CSS/:not" target="_blank"><code>:not</code> 伪类</a>。 你可以将此伪类附加到任何其他选择器，以缩小组件的选择器匹配的元素范围。 例如，你可以定义一个 <code>[dropzone]</code> 属性选择器，并阻止匹配 <code>textarea</code> 元素：</p>
 <div class="docs-code">
     
@@ -113,7 +121,14 @@
     <a href="#selector-prefixes" class="docs-anchor" tabindex="-1" aria-label="Link to Selector prefixes">选择器前缀</a>
   </h3>
   <p>Angular 团队建议为项目中定义的所有自定义组件使用简短且一致的前缀。 例如，如果你要使用 Angular 构建 YouTube，则可以将组件前缀设置为 <code>yt-</code>，组件如 <code>yt-menu</code>、<code>yt-player</code> 等。 像这样对选择器进行命名空间划分可以立即清楚地表明特定组件的来源。 默认情况下，Angular CLI 使用 <code>app-</code>。</p>
-<p><strong>重要提示：</strong>Angular 将 <code>ng</code> 选择器前缀用于其自身的框架 API。切勿将 <code>ng</code> 用作自定义组件的选择器前缀。tribute-selector" class="docs-anchor" tabindex="-1" aria-label="Link to When to use an attribute selector">何时使用属性选择器</a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong>Angular 将 <code>ng</code> 选择器前缀用于其自身的框架 API。切勿将 <code>ng</code> 用作自定义组件的选择器前缀。</p>
+      </div>
+      </p>
+
+  <h3 id="when-to-use-an-attribute-selector">
+    <a href="#when-to-use-an-attribute-selector" class="docs-anchor" tabindex="-1" aria-label="Link to When to use an attribute selector">何时使用属性选择器</a>
   </h3>
   <p>当你想在标准原生元素上创建组件时，应该考虑使用属性选择器。 例如，如果你想创建一个自定义按钮组件，则可以通过使用属性选择器来利用标准 <code>&lt;button&gt;</code> 元素：</p>
 <div class="docs-code">

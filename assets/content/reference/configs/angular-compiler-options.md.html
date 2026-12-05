@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <p>当你使用<a href="tools/cli/aot-compiler">预先编译 (AoT)</a> 时，你可以通过在<a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">TypeScript 配置文件</a>中指定 Angular 编译器选项来控制应用的编译方式。</p>
+    </header>
+    <p>当你使用<a href="tools/cli/aot-compiler">预先编译 (AoT)</a> 时，你可以通过在<a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">TypeScript 配置文件</a>中指定 Angular 编译器选项来控制应用的编译方式。</p>
 <p>Angular 选项对象 <code>angularCompilerOptions</code> 是 <code>compilerOptions</code> 对象的同级对象，后者为 TypeScript 编译器提供标准选项。</p>
 <div class="docs-code" path="adev/src/content/examples/angular-compiler-options/tsconfig.json" header="tsconfig.json">
     <div class="docs-code-header"><h3>tsconfig.json</h3></div>
@@ -27,7 +28,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-  <h2 id="configuration-inheritance-with-extends">使用 <code>extends</code> 进行配置继承</h2>
+  <h2 id="configuration-inheritance-with-extends">
+    <a href="#configuration-inheritance-with-extends" class="docs-anchor" tabindex="-1" aria-label="Link to Configuration inheritance with extends">使用 <code>extends</code> 进行配置继承</a>
+  </h2>
   <p>与 TypeScript 编译器类似，Angular AoT 编译器也支持 TypeScript 配置文件的 <code>angularCompilerOptions</code> 部分中的 <code>extends</code>。
 <code>extends</code> 属性位于顶层，与 <code>compilerOptions</code> 和 <code>angularCompilerOptions</code> 并列。</p>
 <p>TypeScript 配置可以使用 <code>extends</code> 属性从另一个文件继承设置。
@@ -63,9 +66,21 @@
 可以是 <code>static fields</code> 或 <code>decorators</code> 之一。默认值为 <code>static fields</code>。</p>
 
   <ul class="docs-list">
-    <li>默认情况下，编译器会将装饰器替换为类中的静态字段，这允许像 <a href="https://github.com/google/closure-compiler" target="_blank">Closure compiler</a> 这样的高级摇树优化器删除未使用的类de> 辅助函数的调用。
+    <li><p>默认情况下，编译器会将装饰器替换为类中的静态字段，这允许像 <a href="https://github.com/google/closure-compiler" target="_blank">Closure compiler</a> 这样的高级摇树优化器删除未使用的类</p>
+</li>
+<li><p><code>decorators</code> 值将装饰器保留在原位，这使得编译速度更快。
+  TypeScript 发出对 <code>__decorate</code> 辅助函数的调用。
   使用 <code>--emitDecoratorMetadata</code> 进行运行时反射。</p>
-<p>提示：生成的代码无法正确进行摇树优化。r">
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p>提示：生成的代码无法正确进行摇树优化。</p>
+      </div>
+      </p>
+</li>
+
+  </ul>
+  
+  <h3 id="annotateforclosurecompiler">
     <a href="#annotateforclosurecompiler" class="docs-anchor" tabindex="-1" aria-label="Link to annotateForClosureCompiler"><code>annotateForClosureCompiler</code></a>
   </h3>
   <!-- vale Angular.Angular_Spelling = NO -->
@@ -92,11 +107,11 @@
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>&#39;full&#39;</code></td>
+<td align="left"><code>'EEEE, MMMM d, y, h:mm:ss a zzzz'</code></td>
 <td align="left">根据当前正在使用的 Angular 版本生成完全 AoT 编译的代码。</td>
 </tr>
 <tr>
-<td align="left"><code>&#39;partial&#39;</code></td>
+<td align="left"><code>'partial'</code></td>
 <td align="left">以稳定的中间形式生成代码，适用于已发布的库。</td>
 </tr>
 
@@ -178,7 +193,14 @@ Libraries built at "HEAD" alongside their applications and using the same versio
   <p>When <code>true</code>, the recommended value, enables the binding expression validation phase of the template compiler. This phase uses TypeScript to verify binding expressions.
 For more information, see <a href="tools/cli/template-typecheck">模板类型检查</a>.</p>
 <p>默认为 <code>false</code>，但是当你使用 Angular CLI 命令 <code>ng new --strict</code> 时，它在新项目的配置中被设置为 <code>true</code>。</p>
-<p><strong>重要提示：</strong> <code>fullTemplateTypeCheck</code> 选项已在 Angular 13 中弃用，取而代之的是 <code>strictTemplates</code> 系列编译器选项。eneratecodeforlibraries" class="docs-anchor" tabindex="-1" aria-label="Link to generateCodeForLibraries"><code>generateCodeForLibraries</code></a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> <code>fullTemplateTypeCheck</code> 选项已在 Angular 13 中弃用，取而代之的是 <code>strictTemplates</code> 系列编译器选项。</p>
+      </div>
+      </p>
+
+  <h3 id="generatecodeforlibraries">
+    <a href="#generatecodeforlibraries" class="docs-anchor" tabindex="-1" aria-label="Link to generateCodeForLibraries"><code>generateCodeForLibraries</code></a>
   </h3>
   <p>当为 <code>true</code> 时，为具有相应 <code>.metadata.json</code> 文件的 <code>.d.ts</code> 文件创建工厂文件（<code>.ngfactory.js</code> 和 <code>.ngstyle.js</code>）。默认值为 <code>true</code>。</p>
 <p>当为 <code>false</code> 时，仅为 <code>.ts</code> 文件创建工厂文件。
@@ -189,7 +211,18 @@ For more information, see <a href="tools/cli/template-typecheck">模板类型检
   </h3>
   <p>当为 <code>false</code>（默认值）时，从已编译的模板中删除空白文本节点，这将导致发出的模板工厂模块更小。
 设置为 <code>true</code> 以保留空白文本节点。</p>
-<p><strong>提示：</strong> 当使用水合时，建议你使用 <code>preserveWhitespaces: false</code>，这是默认值。如果你选择通过将 <code>preserveWhitespaces: true</code> 添加到你的 tsconfig 来启用保留空格，则你可能会遇到水合问题。这还不是完全支持的配置。确保服务器和客户端 tsconfig 文件之间也保持一致设置。有关更多详细信息，请参阅<a href="guide/hydration#preserve-whitespaces">水合指南</a>。.metadata.json</code> 文件包含模板编译器从 <code>.ts</code> 文件中所需的信息，这些信息未包含在 TypeScript 编译器生成的 <code>.d.ts</code> 文件中。
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 当使用水合时，建议你使用 <code>preserveWhitespaces: false</code>，这是默认值。如果你选择通过将 <code>preserveWhitespaces: true</code> 添加到你的 tsconfig 来启用保留空格，则你可能会遇到水合问题。这还不是完全支持的配置。确保服务器和客户端 tsconfig 文件之间也保持一致设置。有关更多详细信息，请参阅<a href="guide/hydration#preserve-whitespaces">水合指南</a>。</p>
+      </div>
+      </p>
+
+  <h3 id="skipmetadataemit">
+    <a href="#skipmetadataemit" class="docs-anchor" tabindex="-1" aria-label="Link to skipMetadataEmit"><code>skipMetadataEmit</code></a>
+  </h3>
+  <p>当为 <code>true</code> 时，不生成 <code>.metadata.json</code> 文件。
+默认为 <code>false</code>。</p>
+<p><code>.metadata.json</code> 文件包含模板编译器从 <code>.ts</code> 文件中所需的信息，这些信息未包含在 TypeScript 编译器生成的 <code>.d.ts</code> 文件中。
 例如，此信息包括注解的内容，例如组件的模板，TypeScript 会将其发出到 <code>.js</code> 文件，但不会发出到 <code>.d.ts</code> 文件。</p>
 <p>当使用工厂摘要时，你可以设置为 <code>true</code>，因为工厂摘要包含 <code>.metadata.json</code> 文件中信息的副本。</p>
 <p>如果你正在使用 TypeScript 的 <code>--outFile</code> 选项，请设置为 <code>true</code>，因为元数据文件对于这种样式的 TypeScript 输出无效。

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/content/examples/aria/combobox/src/auto-select/app/app.ts", "src/content/examples/aria/combobox/src/auto-select/app/app.html"],
+  "sourcesContent": ["import {Component} from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.html',\n  styleUrl: './app.css',\n})\nexport class App {}\n", "<h1>PLACEHOLDER</h1>\n"],
+  "mappings": ";;;;;;;;;;;;;AAAA;;AAOM,IAAO,MAAP,MAAO,KAAG;;qCAAH,MAAG;EAAA;yEAAH,MAAG,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,aAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACPhB,MAAA,4BAAA,GAAA,IAAA;AAAI,MAAA,iBAAA,GAAA,aAAA;AAAW,MAAA,0BAAA;;;;;sEDOF,KAAG,CAAA;UALf;uBACW,YAAU,UAAA,0BAAA,QAAA,CAAA,iTAAA,EAAA,CAAA;;;;6EAIT,KAAG,EAAA,WAAA,OAAA,UAAA,iEAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": []
+}

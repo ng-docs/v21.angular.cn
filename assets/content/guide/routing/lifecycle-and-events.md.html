@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     路由器提供了一套全面的生命周期钩子和事件，允许你在路由过程中响应导航更改并执行自定义逻辑。</p>
+    </header>
+    <p>Angular 路由器提供了一套全面的生命周期钩子和事件，允许你在路由过程中响应导航更改并执行自定义逻辑。</p>
 
   <h2 id="common-router-events">
     <a href="#common-router-events" class="docs-anchor" tabindex="-1" aria-label="Link to Common router events">常见的路由器事件</a>
@@ -123,7 +124,9 @@
       <div class="docs-alert docs-alert-note">
         <p><strong>NOTE:</strong> The <a href="api/router/Event"><code>事件</code></a> type from <code>@angular/router</code> is named the same as the regular global <a href="https://developer.mozilla.org/en-US/docs/Web/API/Event" target="_blank"><code>事件</code></a> type, but it is different from the <a href="api/router/RouterEvent"><a href="/api/router/RouterEvent"><code>RouterEvent</code></a></a> type.</p>
       </div>
-        <h2 id="how-to-debug-routing-events">
+      </p>
+
+  <h2 id="how-to-debug-routing-events">
     <a href="#how-to-debug-routing-events" class="docs-anchor" tabindex="-1" aria-label="Link to How to debug routing events">如何调试路由事件</a>
   </h2>
   <p>在没有事件序列可见性的情况下调试路由器导航问题可能很困难。Angular 提供了一个内置的调试功能，可以将所有路由器事件记录到控制台，帮助你理解导航流程并识别问题发生的位置。</p>
@@ -307,7 +310,9 @@
     </table>
   </div>
   
-  <h3 id="activation-events">Activation events</h3>
+  <h3 id="activation-events">
+    <a href="#activation-events" class="docs-anchor" tabindex="-1" aria-label="Link to Activation events">Activation events</a>
+  </h3>
   <p>These events occur during the activation phase when route components are being instantiated and initialized. Activation events fire for each route in the route tree, including parent and child routes.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -341,7 +346,9 @@
     </table>
   </div>
   
-  <h3 id="navigation-completion-events">Navigation completion events</h3>
+  <h3 id="navigation-completion-events">
+    <a href="#navigation-completion-events" class="docs-anchor" tabindex="-1" aria-label="Link to Navigation completion events">Navigation completion events</a>
+  </h3>
   <p>These events represent the final outcome of a navigation attempt. Every navigation will end with exactly one of these events, indicating whether it succeeded, was cancelled, failed, or was skipped.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -375,7 +382,9 @@
     </table>
   </div>
   
-  <h3 id="other-events">Other events</h3>
+  <h3 id="other-events">
+    <a href="#other-events" class="docs-anchor" tabindex="-1" aria-label="Link to Other events">Other events</a>
+  </h3>
   <p>There is one additional event that occurs outside the main navigation lifecycle, but it is still part of the router's event system.</p>
 
   <div class="docs-table docs-scroll-track-transparent">

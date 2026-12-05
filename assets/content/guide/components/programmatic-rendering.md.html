@@ -10,9 +10,24 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    </strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。赖于某些条件的情况很有帮助。</p>
+    </header>
+    <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。</p>
+      </div>
+      </p>
+<p>除了直接在模板中使用组件外，您还可以以编程方式动态渲染组件。这对于组件初始未知（因此无法直接在模板中引用）且依赖于某些条件的情况很有帮助。</p>
 <p>以编程方式渲染组件主要有两种方式：在模板中使用 <a href="/api/common/NgComponentOutlet"><code>NgComponentOutlet</code></a>，或者在 TypeScript 代码中使用 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a>。</p>
-<p><strong>有帮助：</strong>对于惰性加载用例（例如，如果您想延迟加载一个繁重的组件），请考虑改用内置的 <a href="/guide/templates/defer"><code>@defer</code> 特性</a>。<code>@defer</code> 特性允许 <code>@defer</code> 块内的任何组件、指令和管道的代码自动提取到单独的 JavaScript 块中，并根据配置的触发器仅在需要时加载。ntOutlet</code></a> 是一个结构型指令，可在模板中动态渲染给定的组件。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>对于惰性加载用例（例如，如果您想延迟加载一个繁重的组件），请考虑改用内置的 <a href="/guide/templates/defer"><code>@defer</code> 特性</a>。<code>@defer</code> 特性允许 <code>@defer</code> 块内的任何组件、指令和管道的代码自动提取到单独的 JavaScript 块中，并根据配置的触发器仅在需要时加载。</p>
+      </div>
+      </p>
+
+  <h2 id="using-ngcomponentoutlet">
+    <a href="#using-ngcomponentoutlet" class="docs-anchor" tabindex="-1" aria-label="Link to Using NgComponentOutlet">使用 NgComponentOutlet</a>
+  </h2>
+  <p><a href="/api/common/NgComponentOutlet"><code>NgComponentOutlet</code></a> 是一个结构型指令，可在模板中动态渲染给定的组件。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/*...*/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -228,7 +243,12 @@
   <h2 id="lazy-loading-components">
     <a href="#lazy-loading-components" class="docs-anchor" tabindex="-1" aria-label="Link to Lazy-loading components">惰性加载组件</a>
   </h2>
-  <p><strong>有帮助：</strong>如果您想惰性加载某些组件，可以考虑改用内置的 <a href="/guide/templates/defer"><code>@defer</code> 特性</a>。mponentOutlet"><code>NgComponentOutlet</code></a> 或 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 结合标准的 JavaScript <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/import" target="_blank">动态导入</a>。</p>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>如果您想惰性加载某些组件，可以考虑改用内置的 <a href="/guide/templates/defer"><code>@defer</code> 特性</a>。</p>
+      </div>
+      </p>
+<p>如果您的用例未被 <code>@defer</code> 特性覆盖，您可以使用 <a href="/api/common/NgComponentOutlet"><code>NgComponentOutlet</code></a> 或 <a href="/api/core/ViewContainerRef"><code>ViewContainerRef</code></a> 结合标准的 JavaScript <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/import" target="_blank">动态导入</a>。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

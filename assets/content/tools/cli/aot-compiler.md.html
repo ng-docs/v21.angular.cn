@@ -10,13 +10,18 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    
+    </header>
     <p>Angular 应用主要由组件及其 HTML 模板组成。
 由于浏览器无法直接理解 Angular 提供的组件和模板，因此 Angular 应用需要一个编译过程才能在浏览器中运行。</p>
 <p>Angular 预先编译 (AoT) 编译器在构建阶段<em>在</em>浏览器下载并运行该代码<em>之前</em>，将你的 Angular HTML 和 TypeScript 代码转换为高效的 JavaScript 代码。
 在构建过程中编译你的应用可以在浏览器中提供更快的渲染。</p>
 <p>本指南解释了如何指定元数据并应用可用的编译器选项，以使用 AoT 编译器高效地编译你的应用。</p>
-<p><strong>提示：</strong> <a href="https://www.youtube.com/watch?v=anphffaCZrQ" target="_blank">观看 Alex Rickabaugh 在 AngularConnect 2019 大会上讲解 Angular 编译器</a>。oT 的一些原因。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> <a href="https://www.youtube.com/watch?v=anphffaCZrQ" target="_blank">观看 Alex Rickabaugh 在 AngularConnect 2019 大会上讲解 Angular 编译器</a>。</p>
+      </div>
+      </p>
+<p>以下是你可能想要使用 AoT 的一些原因。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -152,8 +157,15 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 <li>输入/输出和数据绑定的类成员必须是公共的或受保护的。有关为预先编译准备应用的更多指南和说明，请参阅 <a href="https://medium.com/sparkles-blog/angular-writing-aot-friendly-applications-7b64c8afbe3f" target="_blank">Angular: 编写对 AoT 友好的应用</a>。</li>
 
   </ul>
-  <p><strong>提示：</strong> 预先编译中的错误通常是由于元数据不符合编译器的要求（如下更详细的描述）而发生的。
-为了帮助理解和解决这些问题，请参阅 <a href="tools/cli/aot-metadata-errors">AoT 元数据错误</a>。ilation">配置预先编译</a>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 预先编译中的错误通常是由于元数据不符合编译器的要求（如下更详细的描述）而发生的。
+为了帮助理解和解决这些问题，请参阅 <a href="tools/cli/aot-metadata-errors">AoT 元数据错误</a>。</p>
+      </div>
+      </p>
+
+  <h3 id="configuring-aot-compilation">
+    <a href="#configuring-aot-compilation" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring AOT compilation">配置预先编译</a>
   </h3>
   <p>你可以在 <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">TypeScript 配置文件</a> 中提供控制编译过程的选项。
 有关可用选项的完整列表，请参阅 <a href="reference/configs/angular-compiler-options">Angular 编译器选项</a>。</p>
@@ -165,7 +177,13 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 它会发出带有类型信息的 <code>.d.ts</code> <em>类型定义文件</em>，AOT 编译器需要这些信息来生成应用程序代码。
 同时，AOT <strong>收集器</strong>会分析记录在 Angular 装饰器中的元数据，并在 <strong><code>.metadata.json</code></strong> 文件中输出元数据信息，每个 <code>.d.ts</code> 文件对应一个。</p>
 <p>你可以将 <code>.metadata.json</code> 视为装饰器的元数据的整体结构的图，它被表示为 <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree" target="_blank">抽象语法树 (AST)</a>。</p>
-<p><strong>提示：</strong> Angular 的 <a href="https://github.com/angular/angular/blob/main/packages/compiler-cli/src/metadata/schema.ts" target="_blank">schema.ts</a> 将 JSON 格式描述为 TypeScript 接口的集合。ons">
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> Angular 的 <a href="https://github.com/angular/angular/blob/main/packages/compiler-cli/src/metadata/schema.ts" target="_blank">schema.ts</a> 将 JSON 格式描述为 TypeScript 接口的集合。</p>
+      </div>
+      </p>
+
+  <h3 id="expression-syntax-limitations">
     <a href="#expression-syntax-limitations" class="docs-anchor" tabindex="-1" aria-label="Link to Expression syntax limitations">表达式语法限制</a>
   </h3>
   <p>AoT 收集器只理解 JavaScript 的子集。
@@ -187,11 +205,11 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 </tr>
 <tr>
 <td align="left">字面量数组</td>
-<td align="left"><code>[&#39;cherries&#39;, &#39;flour&#39;, &#39;sugar&#39;]</code></td>
+<td align="left"><code>['cherries', 'flour', 'sugar']</code></td>
 </tr>
 <tr>
 <td align="left">字面量数组中的展开</td>
-<td align="left"><code>[&#39;apples&#39;, &#39;flour&#39;, …]</code></td>
+<td align="left"><code>['apples', 'flour', …]</code></td>
 </tr>
 <tr>
 <td align="left">调用</td>
@@ -211,15 +229,15 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
 </tr>
 <tr>
 <td align="left">标识引用</td>
-<td align="left"><a href="/api/core/Component"><code>Component</code></a></td>
+<td align="left"><a href="/api/core/Component"><code>组件</code></a></td>
 </tr>
 <tr>
 <td align="left">模板字符串</td>
-<td align="left">pie is ${multiplier} times better than cake</td>
+<td align="left"><code><code>pie is ${multiplier} times better than cake</code></code></td>
 </tr>
 <tr>
 <td align="left">字面量字符串</td>
-<td align="left"><code>&#39;pi&#39;</code></td>
+<td align="left"><code>'pi'</code></td>
 </tr>
 <tr>
 <td align="left">字面量数字</td>
@@ -255,7 +273,14 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
   </div>
   <p>如果表达式使用不支持的语法，收集器会将错误节点写入 <code>.metadata.json</code> 文件。
 如果编译器稍后需要该元数据片段来生成应用代码，则会报告该错误。</p>
-<p><strong>提示：</strong> 如果你希望 <code>ngc</code> 立即报告语法错误，而不是生成带有错误的 <code>.metadata.json</code> 文件，请在 TypeScript 配置文件中设置 <code>strictMetadataEmit</code> 选项。rk" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 如果你希望 <code>ngc</code> 立即报告语法错误，而不是生成带有错误的 <code>.metadata.json</code> 文件，请在 TypeScript 配置文件中设置 <code>strictMetadataEmit</code> 选项。</p>
+      </div>
+      </p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "strictMetadataEmit"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
@@ -447,8 +472,15 @@ When it needs to create a <code>Typical</code> instance, Angular calls the facto
   <p>编译器只能引用<em>导出的符号</em>。</p>
 
   <ul class="docs-list">
-    <li>带装饰器的组件类成员必须是公共或受保护的。
-  你不能将 <a href="/api/core/input"><code>input()</code></a> 属性设为私有。sses-and-functions">
+    <li><p>带装饰器的组件类成员必须是公共或受保护的。
+  你不能将 <a href="/api/core/input"><code>input()</code></a> 属性设为私有。</p>
+</li>
+<li><p>数据绑定的属性（Property）也必须是公共的或受保护的</p>
+</li>
+
+  </ul>
+  
+  <h3 id="supported-classes-and-functions">
     <a href="#supported-classes-and-functions" class="docs-anchor" tabindex="-1" aria-label="Link to Supported classes and functions">支持的类和函数</a>
   </h3>
   <p>只要语法有效，收集器就可以表示使用 <code>new</code> 的函数调用或对象创建。

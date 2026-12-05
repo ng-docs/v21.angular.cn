@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >下表描述了每个 Angular 版本所需的 Node.js、TypeScript 和 RxJS 版本。</p>
+    </header>
+    <p>下表描述了每个 Angular 版本所需的 Node.js、TypeScript 和 RxJS 版本。</p>
 
   <h2 id="actively-supported-versions">
     <a href="#actively-supported-versions" class="docs-anchor" tabindex="-1" aria-label="Link to Actively supported versions">积极支持的版本</a>
@@ -428,8 +429,20 @@
 定位如此广泛的浏览器具有挑战性，因为它们并非都支持现代浏览器的所有特性。
 你需要为你必须支持的浏览器加载腻子脚本（“polyfills”）来弥补。
 请参阅下面的说明，了解如何将腻子脚本包含到你的项目中。</p>
-<p><strong>重点：</strong> 建议的腻子脚本是那些运行完整的 Angular 应用的脚本。
-你可能需要额外的腻子脚本来支持此列表未涵盖的特性。projects" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling polyfills with CLI projects">在 CLI 项目中启用腻子脚本</a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重点：</strong> 建议的腻子脚本是那些运行完整的 Angular 应用的脚本。
+你可能需要额外的腻子脚本来支持此列表未涵盖的特性。</p>
+      </div>
+      </p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 腻子脚本无法神奇地将旧的、慢速的浏览器转换为现代的、快速的浏览器。</p>
+      </div>
+      </p>
+
+  <h2 id="enabling-polyfills-with-cli-projects">
+    <a href="#enabling-polyfills-with-cli-projects" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling polyfills with CLI projects">在 CLI 项目中启用腻子脚本</a>
   </h2>
   <p><a href="tools/cli">Angular CLI</a> 提供了对腻子脚本的支持。
 如果你没有使用 CLI 来创建项目，请参阅<a href="#polyfills-for-non-cli-users">非 CLI 用户的腻子脚本说明</a>。</p>

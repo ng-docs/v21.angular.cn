@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ref="https://developer.chrome.com/docs/devtools/performance/extension" target="_blank">Chrome DevTools 可扩展性 API</a> 集成，可直接在 <a href="https://developer.chrome.com/docs/devtools/performance/overview" target="_blank">Chrome DevTools 性能面板</a> 中展示框架特定的数据和见解。</p>
+    </header>
+    <p>Angular 与 <a href="https://developer.chrome.com/docs/devtools/performance/extension" target="_blank">Chrome DevTools 可扩展性 API</a> 集成，可直接在 <a href="https://developer.chrome.com/docs/devtools/performance/overview" target="_blank">Chrome DevTools 性能面板</a> 中展示框架特定的数据和见解。</p>
 <p>启用集成后，您可以 <a href="https://developer.chrome.com/docs/devtools/performance#record" target="_blank">记录一个性能配置文件</a>，其中包含两组数据：</p>
 
   <ul class="docs-list">
@@ -45,8 +46,14 @@
 <li>在您的应用程序启动代码中包含对 <code>enableProfiling()</code> 的调用（从 <code>@angular/core</code> 导入）。</li>
 
     </ol>
-    <p>注意：
-Angular 性能分析仅在开发模式下工作。="docs-code">
+    <p>
+      <div class="docs-alert docs-alert-note">
+        <p>注意：
+Angular 性能分析仅在开发模式下工作。</p>
+      </div>
+      </p>
+<p>以下是如何在应用程序引导中启用集成以捕获所有可能事件的示例：</p>
+<div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {enableProfiling} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -86,7 +93,7 @@ Angular 性能分析仅在开发模式下工作。="docs-code">
   <ul class="docs-list">
     <li><span class="docs-emoji">🟦 蓝色代表应用程序开发人员编写的 TypeScript 代码（例如：服务、组件构造函数和生命周期钩子等）。</span></li>
 <li><span class="docs-emoji">🟪 紫色代表应用程序开发人员编写并由 Angular 编译器转换的模板代码。</span></li>
-<li><span class="docs-emoji">🟩 绿色代表应用程序代码的入口点并标识执行代码的</span><em>原因</em>。</li>
+<li><span class="docs-emoji"><span class="docs-emoji">🟩 绿色代表应用程序代码的入口点并标识执行代码的</span><em>原因</em>。</span></li>
 
   </ul>
   <p>以下示例在各种实际录制中说明了所描述的颜色编码。</p>

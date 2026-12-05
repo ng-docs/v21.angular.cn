@@ -512,9 +512,10 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
   </div>
   <p>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>TIP:</strong> Check out Angular's <a href="essentials/dependency-injection">要点</a> before diving into this comprehensive guide.</p>
+        <p><strong>提示：</strong> 在深入阅读本综合指南之前，请查看 Angular 的<a href="essentials/dependency-injection">要点</a>。</p>
       </div>
-      en need to reuse and share functionality across different parts of the codebase. <a href="https://en.wikipedia.org/wiki/Dependency_injection" target="_blank">Dependency Injection (DI)</a> helps you achieve this by allowing you to provide dependencies to a class instead of creating them directly inside it. This makes different parts of the application more reusable and easier to manage.</p>
+      </p>
+<p>As an application grows, developers often need to reuse and share functionality across different parts of the codebase. <a href="https://en.wikipedia.org/wiki/Dependency_injection" target="_blank">Dependency Injection (DI)</a> helps you achieve this by allowing you to provide dependencies to a class instead of creating them directly inside it. This makes different parts of the application more reusable and easier to manage.</p>
 <p>在 Angular 中，依赖项通常是服务，但它们也可以是值，例如字符串或函数。应用的注入器（在引导期间自动创建）在需要时实例化依赖项，使用已配置的服务或值的提供者。</p>
 
   <ul class="docs-list">
@@ -581,7 +582,9 @@ Dependency Injection (DI) is a design pattern you use to organize and share code
       </div>
       </p>
 
-  <h2 id="injecting-dependencies-with-inject">API</h2>
+  <h2 id="injecting-dependencies-with-inject">
+    <a href="#injecting-dependencies-with-inject" class="docs-anchor" tabindex="-1" aria-label="Link to Injecting dependencies with inject()">Injecting dependencies with <code>inject()</code></a>
+  </h2>
   <p>You can inject dependencies using Angular's <code>inject()</code> function.</p>
 <p>Here is an example of a navigation bar that injects <code>AnalyticsLogger</code> and Angular <a href="/api/router/Router"><code>路由器</code></a> service to allow users to navigate to a different page while tracking the event.</p>
 <div class="docs-code">

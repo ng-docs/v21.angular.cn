@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    >我们认识到你需要 Angular 框架的稳定性。稳定性确保了可复用的组件和库、教程、工具以及学到的实践经验不会意外地过时。稳定性对于 Angular 周围生态系统的蓬勃发展至关重要。</p>
+    </header>
+    <p>我们认识到你需要 Angular 框架的稳定性。稳定性确保了可复用的组件和库、教程、工具以及学到的实践经验不会意外地过时。稳定性对于 Angular 周围生态系统的蓬勃发展至关重要。</p>
 <p>我们也和你一样，认为 Angular 需要不断发展。我们努力确保你正在构建的基础设施能够持续改进，使你能够与 Web 生态系统的其他部分以及用户的需求保持同步。</p>
 <p>本文档包含我们遵循的实践，旨在为你提供一个领先的应用开发平台，并在稳定性方面取得平衡。我们力求确保未来的变更始终以可预测的方式引入。我们希望每个依赖 Angular 的人都知道何时以及如何添加新特性，并在过时的特性被删除时做好充分准备。</p>
 <p>有时，为了创新并与不断发展的最佳实践、不断变化的依赖项或 Web 平台的转变保持同步，<em>破坏性变更</em>（例如删除 API 或特性）是必要的。这些破坏性变更会经历一个弃用过程，这在我们的<a href="#deprecation-policy">弃用策略</a>中进行了解释。</p>
@@ -21,9 +22,16 @@
 <li>我们遵循此处描述的弃用策略，以便你有时间将你的应用更新到最新的 API 和最佳实践</li>
 
   </ul>
-  <p><strong>有帮助：</strong>本文档中描述的实践适用于 Angular 2.0 及更高版本。
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong>本文档中描述的实践适用于 Angular 2.0 及更高版本。
 如果您当前使用的是 AngularJS，请参阅<a href="https://angular.io/guide/upgrade" title="Upgrading from Angular JS" target="_blank">从 AngularJS 升级</a>。
-<em>AngularJS</em> 是 Angular 所有 v1.x 版本的名称。ndex="-1" aria-label="Link to Angular versioning">Angular 版本控制</a>
+<em>AngularJS</em> 是 Angular 所有 v1.x 版本的名称。</p>
+      </div>
+      </p>
+
+  <h2 id="angular-versioning">
+    <a href="#angular-versioning" class="docs-anchor" tabindex="-1" aria-label="Link to Angular versioning">Angular 版本控制</a>
   </h2>
   <p>Angular 版本号指示了发布所引入的更改级别。
 这种<a href="https://semver.org/" title="Semantic Versioning Specification" target="_blank">语义化版本控制</a>的使用有助于您了解更新到新版本可能产生的影响。</p>
@@ -56,7 +64,14 @@
       </tbody>
     </table>
   </div>
-  <p><strong>提示：</strong> 从 Angular 版本 7 开始，Angular core 和 CLI 的主版本已对齐。这意味着为了在你开发 Angular 应用时使用 CLI，<code>@angular/core</code> 和 CLI 的版本需要相同。 Preview releases">预览版本发布</a>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 从 Angular 版本 7 开始，Angular core 和 CLI 的主版本已对齐。这意味着为了在你开发 Angular 应用时使用 CLI，<code>@angular/core</code> 和 CLI 的版本需要相同。</p>
+      </div>
+      </p>
+
+  <h3 id="preview-releases">
+    <a href="#preview-releases" class="docs-anchor" tabindex="-1" aria-label="Link to Preview releases">预览版本发布</a>
   </h3>
   <p>我们通过为每个主版本和次版本发布提供 "Next" 和发布候选版本 (<code>rc</code>) 预发布版本，让你预览即将发布的内容：</p>
 
@@ -88,7 +103,14 @@
     <a href="#release-frequency" class="docs-anchor" tabindex="-1" aria-label="Link to Release frequency">发布频率</a>
   </h2>
   <p>我们致力于定期的版本发布计划，以便你可以计划和协调你的更新，使其与 Angular 的持续发展保持同步。</p>
-<p><strong>提示：</strong> 日期仅作为一般指导，可能会发生变化。>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 日期仅作为一般指导，可能会发生变化。</p>
+      </div>
+      </p>
+<p>通常，可以预期以下发布周期：</p>
+
+  <ul class="docs-list">
     <li>每 6 个月一次主版本发布</li>
 <li>每个主版本发布包含 1-3 个次版本发布</li>
 <li>几乎每周都会发布补丁版本和预发布版本（<code>next</code> 或 <code>rc</code>）构建</li>
@@ -99,7 +121,14 @@
   <h2 id="support-policy-and-schedule">
     <a href="#support-policy-and-schedule" class="docs-anchor" tabindex="-1" aria-label="Link to Support policy and schedule">支持策略和时间表</a>
   </h2>
-  <p><strong>提示：</strong> 近似日期仅作为一般指导，可能会发生变化。dule" class="docs-anchor" tabindex="-1" aria-label="Link to Release schedule">发布时间表</a>
+  <p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 近似日期仅作为一般指导，可能会发生变化。</p>
+      </div>
+      </p>
+
+  <h3 id="release-schedule">
+    <a href="#release-schedule" class="docs-anchor" tabindex="-1" aria-label="Link to Release schedule">发布时间表</a>
   </h3>
   <!-- Release schedule for upcoming versions is TBA. -->
 

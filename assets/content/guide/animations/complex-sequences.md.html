@@ -10,10 +10,13 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-       <div class="docs-alert docs-alert-important">
+    </header>
+    <p>
+      <div class="docs-alert docs-alert-important">
         <p><strong>IMPORTANT:</strong> The <code>@angular/animations</code> package is now deprecated. The Angular team recommends using native CSS with <code>animate.enter</code> and <code>animate.leave</code> for animations for all new code. Learn more at the new enter and leave <a href="/guide/animations">animation guide</a>. Also see <a href="guide/animations/migration">从 Angular 的 Animations 包迁移</a> to learn how you can start migrating to pure CSS animations in your apps.</p>
       </div>
-      HTML 元素的简单动画。
+      </p>
+<p>到目前为止，我们学习了单个 HTML 元素的简单动画。
 Angular 还允许你为协调的序列制作动画，例如当元素进入和离开页面时，为整个网格或元素列表制作动画。
 你可以选择并行运行多个动画，或者顺序运行离散动画，一个接一个地运行。</p>
 <p>控制复杂动画序列的函数包括：</p>
@@ -123,9 +126,18 @@ Angular 还允许你为协调的序列制作动画，例如当元素进入和离
 <p>以下示例演示了如何使用 <a href="/api/animations/query"><code>query()</code></a> 和 <a href="/api/animations/stagger"><code>stagger()</code></a> 函数为列表（英雄列表）设置动画，按顺序添加每个英雄，并带有轻微的延迟，从上到下。</p>
 
   <ul class="docs-list">
-    <li>使用 <a href="/api/animations/query"><code>query()</code></a> 查找符合特定条件的进入页面的元素le"><code>style()</code></a> 为元素设置相同的初始样式。
-  使其透明并使用 <code>transform</code> 将其移出位置，以便它可以滑入到位。取消变换</p>
-/hero-list-page.ts" header="hero-list-page.ts">
+    <li><p>使用 <a href="/api/animations/query"><code>query()</code></a> 查找符合特定条件的进入页面的元素</p>
+</li>
+<li><p>对于这些元素中的每一个，使用 <a href="/api/animations/style"><code>style()</code></a> 为元素设置相同的初始样式。
+  使其透明并使用 <code>transform</code> 将其移出位置，以便它可以滑入到位。</p>
+</li>
+<li><p>使用 <a href="/api/animations/stagger"><code>stagger()</code></a> 将每个动画延迟 30 毫秒</p>
+</li>
+<li><p>使用自定义定义的缓动曲线为屏幕上的每个元素制作 0.5 秒的动画，同时使其淡入并取消变换</p>
+</li>
+
+  </ul>
+  <div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" header="hero-list-page.ts">
     <div class="docs-code-header"><h3>hero-list-page.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'pageAnimations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
@@ -146,7 +158,12 @@ Angular 还允许你为协调的序列制作动画，例如当元素进入和离
 但你可能也想配置并行发生的动画。
 例如，你可能想为同一元素的两个 CSS 属性设置动画，但为每个属性使用不同的 <code>easing</code> 函数。
 为此，你可以使用动画 <a href="api/animations/group"></a><a href="/api/animations/group"><code>group()</code></a> 函数。</p>
-<p><strong>有帮助：</strong> <a href="api/animations/group"></a><a href="/api/animations/group"><code>group()</code></a> 函数用于对动画<em>步骤</em>进行分组，而不是对动画元素进行分组。de>:enter</code> 和 <code>:leave</code> 上都使用了 <a href="api/animations/group"></a><a href="/api/animations/group"><code>group()</code></a>，并使用了两种不同的时序配置，从而将两个独立的动画并行应用于同一元素。</p>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>有帮助：</strong> <a href="api/animations/group"></a><a href="/api/animations/group"><code>group()</code></a> 函数用于对动画<em>步骤</em>进行分组，而不是对动画元素进行分组。</p>
+      </div>
+      </p>
+<p>下面的示例在 <code>:enter</code> 和 <code>:leave</code> 上都使用了 <a href="api/animations/group"></a><a href="/api/animations/group"><code>group()</code></a>，并使用了两种不同的时序配置，从而将两个独立的动画并行应用于同一元素。</p>
 <div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-groups.ts" header="hero-list-groups.ts (excerpt)">
     <div class="docs-code-header"><h3>hero-list-groups.ts (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -302,15 +319,30 @@ Angular 还允许你为协调的序列制作动画，例如当元素进入和离
 
   <ul class="docs-list">
     <li><p>通过将其不透明度和宽度设置为 0 来隐藏离开 DOM 的元素</p>
-效果。
+</li>
+<li><p>在 300 毫秒内，为一个进入 DOM 的元素添加动画效果。
   在动画期间，该元素呈现其默认宽度和不透明度。</p>
-lass="docs-anchor" tabindex="-1" aria-label="Link to Animating the items of a reordering list">为重新排序的列表的条目添加动画效果</a>
+</li>
+<li><p>如果有多个元素进入或离开 DOM，则会错开每个动画，从页面顶部开始，每个元素之间延迟 50 毫秒</p>
+</li>
+
+  </ul>
+  
+  <h2 id="animating-the-items-of-a-reordering-list">
+    <a href="#animating-the-items-of-a-reordering-list" class="docs-anchor" tabindex="-1" aria-label="Link to Animating the items of a reordering list">为重新排序的列表的条目添加动画效果</a>
   </h2>
   <p>尽管 Angular 开箱即用地正确地为 <code>*ngFor</code> 列表条目设置动画，但如果它们的顺序发生变化，它将无法做到这一点。
 这是因为它会丢失对哪个元素是哪个元素的跟踪，导致动画中断。
 帮助 Angular 跟踪此类元素的唯一方法是将 <a href="/api/core/TrackByFunction"><code>TrackByFunction</code></a> 赋给 <a href="/api/common/NgForOf"><code>NgForOf</code></a> 指令。
 这确保了 Angular 始终知道哪个元素是哪个元素，从而使其能够始终将正确的动画应用于正确的元素。</p>
-<p><strong>重要：</strong> 如果你需要为 <code>*ngFor</code> 列表的条目设置动画，并且这些条目的顺序有可能在运行时发生变化，请始终使用 <a href="/api/core/TrackByFunction"><code>TrackByFunction</code></a>。w-encapsulation" class="docs-anchor" tabindex="-1" aria-label="Link to Animations and Component View Encapsulation">动画和组件视图封装</a>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要：</strong> 如果你需要为 <code>*ngFor</code> 列表的条目设置动画，并且这些条目的顺序有可能在运行时发生变化，请始终使用 <a href="/api/core/TrackByFunction"><code>TrackByFunction</code></a>。</p>
+      </div>
+      </p>
+
+  <h2 id="animations-and-component-view-encapsulation">
+    <a href="#animations-and-component-view-encapsulation" class="docs-anchor" tabindex="-1" aria-label="Link to Animations and Component View Encapsulation">动画和组件视图封装</a>
   </h2>
   <p>Angular animations are based on the components DOM structure and do not directly take <a href="guide/components/styling#style-scoping">View Encapsulation</a> into account, this means that components using <a href="/api/core/ViewEncapsulation#Emulated"><code>ViewEncapsulation.Emulated</code></a> behave exactly as if they were using <a href="/api/core/ViewEncapsulation#None"><code>ViewEncapsulation.None</code></a> (<a href="/api/core/ViewEncapsulation#ShadowDom"><code>ViewEncapsulation.ShadowDom</code></a> and <a href="/api/core/ViewEncapsulation#ExperimentalIsolatedShadowDom"><code>ViewEncapsulation.ExperimentalIsolatedShadowDom</code></a> behave differently as we'll discuss shortly).</p>
 <p>例如，如果 <a href="/api/animations/query"><code>query()</code></a> 函数（你将在动画指南的其余部分中更多地看到它）应用于使用模拟视图封装的组件树的顶部，那么这样的查询将能够识别（并因此为）树的任何深度的 DOM 元素设置动画。</p>

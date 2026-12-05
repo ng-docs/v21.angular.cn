@@ -10,7 +10,9 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     <div class="docs-video-container">
+    </header>
+    
+    <div class="docs-video-container">
       <iframe
       class="docs-video"
       src="https://www.youtube.com/embed/fUSAg4kp2WQ"
@@ -23,7 +25,14 @@
     </div>
     <p>Angular 找不到带有 <code>{{ PLACEHOLDER }}</code> 导出名称的指令。
 这通常是由于缺少导入或指令上缺少 <a href="api/core/Directive#exportAs"><code>exportAs</code></a> 导致的。</p>
-<p><strong>提示：</strong> 这相当于编译器中常见的运行时错误 <a href="errors/NG0301">NG0301：找不到导出</a>。ing-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 这相当于编译器中常见的运行时错误 <a href="errors/NG0301">NG0301：找不到导出</a>。</p>
+      </div>
+      </p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging the error">调试错误</a>
   </h2>
   <p>使用找不到的导出的字符串名称来追踪使用此导出的模板或模块。</p>
 <p>确保所有依赖项都已正确导入并在我们的模块中声明。

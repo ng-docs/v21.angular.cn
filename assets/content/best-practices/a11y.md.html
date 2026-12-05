@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        <p>网络被各种各样的人使用，包括那些有视觉或运动障碍的人。
+    </header>
+    <p>网络被各种各样的人使用，包括那些有视觉或运动障碍的人。
 各种辅助技术可供使用，使这些群体更容易与基于网络的软件应用进行交互。
 此外，将应用设计得更具无障碍性通常会改善所有用户的用户体验。</p>
 <p>要深入了解设计无障碍应用的问题和技巧，请参阅 Google 的 web.dev <a href="https://web.dev/learn/accessibility/" target="_blank">Learn Accessibility</a> 课程。</p>
@@ -33,7 +34,12 @@ Use <a href="guide/templates/binding#binding-dynamic-properties-and-attributes">
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Save document"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><strong>提示：</strong> 按照惯例，HTML 属性（Attribute）使用小写名称 (<code>tabindex</code>)，而属性（Property）使用 camelCase 名称 (<code>tabIndex</code>)。OM APIs or directive inputs that accept structured values (for example, collections of <code>Element</code> references). Use standard property bindings for those cases so the underlying relationship stays synchronized.</p>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 按照惯例，HTML 属性（Attribute）使用小写名称 (<code>tabindex</code>)，而属性（Property）使用 camelCase 名称 (<code>tabIndex</code>)。</p>
+      </div>
+      </p>
+<p>Some ARIA patterns expose DOM APIs or directive inputs that accept structured values (for example, collections of <code>Element</code> references). Use standard property bindings for those cases so the underlying relationship stays synchronized.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -58,8 +64,15 @@ Use <a href="guide/templates/binding#binding-dynamic-properties-and-attributes">
 例如：</p>
 
   <ul class="docs-list">
-    <li><code>LiveAnnouncer</code> 用于为使用 <code>aria-live</code> 区域的屏幕阅读器用户播报消息。
-  有关 <a href="https://www.w3.org/WAI/PF/aria-1.1/states_and_properties#aria-live" target="_blank">aria-live 区域</a>的更多信息，请参阅 W3C 文档。组件中，焦点必须受到约束。get="_blank">Angular CDK 无障碍性概览</a>。</p>
+    <li><p><code>LiveAnnouncer</code> 用于为使用 <code>aria-live</code> 区域的屏幕阅读器用户播报消息。
+  有关 <a href="https://www.w3.org/WAI/PF/aria-1.1/states_and_properties#aria-live" target="_blank">aria-live 区域</a>的更多信息，请参阅 W3C 文档。</p>
+</li>
+<li><p><code>cdkTrapFocus</code> 指令将 Tab 键焦点捕获在元素内。
+  使用它可以为模态对话框等组件创建无障碍体验，在这些组件中，焦点必须受到约束。</p>
+</li>
+
+  </ul>
+  <p>有关这些工具和其他工具的完整详细信息，请参阅 <a href="https://material.angular.dev/cdk/a11y/overview" target="_blank">Angular CDK 无障碍性概览</a>。</p>
 <p>For custom-styled components that need reusable WAI-ARIA interaction patterns, <a href="guide/aria/overview">Angular Aria</a> provides headless directives for patterns such as accordion, combobox, listbox, menu, tabs, and toolbar.
 These directives handle keyboard interaction, ARIA attributes, focus management, and screen reader support while letting you provide the HTML structure and styling for your application.</p>
 

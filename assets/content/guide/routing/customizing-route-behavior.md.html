@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    ular Router 提供了强大的扩展点，允许您自定义路由在应用中的行为。虽然默认的路由行为对大多数应用都适用，但特定需求通常需要自定义实现来优化性能、处理特殊 URL 或实现复杂的路由逻辑。</p>
+    </header>
+    <p>Angular Router 提供了强大的扩展点，允许您自定义路由在应用中的行为。虽然默认的路由行为对大多数应用都适用，但特定需求通常需要自定义实现来优化性能、处理特殊 URL 或实现复杂的路由逻辑。</p>
 <p>当您的应用需要以下功能时，路由定制会变得很有价值：</p>
 
   <ul class="docs-list">
@@ -20,7 +21,19 @@
 <li><strong>动态路由匹配</strong>，基于运行时条件，超越简单的路径模式</li>
 
   </ul>
-  <p><strong>注意：</strong> 在实现自定义策略之前，请确保默认路由行为不满足您的需求。Angular 的默认路由针对常见用例进行了优化，并在性能和简洁性之间取得了最佳平衡。自定义路由策略可能会增加代码复杂性，并且如果管理不当，可能会对内存使用产生性能影响。 <a href="#handle-canceled-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Handle canceled navigations">预加载策略</a>
+  <p>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>注意：</strong> 在实现自定义策略之前，请确保默认路由行为不满足您的需求。Angular 的默认路由针对常见用例进行了优化，并在性能和简洁性之间取得了最佳平衡。自定义路由策略可能会增加代码复杂性，并且如果管理不当，可能会对内存使用产生性能影响。</p>
+      </div>
+      </p>
+
+  <h2 id="router-configuration-options">
+    <a href="#router-configuration-options" class="docs-anchor" tabindex="-1" aria-label="Link to Router configuration options">API</a>
+  </h2>
+  <p>路由复用策略</p>
+
+  <h3 id="handle-canceled-navigations">
+    <a href="#handle-canceled-navigations" class="docs-anchor" tabindex="-1" aria-label="Link to Handle canceled navigations">预加载策略</a>
   </h3>
   <p>URL 处理策略</p>
 <p>自定义路由匹配器</p>
@@ -284,7 +297,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.handles.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">delete</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(oldestKey);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>预加载同时影响网络使用和内存消耗。每个预加载的模块都会消耗带宽并增加应用程序的内存占用。使用计量连接的移动用户可能更喜欢最小化的预加载，而使用快速网络的桌面用户则可以处理激进的预加载策略。nused-route-injectors">
+  </div><p>
+      <div class="docs-alert docs-alert-note">
+        <p>预加载同时影响网络使用和内存消耗。每个预加载的模块都会消耗带宽并增加应用程序的内存占用。使用计量连接的移动用户可能更喜欢最小化的预加载，而使用快速网络的桌面用户则可以处理激进的预加载策略。</p>
+      </div>
+      </p>
+
+  <h3 id="experimental-automatic-cleanup-of-unused-route-injectors">
     <a href="#experimental-automatic-cleanup-of-unused-route-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to (Experimental) Automatic cleanup of unused route injectors">(Experimental) Automatic cleanup of unused route injectors</a>
   </h3>
   <p>By default, Angular does not destroy the injectors of detached routes, even if they are no longer stored by the <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a>. This is primarily because this level of memory management is not commonly needed for most applications.</p>

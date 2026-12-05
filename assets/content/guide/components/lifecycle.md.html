@@ -10,7 +10,13 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-     <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。gular 渲染组件并在一段时间内检查更新过程的不同部分。</p>
+    </header>
+    <p>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>提示：</strong> 本指南假设你已经阅读过<a href="essentials">《要点指南》</a>。如果你是 Angular 新手，请先阅读它。</p>
+      </div>
+      </p>
+<p>组件的<strong>生命周期</strong>是指组件创建和销毁之间发生的一系列步骤。每个步骤都代表了 Angular 渲染组件并在一段时间内检查更新过程的不同部分。</p>
 <p>在你的组件中，你可以实现<strong>生命周期钩子</strong>，以便在这些步骤中运行代码。与特定组件实例相关的生命周期钩子在你的组件类中以方法的形式实现。与整个 Angular 应用相关的生命周期钩子则以接受回调的函数的形式实现。</p>
 <p>组件的生命周期与 Angular 如何随时间推移检查组件变更紧密相关。为了理解这个生命周期，你只需要知道 Angular 会从上到下遍历你的应用树，检查模板绑定是否有变更。下面描述的生命周期钩子在 Angular 执行此遍历时运行。此遍历会精确访问每个组件一次，因此你应该始终避免在此过程的中间进行进一步的状态更改。</p>
 

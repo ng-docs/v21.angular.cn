@@ -10,20 +10,35 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-        <p>Angular 使用 Unicode <em>语言环境标识符</em>（Unicode 语言环境 ID）来查找正确的语言环境数据，以便对文本字符串进行国际化。</p>
+    </header>
+    <p>Angular 使用 Unicode <em>语言环境标识符</em>（Unicode 语言环境 ID）来查找正确的语言环境数据，以便对文本字符串进行国际化。</p>
 
     <div class="docs-callout docs-callout-helpful">
       <h3>Unicode 语言环境 ID</h3>
       
   <ul class="docs-list">
-    <li>语言环境 ID 符合<a href="https://cldr.unicode.org/index/cldr-spec" title="Core Specification | Unicode CLDR Project" target="_blank">Unicode Common Locale Data Repository (CLDR) 核心规范</a>。
-  有关语言环境 ID 的更多信息，请参阅 [Unicode Language and Locale Identifiers][UnicodeCldrDevelopmentCoreSpecificationLocaleIDs]。ditor.org/info/bcp47" title="BCP 47 | RFC Editor" target="_blank">BCP 47 标签</a>作为语言环境 ID 的基础/div>
+    <li><p>语言环境 ID 符合<a href="https://cldr.unicode.org/index/cldr-spec" title="Core Specification | Unicode CLDR Project" target="_blank">Unicode Common Locale Data Repository (CLDR) 核心规范</a>。
+  有关语言环境 ID 的更多信息，请参阅 [Unicode Language and Locale Identifiers][UnicodeCldrDevelopmentCoreSpecificationLocaleIDs]。</p>
+</li>
+<li><p>CLDR 和 Angular 使用<a href="https://www.rfc-editor.org/info/bcp47" title="BCP 47 | RFC Editor" target="_blank">BCP 47 标签</a>作为语言环境 ID 的基础</p>
+</li>
+
+  </ul>
+  
+    </div>
     <p>语言环境 ID 指定了语言、国家以及用于进一步变体或细分的可选代码。
 语言环境 ID 由语言标识符、连字符 (<code>-</code>) 和语言环境扩展名组成。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{language_id}-{locale_extension}</span></span></code></pre>
-  </div><p><strong>提示：</strong> 要准确翻译你的 Angular 项目，你必须确定要将哪些语言和语言环境作为国际化的目标。/p>
+  </div><p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 要准确翻译你的 Angular 项目，你必须确定要将哪些语言和语言环境作为国际化的目标。</p>
+      </div>
+      </p>
+<p>许多国家/地区使用相同的语言，但在用法上有所不同。
+差异包括语法、标点符号、货币格式、十进制数字、日期等等。</p>
+<p>对于本指南中的示例，请使用以下语言和语言环境。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>

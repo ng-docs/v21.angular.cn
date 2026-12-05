@@ -10,7 +10,8 @@
       <docs-icon role="presentation">edit</docs-icon>
     </a>
   </div>
-    p>本页概述了如何创建和发布新的库，以扩展 Angular 的功能。</p>
+    </header>
+    <p>本页概述了如何创建和发布新的库，以扩展 Angular 的功能。</p>
 <p>如果你发现需要在多个应用中解决相同的问题（或者想与其他开发者分享你的解决方案），那么就可以考虑创建一个库。
 一个简单的范例可能是一个将用户发送到你公司网站的按钮，它可以包含在你公司构建的所有应用中。</p>
 
@@ -37,9 +38,11 @@ It is also an excellent indication to consumers of the registry to differentiate
     <p><code>ng generate</code> 命令会在你的工作区中创建 <code>projects/my-lib</code> 文件夹，其中包含一个组件。</p>
 <p>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>HELPFUL:</strong> For more details on how a library project is structured, refer to the <a href="reference/configs/file-structure#library-project-files">库项目文件</a> section of the <a href="reference/configs/file-structure">Project File Structure guide</a>.</p>
+        <p><strong>提示：</strong> 有关库项目结构方式的更多详细信息，请参阅<a href="reference/configs/file-structure">项目文件结构指南</a>的<a href="reference/configs/file-structure#library-project-files">库项目文件</a>部分。</p>
       </div>
-      工作区</a>。</p>
+      </p>
+<p>使用单一代码仓模型，以便为多个项目使用同一个工作区。
+请参阅<a href="reference/configs/file-structure#multiple-projects">建立多项目工作区</a>。</p>
 <p>当你生成新的库时，工作区配置文件 <code>angular.json</code> 会使用 <code>library</code> 类型的项目进行更新。</p>
 <div class="docs-code">
     
@@ -78,16 +81,46 @@ It is also an excellent indication to consumers of the registry to differentiate
   <ul class="docs-list">
     <li><p>诸如组件和管道之类的对象声明应设计为无状态的，这意味着它们不依赖或更改外部变量。
   如果你确实依赖于状态，则需要评估每种情况，并确定它是应用状态还是库将管理的状态。</p>
- library.
-For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-shakable providers</a>.</p>
 </li>
-<li><p>If you register global service providers expose a <code>provideXYZ()</code> provider function.</p>
+<li><p>组件在内部订阅的任何可观察者都应在这些组件的生命周期内进行清理和处理</p>
 </li>
-<li><p>If your library provides optional services that might not be used by all client applications, support proper tree-shaking for that case by using the <a href="guide/di/lightweight-injection-tokens">lightweight token design pattern</a></p>
+<li><p>组件应通过输入公开其交互以提供上下文，并通过输出将事件传达给其他组件</p>
+</li>
+<li><p>检查所有内部依赖。</p>
+
+  <ul class="docs-list">
+    <li>对于组件或服务中使用的自定义类或接口，请检查它们是否依赖于也需要迁移的其他类或接口</li>
+<li>同样，如果你的库代码依赖于某个服务，则该服务也需要迁移</li>
+<li>如果你的库代码或其模板依赖于其他库（例如 Angular Material），则必须使用这些依赖项配置你的库</li>
+
+  </ul>
+  </li>
+<li><p>考虑如何向客户端应用提供服务。</p>
+
+  <ul class="docs-list">
+    <li><p>服务应声明自己的提供者，而不是在 NgModule 或组件中声明提供者。
+声明提供者会使该服务具有 <em>摇树优化</em> 能力。
+这种做法使编译器可以将服务从捆绑包中排除，前提是它永远不会注入到导入库的应用中。
+有关此内容的更多信息，请参阅<a href="guide/di/lightweight-injection-tokens">可摇树优化的提供者</a>。</p>
+</li>
+<li><p>如果你注册全局服务提供者，请公开一个 <code>provideXYZ()</code> 提供者函数。</p>
+</li>
+<li><p>如果你的库提供客户端应用可能不会全部使用的可选服务，请通过使用<a href="guide/di/lightweight-injection-tokens">轻量级令牌设计模式</a>来支持这种情况下的正确摇树优化</p>
 </li>
 
   </ul>
-  v/components/sidenav/overview" target="_blank">MatSideNav</a> 和 <a href="https://material.angular.dev/components/toolbar/overview" target="_blank">MatToolbar</a> 组件一起使用。</p>
+  </li>
+
+  </ul>
+  
+  <h2 id="integrating-with-the-cli-using-code-generation-schematics">
+    <a href="#integrating-with-the-cli-using-code-generation-schematics" class="docs-anchor" tabindex="-1" aria-label="Link to Integrating with the CLI using code-generation schematics">使用代码生成原理图与 CLI 集成</a>
+  </h2>
+  <p>库通常包含<em>可复用的代码</em>，这些代码定义了组件、服务和其他 Angular 工件（管道、指令），你可以将它们导入到项目中。
+库被打包成 npm 包以供发布和共享。
+此包还可以包含原理图，这些原理图提供直接在你的项目中生成或转换代码的说明，就像 CLI 使用 <code>ng generate component</code> 创建通用新组件一样。
+例如，与库打包在一起的原理图可以为 Angular CLI 提供所需信息，以生成一个配置和使用该库中定义的特定功能或功能集的组件。
+一个例子是 <a href="https://material.angular.dev/guide/schematics#navigation-schematic" target="_blank">Angular Material 的导航原理图</a>，它配置了 CDK 的 <a href="https://material.angular.dev/cdk/layout/overview#breakpointobserver" target="_blank">BreakpointObserver</a>，并将其与 Material 的 <a href="https://material.angular.dev/components/sidenav/overview" target="_blank">MatSideNav</a> 和 <a href="https://material.angular.dev/components/toolbar/overview" target="_blank">MatToolbar</a> 组件一起使用。</p>
 <p>创建并包含以下类型的原理图：</p>
 
   <ul class="docs-list">
@@ -125,8 +158,13 @@ For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-sh
   </h2>
   <p>在你的 Angular 库中，可分发文件可以包含其他资产，例如主题文件、Sass mixin 或文档（如变更日志）。
 有关更多信息，请参阅<a href="https://github.com/ng-packagr/ng-packagr/blob/master/docs/copy-assets.md" target="_blank">在构建过程中将资产复制到库中</a>和<a href="https://github.com/ng-packagr/ng-packagr/blob/master/docs/embed-assets-css.md" target="_blank">在组件样式中嵌入资产</a>。</p>
-<p><strong>重要提示：</strong> 当包含 Sass mixin 或预编译 CSS 等其他资产时。
-你需要手动将这些添加到主入口点的 <code>package.json</code> 中的条件 <a href="tools/libraries/angular-package-format#quotexportsquot">“exports”</a> 中。而允许库作者配置额外的导出子路径或自定义条件。</p>
+<p>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>重要提示：</strong> 当包含 Sass mixin 或预编译 CSS 等其他资产时。
+你需要手动将这些添加到主入口点的 <code>package.json</code> 中的条件 <a href="tools/libraries/angular-package-format#quotexportsquot">“exports”</a> 中。</p>
+      </div>
+      </p>
+<p><code>ng-packagr</code> 会将手写的 <code>"exports"</code> 与自动生成的 <code>"exports"</code> 合并，从而允许库作者配置额外的导出子路径或自定义条件。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"exports"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
@@ -177,9 +215,16 @@ For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-sh
   </h3>
   <p>如果你尚未将你的库作为 npm 包发布，然后又从 npm 将该包安装回你的应用中，那么构建步骤非常重要。
 例如，如果你克隆了你的 git 仓库并运行 <code>npm install</code>，那么如果尚未构建你的库，你的编辑器会将 <code>my-lib</code> 导入显示为丢失。</p>
-<p><strong>提示：</strong> 当你在 Angular 应用中从库导入某些内容时，Angular 会查找库名称和磁盘上位置之间的映射表。
+<p>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>提示：</strong> 当你在 Angular 应用中从库导入某些内容时，Angular 会查找库名称和磁盘上位置之间的映射表。
 当你安装库包时，映射表位于 <code>node_modules</code> 文件夹中。
-当你构建自己的库时，它必须在你的 <code>tsconfig</code> 路径中找到映射表。k/module-resolution.html#path-mapping" target="_blank">路径映射概览</a>。</p>
+当你构建自己的库时，它必须在你的 <code>tsconfig</code> 路径中找到映射表。</p>
+      </div>
+      </p>
+<p>使用 Angular CLI 生成库会自动将其路径添加到 <code>tsconfig</code> 文件中。
+Angular CLI 使用 <code>tsconfig</code> 路径来告知构建体系在哪里可以找到该库。</p>
+<p>有关更多信息，请参阅 <a href="https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping" target="_blank">路径映射概览</a>。</p>
 <p>如果你发现对库的更改未反映在你的应用中，则你的应用可能正在使用该库的旧版本构建。</p>
 <p>你可以在每次更改库时都重新构建它，但是这个额外的步骤会花费时间。
 <em>增量构建</em> 功能改进了库开发体验。
@@ -187,8 +232,15 @@ For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-sh
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --watch</span></span></code></pre>
-  </div><p>增量构建可以在你的开发环境中作为后台进程运行。
-要利用此特性，请将 <code>--watch</code> 标志添加到 build 命令中：code>, is based on <code>esbuild</code>, and is included in all new Angular CLI projects</li>
+  </div><p>
+      <div class="docs-alert docs-alert-important">
+        <p>增量构建可以在你的开发环境中作为后台进程运行。
+要利用此特性，请将 <code>--watch</code> 标志添加到 build 命令中：</p>
+      </div>
+      </p>
+
+  <ul class="docs-list">
+    <li>The build system for applications, <code>@angular/build</code>, is based on <code>esbuild</code>, and is included in all new Angular CLI projects</li>
 <li>应用的构建体系 <code>@angular-devkit/build-angular</code> 基于 <code>webpack</code>，并且包含在所有新的 Angular CLI 项目中</li>
 
   </ul>
@@ -202,7 +254,20 @@ For more about this, see <a href="guide/di/lightweight-injection-tokens">Tree-sh
 TypeScript 路径映射<em>不应</em>指向库源码 <code>.ts</code> 文件。</a>
   </h3>
   <p>发布库</p>
-<p>发布库时可以使用两种分发格式：figuring the consuming application">Partial-Ivy（推荐）</a>
+<p>
+      <div class="docs-alert docs-alert-note">
+        <p>发布库时可以使用两种分发格式：</p>
+      </div>
+      </p>
+
+  <ul class="docs-list">
+    <li>分发格式</li>
+<li>详情</li>
+
+  </ul>
+  
+  <h4 id="configuring-the-consuming-application">
+    <a href="#configuring-the-consuming-application" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring the consuming application">Partial-Ivy（推荐）</a>
   </h4>
   <p>包含可移植代码，这些代码可以被使用任何 Angular v12 及更高版本构建的 Ivy 应用使用。</p>
 <div class="docs-code">
