@@ -10,7 +10,7 @@ import {
   TerminalHandler,
   TerminalType,
   TypingsLoader
-} from "./chunk-XCMHA4MO.js";
+} from "./chunk-S2IPLUKR.js";
 import {
   EmbeddedTutorialManager
 } from "./chunk-STFWLVVB.js";
@@ -223,7 +223,7 @@ var InjectAsyncImpl = class _InjectAsyncImpl {
  * found in the LICENSE file at https://angular.dev/license
  */
 function injectNodeRuntimeSandbox(injector) {
-  return injectAsync(injector, () => import("./chunk-Q3ZX6SQU.js").then((c) => c.NodeRuntimeSandbox));
+  return injectAsync(injector, () => import("./chunk-OSWT5BOM.js").then((c) => c.NodeRuntimeSandbox));
 }
 
 // src/app/editor/embedded-editor.component.ts
@@ -32744,4 +32744,4 @@ export {
   EMBEDDED_EDITOR_SELECTOR,
   EmbeddedEditor
 };
-//# sourceMappingURL=chunk-4SJ6INYG.js.map
+//# sourceMappingURL=chunk-U44AT7JZ.js.map

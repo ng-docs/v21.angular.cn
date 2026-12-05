@@ -1,9 +1,9 @@
 import {
   injectAsync,
   injectNodeRuntimeSandbox
-} from "./chunk-4SJ6INYG.js";
+} from "./chunk-U44AT7JZ.js";
 import "./chunk-EELMSHSU.js";
-import "./chunk-XCMHA4MO.js";
+import "./chunk-S2IPLUKR.js";
 import "./chunk-STFWLVVB.js";
 import "./chunk-ZPNJDY77.js";
 import {
@@ -11,7 +11,7 @@ import {
   CdkMenuItem,
   CdkMenuTrigger
 } from "./chunk-BB7IGX5T.js";
-import "./chunk-5LGYKCIJ.js";
+import "./chunk-NHUWWGU6.js";
 import "./chunk-2Z6AOL6P.js";
 import {
   IconComponent
@@ -184,7 +184,7 @@ var PlaygroundComponent = class _PlaygroundComponent {
     });
     forkJoin({
       nodeRuntimeSandbox: injectNodeRuntimeSandbox(this.environmentInjector),
-      embeddedEditorComponent: import("./chunk-G2AN5CXC.js").then((c) => c.EmbeddedEditor)
+      embeddedEditorComponent: import("./chunk-J3GWQCVD.js").then((c) => c.EmbeddedEditor)
     }).pipe(tap(({ nodeRuntimeSandbox, embeddedEditorComponent }) => {
       this.nodeRuntimeSandbox = nodeRuntimeSandbox;
       this.embeddedEditorComponent = embeddedEditorComponent;
@@ -210,7 +210,7 @@ var PlaygroundComponent = class _PlaygroundComponent {
     }
   }
   async loadTemplate(tutorialPath) {
-    const embeddedTutorialManager = await injectAsync(this.environmentInjector, () => import("./chunk-G2AN5CXC.js").then((c) => c.EmbeddedTutorialManager));
+    const embeddedTutorialManager = await injectAsync(this.environmentInjector, () => import("./chunk-J3GWQCVD.js").then((c) => c.EmbeddedTutorialManager));
     await embeddedTutorialManager.fetchAndSetTutorialFiles(tutorialPath);
   }
   static \u0275fac = function PlaygroundComponent_Factory(__ngFactoryType__) {
@@ -253,4 +253,4 @@ var PlaygroundComponent = class _PlaygroundComponent {
 export {
   PlaygroundComponent as default
 };
-//# sourceMappingURL=chunk-PY7GPHCT.js.map
+//# sourceMappingURL=chunk-KBLLUP44.js.map

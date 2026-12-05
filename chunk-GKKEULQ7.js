@@ -84,7 +84,7 @@ var CodeBlock = class _CodeBlock {
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(CodeBlock, [{
     type: Component,
-    args: [{ selector: "adev-code-block", template: `<pre><code [innerHTML]="highlightedCode() | async"></code></pre>`, imports: [AsyncPipe], changeDetection: ChangeDetectionStrategy.OnPush, styles: ["/* angular:styles/component:scss;591ef2c6438cb9b3245eb580b74fd8dee6a63fee0bdee051bd1425a87602b942;/tmp/bazel_v21_new/sandbox/processwrapper-sandbox/259/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/features/home/components/code-block/code-block.ts */\n::ng-deep pre {\n  margin: 0;\n}\n/*# sourceMappingURL=code-block.css.map */\n"] }]
+    args: [{ selector: "adev-code-block", template: `<pre><code [innerHTML]="highlightedCode() | async"></code></pre>`, imports: [AsyncPipe], changeDetection: ChangeDetectionStrategy.OnPush, styles: ["/* angular:styles/component:scss;591ef2c6438cb9b3245eb580b74fd8dee6a63fee0bdee051bd1425a87602b942;/tmp/bazel_v21_new/sandbox/processwrapper-sandbox/51/execroot/_main/bazel-out/k8-fastbuild/bin/adev/src/app/features/home/components/code-block/code-block.ts */\n::ng-deep pre {\n  margin: 0;\n}\n/*# sourceMappingURL=code-block.css.map */\n"] }]
   }], null, { code: [{ type: Input, args: [{ isSignal: true, alias: "code", required: true }] }], language: [{ type: Input, args: [{ isSignal: true, alias: "language", required: false }] }] });
 })();
 (() => {
@@ -94,4 +94,4 @@ var CodeBlock = class _CodeBlock {
 export {
   CodeBlock
 };
-//# sourceMappingURL=chunk-L2FWBY2K.js.map
+//# sourceMappingURL=chunk-GKKEULQ7.js.map

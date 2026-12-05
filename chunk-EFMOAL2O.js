@@ -76,9 +76,9 @@ init_core();
  * Use of this source code is governed by an MIT-style license that can be
  * found in the LICENSE file at https://angular.dev/license
  */
-var Home_ng_template_38_Defer_1_DepsFn = () => [import("./chunk-GZ5H2GCQ.js").then((m) => m.SignalsDemo)];
-var Home_ng_template_40_Defer_1_DepsFn = () => [import("./chunk-IJNORPHT.js").then((m) => m.ControlFlowExample)];
-var Home_ng_template_42_Defer_1_DepsFn = () => [import("./chunk-L2LXTNCF.js").then((m) => m.DeferrableViewsExample)];
+var Home_ng_template_38_Defer_1_DepsFn = () => [import("./chunk-7F43WO66.js").then((m) => m.SignalsDemo)];
+var Home_ng_template_40_Defer_1_DepsFn = () => [import("./chunk-5ODLO6HD.js").then((m) => m.ControlFlowExample)];
+var Home_ng_template_42_Defer_1_DepsFn = () => [import("./chunk-DVEBVF7K.js").then((m) => m.DeferrableViewsExample)];
 var Home_ng_template_44_Defer_1_DepsFn = () => [import("./chunk-3ENFO4Y3.js").then((m) => m.HydrationExample)];
 function Home_Conditional_13_Template(rf, ctx) {
   if (rf & 1) {
@@ -1155,7 +1155,7 @@ section[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {
 /*# sourceMappingURL=home.component.css.map */`], changeDetection: 0 });
 };
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadataAsync(Home, () => [import("./chunk-GZ5H2GCQ.js").then((m) => m.SignalsDemo), import("./chunk-IJNORPHT.js").then((m) => m.ControlFlowExample), import("./chunk-L2LXTNCF.js").then((m) => m.DeferrableViewsExample), import("./chunk-3ENFO4Y3.js").then((m) => m.HydrationExample)], (SignalsDemo, ControlFlowExample, DeferrableViewsExample, HydrationExample) => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadataAsync(Home, () => [import("./chunk-7F43WO66.js").then((m) => m.SignalsDemo), import("./chunk-5ODLO6HD.js").then((m) => m.ControlFlowExample), import("./chunk-DVEBVF7K.js").then((m) => m.DeferrableViewsExample), import("./chunk-3ENFO4Y3.js").then((m) => m.HydrationExample)], (SignalsDemo, ControlFlowExample, DeferrableViewsExample, HydrationExample) => {
     setClassMetadata(Home, [{
       type: Component,
       args: [{ selector: "adev-home", imports: [
@@ -2204,4 +2204,4 @@ section h2 {
 export {
   Home as default
 };
-//# sourceMappingURL=chunk-JEMISWH4.js.map
+//# sourceMappingURL=chunk-EFMOAL2O.js.map

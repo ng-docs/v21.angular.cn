@@ -1,6 +1,6 @@
 import {
   CodeBlock
-} from "./chunk-L2FWBY2K.js";
+} from "./chunk-GKKEULQ7.js";
 import "./chunk-WOSD6AEJ.js";
 import "./chunk-NNQ5QXFK.js";
 import "./chunk-KKTVAZN4.js";
@@ -246,4 +246,4 @@ var htmlExample = `
 export {
   SignalsDemo
 };
-//# sourceMappingURL=chunk-GZ5H2GCQ.js.map
+//# sourceMappingURL=chunk-7F43WO66.js.map

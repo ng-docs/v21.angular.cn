@@ -18,7 +18,7 @@ import {
 } from "./chunk-BB7IGX5T.js";
 import {
   ErrorSnackBar
-} from "./chunk-5LGYKCIJ.js";
+} from "./chunk-NHUWWGU6.js";
 import {
   MatSnackBar
 } from "./chunk-2Z6AOL6P.js";
@@ -2265,7 +2265,7 @@ var PREVIEWS_COMPONENTS_MAP = {
   ["adev/src/content/examples/structural-directives/src/app/hero-switch.components.ts_ConfusedHeroComponent"]: () => import("./chunk-R2THHNCL.js").then((c) => c.ConfusedHeroComponent),
   ["adev/src/content/examples/structural-directives/src/app/hero-switch.components.ts_UnknownHeroComponent"]: () => import("./chunk-R2THHNCL.js").then((c) => c.UnknownHeroComponent),
   ["adev/src/content/examples/structural-directives/src/app/hero.component.ts"]: () => import("./chunk-S6X3KA7T.js").then((c) => c.HeroComponent),
-  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-TVNMKH2O.js").then((c) => c.App),
+  ["adev/src/content/examples/v21-game-world/src/app/app.ts"]: () => import("./chunk-SZTZLIJF.js").then((c) => c.App),
   ["adev/src/content/examples/animations/src/app/animations-package/auto-height.ts"]: () => import("./chunk-RJESDHCY.js").then((c) => c.AutoHeight),
   ["adev/src/content/examples/animations/src/app/animations-package/increment-decrement.ts"]: () => import("./chunk-H6OJLR3X.js").then((c) => c.IncrementDecrement),
   ["adev/src/content/examples/animations/src/app/animations-package/insert-remove.ts"]: () => import("./chunk-IZEGPKPJ.js").then((c) => c.InsertRemove),
@@ -2753,7 +2753,7 @@ var commonReferenceRouteData = {
   displaySecondaryNav: true
 };
 var referencePageRoutes = mapNavigationItemsToRoutes(referenceNavigationItems.filter((r) => r.path === DEFAULT_PAGES.REFERENCE), __spreadValues({
-  loadComponent: () => import("./chunk-K7ADLWHJ.js"),
+  loadComponent: () => import("./chunk-UUU4FNJU.js"),
   data: commonReferenceRouteData
 }, false ? { \u0275entryName: "src/app/features/references/api-reference-list/api-reference-list.component.ts" } : {}));
 var updateGuidePageRoute = __spreadValues({
@@ -2789,7 +2789,7 @@ var docsTutorialsRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.fi
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/docs/docs.component.ts" } : {}));
 var tutorialComponentRoutes = mapNavigationItemsToRoutes(tutorialsNavigationItems.filter((route) => route.path !== DEFAULT_PAGES.TUTORIALS), __spreadValues({
-  loadComponent: () => import("./chunk-JYAGBVCR.js"),
+  loadComponent: () => import("./chunk-BWKTNQQ2.js"),
   data: __spreadValues({}, commonTutorialRouteData)
 }, false ? { \u0275entryName: "src/app/features/tutorial/tutorial.component.ts" } : {}));
 var TUTORIALS_ROUTES = [...docsTutorialsRoutes, ...tutorialComponentRoutes];
@@ -2807,7 +2807,7 @@ var routes = [
     children: [
       __spreadValues({
         path: "",
-        loadComponent: () => import("./chunk-JEMISWH4.js"),
+        loadComponent: () => import("./chunk-EFMOAL2O.js"),
         data: { label: "Home" }
       }, false ? { \u0275entryName: "src/app/features/home/home.component.ts" } : {}),
       {
@@ -2820,7 +2820,7 @@ var routes = [
       },
       __spreadValues({
         path: PAGE_PREFIX.PLAYGROUND,
-        loadComponent: () => import("./chunk-PY7GPHCT.js"),
+        loadComponent: () => import("./chunk-KBLLUP44.js"),
         data: __spreadProps(__spreadValues({}, commonTutorialRouteData), { label: "Playground" })
       }, false ? { \u0275entryName: "src/app/features/playground/playground.component.ts" } : {}),
       ...SUB_NAVIGATION_ROUTES,

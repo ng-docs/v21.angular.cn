@@ -1,6 +1,6 @@
 import {
   CodeBlock
-} from "./chunk-L2FWBY2K.js";
+} from "./chunk-GKKEULQ7.js";
 import "./chunk-WOSD6AEJ.js";
 import "./chunk-NNQ5QXFK.js";
 import "./chunk-KKTVAZN4.js";
@@ -166,4 +166,4 @@ var exampleHtml = `
 export {
   DeferrableViewsExample
 };
-//# sourceMappingURL=chunk-L2LXTNCF.js.map
+//# sourceMappingURL=chunk-DVEBVF7K.js.map
