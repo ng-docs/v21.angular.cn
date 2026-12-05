@@ -1,0 +1,109 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">建立 HttpClient</h1>
+    <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/http/setup.md" title="Edit this page" aria-label="Edit this page">
+      <!-- Pencil -->
+      <docs-icon role="presentation">edit</docs-icon>
+    </a>
+  </div>
+    </header>
+    <p>在你的应用中使用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 之前，必须使用 <a href="guide/di">依赖注入</a> 来配置它。</p>
+
+  <h2 id="providing-httpclient-through-dependency-injection">通过依赖注入提供 <code>HttpClient</code></h2>
+  <p><a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 辅助函数来提供，大多数应用会在 <code>app.config.ts</code> 文件中的应用 <code>providers</code> 中包含它。</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>如果你的应用改用基于 NgModule 的引导方式，你可以将 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 包含在你的应用的 NgModule 的 providers 中：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ... other application configuration</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>然后，你可以将 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 服务注入到你的组件、服务或其他类的依赖中：</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providedIn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ConfigService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This service can now make HTTP requests via `this.http`.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="configuring-features-of-httpclient">配置 <code>HttpClient</code> 的特性</h2>
+  <p><a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 接受一个可选特性配置列表，用于启用或配置客户端不同方面的行为。本节详细介绍了可选特性及其用法。</p>
+
+  <h3 id="withfetch">
+    <a href="#withfetch" class="docs-anchor" tabindex="-1" aria-label="Link to withFetch"><code>withFetch</code></a>
+  </h3>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/common/http/withFetch">withFetch</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>默认情况下，<a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 使用 <a href="https://developer.mozilla.org/docs/Web/API/XMLHttpRequest" target="_blank"><code>XMLHttpRequest</code></a> API 来发起请求。 <a href="/api/common/http/withFetch"><code>withFetch</code></a> 特性会将客户端切换为使用 <a href="https://developer.mozilla.org/docs/Web/API/Fetch_API" target="_blank"><code>fetch</code></a> API。</p>
+<p><code>fetch</code> 是一个更现代的 API，在一些不支持 <code>XMLHttpRequest</code> 的环境中可用。它确实有一些限制，例如不生成上传进度事件。</p>
+
+  <h3 id="withinterceptors">withInterceptors(...)</h3>
+  <p><a href="/api/common/http/withInterceptors"><code>withInterceptors</code></a> 配置将处理通过 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 发起的请求的拦截器函数集。有关更多信息，请参阅 <a href="guide/http/interceptors">拦截器指南</a>。</p>
+
+  <h3 id="withinterceptorsfromdi">withInterceptorsFromDi()</h3>
+  <p><a href="/api/common/http/withInterceptorsFromDi"><code>withInterceptorsFromDi</code></a> 在 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 配置中包含了旧式的基于类的拦截器。有关更多信息，请参阅 <a href="guide/http/interceptors">拦截器指南</a>。</p>
+<p><strong>有帮助：</strong> 函数式拦截器（通过 <a href="/api/common/http/withInterceptors"><code>withInterceptors</code></a>）具有更可预测的排序，我们推荐使用它们而不是基于 DI 的拦截器。  <p>默认情况下，当你在给定注入器中使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a> 配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 时，此配置将覆盖父注入器中可能存在的任何 <code>HttpClient</code> 配置。</p>
+<p>当你添加 <a href="/api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent()</code></a> 时，<code>HttpClient</code> 将被配置为将请求传递给父注入器中的 <code>HttpClient</code> 实例，一旦它们通过了此级别的任何已配置拦截器。如果你想在子注入器中<em>添加</em>拦截器，同时仍然通过父注入器的拦截器发送请求，这将非常有用。</p>
+<p><strong>关键：</strong>你必须在当前注入器之上配置一个 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 实例，否则此选项无效，当你尝试使用它时会遇到运行时错误。t"><code>withJsonpSupport</code></a> 会启用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 上的 <code>.jsonp()</code> 方法，该方法通过 <a href="https://en.wikipedia.org/wiki/JSONP" target="_blank">JSONP 约定</a>发起 GET 请求，用于跨域加载数据。</p>
+<p><strong>提示：</strong> 如果可能，请优先使用 <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> 而不是 JSONP 来发出跨域请求。figuration(...)</h3>
+  <p>包含此选项允许自定义 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 内置的 XSRF 安全功能。有关更多信息，请参阅 <a href="best-practices/security">安全指南</a>。</p>
+
+  <h3 id="withnoxsrfprotection">withNoXsrfProtection()</h3>
+  <p>包含此选项将禁用 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 内置的 XSRF 安全功能。有关更多信息，请参阅 <a href="best-practices/security">安全指南</a>。</p>
+
+  <h2 id="httpclientmodule-based-configuration">基于 <code>HttpClientModule</code> 的配置</h2>
+  <p>一些应用可能使用基于 NgModules 的旧版 API 来配置 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a>。</p>
+<p>下表列出了 <code>@angular/common/http</code> 中可用的 NgModule 以及它们与上述提供者配置函数的关系。</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th><strong>NgModule</strong></th>
+<th><a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a> 等效项</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="/api/common/http/HttpClientModule"><code>HttpClientModule</code></a></td>
+<td><code>provideHttpClient(withInterceptorsFromDi())</code></td>
+</tr>
+<tr>
+<td><a href="/api/common/http/HttpClientJsonpModule"><code>HttpClientJsonpModule</code></a></td>
+<td><a href="/api/common/http/withJsonpSupport"><code>withJsonpSupport()</code></a></td>
+</tr>
+<tr>
+<td><code>HttpClientXsrfModule.withOptions(...)</code></td>
+<td><code>withXsrfConfiguration(...)</code></td>
+</tr>
+<tr>
+<td><a href="/api/common/http/HttpClientXsrfModule#disable"><code>HttpClientXsrfModule.disable()</code></a></td>
+<td><a href="/api/common/http/withNoXsrfProtection"><code>withNoXsrfProtection()</code></a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+    <div class="docs-callout docs-callout-important">
+      <h3>在多个注入器中使用 HttpClientModule 时要小心</h3>
+      <p>当 <a href="/api/common/http/HttpClientModule"><code>HttpClientModule</code></a> 出现在多个注入器中时，拦截器的行为定义不清，并且取决于确切的选项和提供者/导入顺序。</p>
+<p>对于多注入器配置，请优先使用 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient</code></a>，因为它具有更稳定的行为。请参阅上面的 <a href="/api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent</code></a> 特性。</p>
+
+    </div>
+    
