@@ -402,15 +402,14 @@ These aren't real attributes but are here to demonstrate what is going on under 
     <table>
       <thead>
         <tr>
-<th align="left">您如何使用 <a href="/api/core/Component"><code>@Component()</code></a>（或 <a href="/api/core/Directive"><code>@Directive()</code></a>）装饰器提供服务决定了它们的可见性。
-以下各节将演示 <code>providers</code> 和 <code>viewProviders</code>，以及使用 <code>skipSelf</code> 和 <code>host</code> 修改服务可见性的方法。</th>
+<th align="left">@Component({ providers: [SomeService] })</th>
 <th align="left">详情</th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td align="left"><code>数组</code></td>
+<td align="left"><code>@Component({ viewProviders: [SomeService] })</code></td>
 <td align="left">在下面的示例中，你将看到 Angular 应用的逻辑树。
 为了说明注入器如何在模板上下文中工作，逻辑树将表示应用的 HTML 结构。
 例如，逻辑树将显示 <code>&lt;child-component&gt;</code> 是 <code>&lt;parent-component&gt;</code> 的直接子组件。</td>
@@ -422,7 +421,7 @@ These aren't real attributes but are here to demonstrate what is going on under 
 </tr>
 <tr>
 <td align="left"><a href="/api/core/ApplicationConfig"><code>详情</code></a></td>
-<td align="left">@Component({ viewProviders: [SomeService] })</td>
+<td align="left">@Inject(Token)=&gt;Value</td>
 </tr>
 
       </tbody>
