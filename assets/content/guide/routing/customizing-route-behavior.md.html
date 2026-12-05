@@ -303,7 +303,7 @@
       </p>
 
   <h3 id="experimental-automatic-cleanup-of-unused-route-injectors">
-    <a href="#experimental-automatic-cleanup-of-unused-route-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to (Experimental) Automatic cleanup of unused route injectors">(Experimental) Automatic cleanup of unused route injectors</a>
+    <a href="#experimental-automatic-cleanup-of-unused-route-injectors" class="docs-anchor" tabindex="-1" aria-label="Link to (Experimental) Automatic cleanup of unused route injectors">（实验性）自动清理未使用的路由注入器</a>
   </h3>
   <p>默认情况下，Angular 不会销毁已分离路由的注入器，即使它们不再由 <a href="/api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> 存储。这主要是因为大多数应用通常不需要这种级别的内存管理。</p>
 <p>要启用未使用路由注入器的自动清理，你可以在路由器配置中使用 <a href="/api/router/withExperimentalAutoCleanupInjectors"><code>withExperimentalAutoCleanupInjectors</code></a> 功能。该功能会在导航后检查策略当前存储了哪些路由，并销毁那些当前未被复用策略存储的已分离路由的注入器。</p>
@@ -724,7 +724,7 @@
   <ul class="docs-list">
     <li>不可能匹配时提前返回</li>
 <li>避免 API 调用或复杂正则表达式等昂贵操作</li>
-<li>Consider caching results for repeated URL patterns</li>
+<li>考虑为重复的 URL 模式缓存结果</li>
 
   </ul>
   <p>虽然自定义匹配器能优雅地解决复杂路由需求，但过度使用会使路由配置更难理解和维护。请将自定义匹配器保留给标准路径匹配确实不足的场景。</p>

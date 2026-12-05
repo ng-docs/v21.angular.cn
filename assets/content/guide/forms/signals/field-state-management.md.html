@@ -100,12 +100,12 @@
 <tr>
 <td><strong><a href="#interaction-state">Interaction</a></strong></td>
 <td><code>touched()</code></td>
-<td>User has focused and blurred the field (if interactive)</td>
+<td>用户已聚焦并失焦该字段（如果是交互式的）</td>
 </tr>
 <tr>
 <td></td>
 <td><code>dirty()</code></td>
-<td>User has modified the field (if interactive), even if value matches initial state</td>
+<td>用户已修改该字段（如果是交互式的），即使值匹配初始状态</td>
 </tr>
 <tr>
 <td><strong><a href="#availability-state">Availability</a></strong></td>
@@ -312,7 +312,7 @@
       <tbody>
         <tr>
 <td><code>touched()</code></td>
-<td>User has focused and blurred an interactive field (even if they didn't change anything)</td>
+<td>用户已聚焦并失焦一个交互字段（即使他们未做任何更改）</td>
 </tr>
 <tr>
 <td><code>dirty()</code></td>
@@ -336,11 +336,11 @@
       <tbody>
         <tr>
 <td>Touched but not dirty</td>
-<td>User focused and blurred the field but made no changes</td>
+<td>用户聚焦并失焦了该字段但未做更改</td>
 </tr>
 <tr>
 <td>touched 和 dirty 两者</td>
-<td>User focused the field, changed the value, and blurred it</td>
+<td>用户聚焦了该字段、更改了值并使其失焦</td>
 </tr>
 
       </tbody>
@@ -515,7 +515,7 @@
 </tr>
 <tr>
 <td><a href="/api/forms/signals/readonly"><code>readonly()</code></a></td>
-<td>Value should be visible but not editable</td>
+<td>值应可见但不可编辑</td>
 <td>Yes</td>
 <td>No</td>
 <td>No</td>
@@ -580,11 +580,11 @@
 </tr>
 <tr>
 <td><code>touched()</code></td>
-<td>User has touched at least one interactive field</td>
+<td>用户已触碰至少一个交互字段</td>
 </tr>
 <tr>
 <td><code>dirty()</code></td>
-<td>User has modified at least one interactive field</td>
+<td>用户已修改至少一个交互字段</td>
 </tr>
 
       </tbody>
