@@ -106,8 +106,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  data</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TypicalData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> someService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(SomeService);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>The Angular compiler extracts the metadata <em>once</em> and generates a <em>factory</em> for <code>Typical</code>.
-When it needs to create a <code>Typical</code> instance, Angular calls the factory, which produces a new visual element, bound to a new instance of the component class with its injected dependency.</p>
+  </div><p>Angular 编译器<em>一次性</em>提取元数据，并生成一个<em>工厂</em>用于 <code>Typical</code>。当需要创建 <code>Typical</code> 实例时，Angular 会调用该工厂，由它产出一个新的可视化元素，并绑定到带有注入依赖的组件类的新实例上。</p>
 
   <h3 id="compilation-phases">
     <a href="#compilation-phases" class="docs-anchor" tabindex="-1" aria-label="Link to Compilation phases">编译阶段</a>

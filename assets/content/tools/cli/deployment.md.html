@@ -75,8 +75,7 @@
   <p>要手动部署你的应用，请创建一个生产环境构建，并将输出目录复制到 Web 服务器或内容分发网络 (CDN)。
 默认情况下，<code>ng build</code> 使用 <code>production</code> 配置。
 如果你已自定义了构建配置，你可能需要在部署之前确认是否应用了<a href="tools/cli/deployment#production-optimizations">生产环境优化</a>。</p>
-<p><code>ng build</code> outputs the built artifacts to <code>dist/my-app/</code> by default, however this path can be configured with the <code>outputPath</code> option in the <code>@angular/build:application</code> builder.
-Copy this directory to the server and configure it to serve the directory.</p>
+<p><code>ng build</code> 默认将构建产物输出到 <code>dist/my-app/</code>，但可以通过 <code>@angular/build:application</code> 构建器中的 <code>outputPath</code> 选项配置此路径。将此目录复制到服务器，并配置服务器以提供该目录。</p>
 <p>虽然这是一个最小化的部署方案，但服务器需要满足一些要求才能正确地为你的 Angular 应用提供服务。</p>
 
   <h2 id="server-configuration">

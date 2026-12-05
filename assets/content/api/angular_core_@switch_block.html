@@ -30,7 +30,7 @@
     <a href="#exhaustive-type-checking" class="docs-anchor" tabindex="-1" aria-label="Link to Exhaustive type checking">详尽类型检查</a>
   </h3>
   <p><code>@switch</code> 支持穷尽式类型检查，允许 Angular 在编译时验证联合类型的所有可能值都已被处理。</p>
-<p>By using <code>@default never;</code>, you explicitly declare that no remaining cases should exist. If the union type is later extended and a new case is not covered by an @case, Angular’s template type checker will report an error, helping you catch missing branches early.</p>
+<p>通过使用 <code>@default never;</code>，你显式声明不应再存在任何其他分支。如果联合类型随后被扩展，而新增分支未被某个 @case 覆盖，Angular 的模板类型检查器就会报错，帮助你在早期发现遗漏的分支。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@Component({</span></span>

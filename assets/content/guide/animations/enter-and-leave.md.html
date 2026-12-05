@@ -19,7 +19,7 @@
 <li>良好的动画可以平滑地引导用户在整个工作流程中的注意力</li>
 
   </ul>
-  <p>Angular provides <code>animate.enter</code> and <code>animate.leave</code> to animate your application's elements. These two features apply enter and leave CSS classes at the appropriate times or call functions to apply animations from third party libraries. <code>animate.enter</code> and <code>animate.leave</code> are not directives. They are special API supported directly by the Angular compiler. They can be used directly on elements and also as a host binding.</p>
+  <p>Angular 提供 <code>animate.enter</code> 和 <code>animate.leave</code> 来为应用中的元素添加动画。这两个特性会在适当的时候应用 enter 和 leave CSS 类，或调用函数来应用第三方库中的动画。<code>animate.enter</code> 和 <code>animate.leave</code> 不是指令。它们是 Angular 编译器直接支持的特殊 API。它们可以直接用在元素上，也可以用作宿主绑定。</p>
 
   <h2 id="animateenter">
     <a href="#animateenter" class="docs-anchor" tabindex="-1" aria-label="Link to animate.enter"><code>animate.enter</code></a>
@@ -349,7 +349,7 @@
   <h3 id="element-removal-order">
     <a href="#element-removal-order" class="docs-anchor" tabindex="-1" aria-label="Link to Element removal order">元素移除顺序</a>
   </h3>
-  <p>There is some nuance to how <code>animate.leave</code> animations are run and when an animation will occur. <code>animate.leave</code> works if it is placed on the element that is being removed, and if <code>animate.leave</code> is placed on an element that is a <em>descendent</em> of the element being removed, those child animations will happen <em>before</em> the parent node is removed from the DOM. This ensures that you can confidently animate away child elements without the parent node disappearing prematurely.</p>
+  <p>关于 <code>animate.leave</code> 动画如何运行以及动画何时发生，有一些细微之处。<code>animate.leave</code> 如果放在正在被移除的元素上就会生效；如果 <code>animate.leave</code> 放在一个元素上，而该元素是被移除元素的 <em>后代</em>，那么这些子动画会<em>在父节点从 DOM 中被移除之前</em>发生。这确保你可以放心地为子元素添加离场动画，而不会让父节点过早消失。</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/animations/src/app/enter-and-leave/leave-parent.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/animations/src/app/enter-and-leave/leave-parent.ts" header="leave.ts">
     <div class="docs-code-header"><h3>leave.ts</h3></div>

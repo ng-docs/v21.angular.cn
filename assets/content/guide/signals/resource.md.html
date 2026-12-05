@@ -16,7 +16,7 @@
         <p><strong>重要：</strong><a href="/api/core/resource"><code>resource</code></a> 是<a href="reference/releases#experimental">实验性</a>的。它已准备好供您试用，但在稳定之前可能会发生变化。</p>
       </div>
       </p>
-<p>All signal APIs are synchronous— <a href="/api/core/signal"><code>signal</code></a>, <a href="/api/core/computed"><code>computed</code></a>, <code>input</code>, etc. However, applications often need to deal with data that is available asynchronously. A <a href="/api/core/Resource"><code>Resource</code></a> gives you a way to incorporate async data into your application's signal-based code and still allow you to access its data synchronously.</p>
+<p>所有信号 API 都是同步的——<a href="/api/core/signal"><code>signal</code></a>、<a href="/api/core/computed"><code>computed</code></a>、<code>input</code> 等。然而，应用常常需要处理以异步方式可用的数据。<a href="/api/core/Resource"><code>Resource</code></a> 提供了一种方式，可将异步数据纳入应用基于信号的代码，同时仍允许你同步访问其数据。</p>
 <p>您可以使用 <a href="/api/core/Resource"><code>Resource</code></a> 来执行任何类型的异步操作，但 <a href="/api/core/Resource"><code>Resource</code></a> 最常见的用例是从服务器获取数据。以下示例创建一个资源来获取一些用户数据。</p>
 <p>创建 <a href="/api/core/Resource"><code>Resource</code></a> 最简单的方法是使用 <a href="/api/core/resource"><code>resource</code></a> 函数。</p>
 <div class="docs-code">

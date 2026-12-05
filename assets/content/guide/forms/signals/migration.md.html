@@ -492,8 +492,7 @@
   <h3 id="disabling-enabling-control">
     <a href="#disabling-enabling-control" class="docs-anchor" tabindex="-1" aria-label="Link to Disabling/Enabling control">Disabling/Enabling control</a>
   </h3>
-  <p>Imperative APIs for changing the enabled/disabled state (like <code>enable()</code>, <code>disable()</code>) are intentionally not supported
-in <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a>. This is because the state of the control should be derived from the signal state and rules.</p>
+  <p>用于更改启用/禁用状态的命令式 API（如 <code>enable()</code>、<code>disable()</code>）在 <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl</code></a> 中有意不被支持。这是因为控件的状态应派生自信号状态和规则。</p>
 <p>尝试调用 disable/enable 会抛出错误。</p>
 <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">Avoid</span></div>
@@ -583,9 +582,7 @@ in <a href="/api/forms/signals/compat/SignalFormControl"><code>SignalFormControl
   <h3 id="manual-error-selection">
     <a href="#manual-error-selection" class="docs-anchor" tabindex="-1" aria-label="Link to Manual Error Selection">手动错误选择</a>
   </h3>
-  <p>The <code>setErrors()</code> and <code>markAsPending()</code> methods are not supported. In Signal Forms, errors are derived from validation
-rules and async validation status. If you need to report an error, it should be done declaratively via a validation rule
-in the schema.</p>
+  <p>不支持 <code>setErrors()</code> 和 <code>markAsPending()</code> 方法。在 Signal Forms 中，错误来源于校验规则和异步校验状态。如果你需要报告错误，应通过 schema 中的校验规则以声明方式完成。</p>
 
   <h2 id="automatic-status-classes">
     <a href="#automatic-status-classes" class="docs-anchor" tabindex="-1" aria-label="Link to Automatic status classes">自动状态类</a>

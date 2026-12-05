@@ -59,7 +59,7 @@
   <h2 id="one-structural-directive-per-element">
     <a href="#one-structural-directive-per-element" class="docs-anchor" tabindex="-1" aria-label="Link to One structural directive per element">每个元素一个结构型指令</a>
   </h2>
-  <p>You can only apply one structural directive per element when using the shorthand syntax. This is because there is only one <code>&lt;ng-template&gt;</code> element onto which that directive gets unwrapped. Multiple directives would require multiple nested <code>&lt;ng-template&gt;</code>, and it's unclear which directive should be first. <code>&lt;ng-container&gt;</code> can be used to create wrapper layers when multiple structural directives need to be applied around the same physical DOM element or component, which allows the user to define the nested structure.</p>
+  <p>使用简写语法时，每个元素只能应用一个结构型指令。这是因为只会有一个 <code>&lt;ng-template&gt;</code> 元素用于展开该指令。多个指令将需要多个嵌套的 <code>&lt;ng-template&gt;</code>，而且不清楚哪个指令应放在最前面。<code>&lt;ng-container&gt;</code> 可用于在同一物理 DOM 元素或组件周围应用多个结构型指令时创建包装层，从而允许用户定义嵌套结构。</p>
 
   <h2 id="creating-a-structural-directive">
     <a href="#creating-a-structural-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a structural directive">创建结构型指令</a>

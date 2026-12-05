@@ -11,7 +11,7 @@
     </a>
   </div>
     </header>
-    <p>This error occurs when <a href="/api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a> are used in a context that only accepts regular providers, such as a component's <code>providers</code> array. Environment providers are designed for application-wide configuration and can only be used in environment injectors (like the root injector configured in <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> or route configurations).</p>
+    <p>当 <a href="/api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a> 被用在只接受普通 provider 的上下文（例如组件的 <code>providers</code> 数组）中时，就会出现此错误。环境 provider 是为应用级配置设计的，只能在环境注入器中使用（例如在 <a href="/api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> 或路由配置中配置的根注入器）。</p>
 
   <h2 id="common-scenarios">
     <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="Link to Common scenarios">常见场景</a>
@@ -85,4 +85,4 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>The error message specifies which provider caused the issue. Check that all items in your component's <code>providers</code> array are regular providers, not environment providers returned by functions like <a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a>, <a href="/api/router/provideRouter"><code>provideRouter()</code></a>, or <a href="/api/core/importProvidersFrom"><code>importProvidersFrom()</code></a>.</p>
+  </div><p>错误消息会指明是哪个提供者引发了该问题。请检查组件 <code>providers</code> 数组中的所有项都是常规提供者，而不是由 <a href="/api/common/http/provideHttpClient"><code>provideHttpClient()</code></a>、<a href="/api/router/provideRouter"><code>provideRouter()</code></a> 或 <a href="/api/core/importProvidersFrom"><code>importProvidersFrom()</code></a> 等函数返回的环境提供者。</p>

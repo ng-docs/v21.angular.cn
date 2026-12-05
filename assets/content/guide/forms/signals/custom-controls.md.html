@@ -17,7 +17,7 @@
       </div>
       </p>
 <p>浏览器内置的表单控件（如 input、select、textarea）处理常见情况，但应用常常需要专门的输入。带有日历 UI 的日期选择器、带格式工具栏的富文本编辑器，或带自动完成的标签选择器都需要自定义实现。</p>
-<p>Signal Forms works with any component that implements specific interfaces. A <strong>control interface</strong> defines the properties and signals that allow your component to communicate with the form system. When your component implements one of these interfaces, the <code>[formField]</code> directive automatically connects your control to form state, validation, and data binding.</p>
+<p>Signal Forms 可与任何实现了特定接口的组件配合使用。<strong>控件接口</strong> 定义了允许你的组件与表单系统通信的属性和 signal。当你的组件实现这些接口之一时，<code>[formField]</code> 指令会自动将你的控件连接到表单状态、验证和数据绑定。</p>
 
   <h2 id="creating-a-basic-custom-control">
     <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a basic custom control">Creating a basic custom control</a>
@@ -493,7 +493,7 @@
   <h3 id="signal-types-for-state-properties">
     <a href="#signal-types-for-state-properties" class="docs-anchor" tabindex="-1" aria-label="Link to Signal types for state properties">状态属性的信号类型</a>
   </h3>
-  <p>Most state properties use <a href="/api/core/input"><code>input()</code></a> (read-only from the form). Use <a href="/api/core/model"><code>model()</code></a> for <code>touched</code> when your control updates it on user interaction. The <code>touched</code> property uniquely supports <a href="/api/core/model"><code>model()</code></a>, <a href="/api/core/input"><code>input()</code></a>, or <a href="/api/core/OutputRef"><code>OutputRef</code></a> depending on your needs.</p>
+  <p>大多数状态属性使用 <a href="/api/core/input"><code>input()</code></a>（对表单而言是只读的）。当你的控件在用户交互时更新 <code>touched</code> 时，请对它使用 <a href="/api/core/model"><code>model()</code></a>。<code>touched</code> 属性独特地支持 <a href="/api/core/model"><code>model()</code></a>、<a href="/api/core/input"><code>input()</code></a> 或 <a href="/api/core/OutputRef"><code>OutputRef</code></a>，具体取决于你的需求。</p>
 
   <h2 id="value-transformation">
     <a href="#value-transformation" class="docs-anchor" tabindex="-1" aria-label="Link to Value transformation">值转换</a>
@@ -539,7 +539,7 @@
   <h2 id="validation-integration">
     <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="Link to Validation integration">Validation integration</a>
   </h2>
-  <p>Controls display validation state but don't perform validation. Validation happens in the form schema - your control receives <code>invalid()</code> and <code>errors()</code> signals from the FormField directive and displays them (as shown in the StatefulInput example above).</p>
+  <p>控件只显示校验状态，不执行校验。校验发生在表单 schema 中——你的控件会从 FormField 指令接收 <code>invalid()</code> 和 <code>errors()</code> signal 并显示它们（如上面的 StatefulInput 示例所示）。</p>
 <p>FormField 指令还会传递诸如 <code>required</code>、<code>min</code>、<code>max</code>、<code>minLength</code>、<code>maxLength</code> 和 <code>pattern</code> 等校验约束值。你的控件可以使用这些来增强 UI：</p>
 <div class="docs-code">
     

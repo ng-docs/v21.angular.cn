@@ -210,7 +210,7 @@
   <h3 id="debugging-application-stability">
     <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="Link to Debugging Application Stability">Debugging Application Stability</a>
   </h3>
-  <p>The <a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> utility helps identify why your application fails to stabilize. This utility is provided by default in dev mode when using <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a>. You can also add it manually to the application providers for use in production bundles or when using SSR without hydration, for example. The feature logs information to the console if the application takes longer than expected to stabilize.</p>
+  <p><a href="/api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> 实用工具可帮助查明应用为何无法稳定下来。当使用 <a href="/api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> 时，此工具在开发模式下默认提供。你也可以手动将其添加到应用提供者中，以便用于生产构建或在不使用 hydration 的 SSR 场景中。如果应用稳定所需时间超过预期，该特性会向控制台记录信息。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -220,10 +220,10 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>When enabled, the utility logs pending tasks (<a href="/api/core/PendingTasks"><code>PendingTasks</code></a>) to the console. If your application uses Zone.js, you can also import <code>zone.js/plugins/task-tracking</code> to see which macrotasks are keeping the Angular Zone from stabilizing. This plugin provides the stack trace of the macrotask creation, effectively helping you identify the source of the delay.</p>
+  </div><p>启用后，该工具会将未完成的任务（<a href="/api/core/PendingTasks"><code>PendingTasks</code></a>）记录到控制台。如果你的应用使用 Zone.js，你还可以导入 <code>zone.js/plugins/task-tracking</code>，以查看哪些宏任务使 Angular Zone 无法稳定。此插件提供宏任务创建时的堆栈跟踪，有效帮助你确定延迟的来源。</p>
 <p>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Angular does not remove the zone.js task tracking plugin or this utility from production bundles. Use them only for temporary debugging of stability issues during development, including for optimized production builds.</p>
+        <p><strong>重要：</strong> Angular 不会从生产构建包中移除 zone.js 任务跟踪插件或此工具。请仅在开发期间将它们用于稳定性问题的临时调试，包括针对优化后的生产构建。</p>
       </div>
       </p>
 

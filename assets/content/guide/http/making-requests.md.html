@@ -698,7 +698,7 @@
   <h4 id="referrer-policy">
     <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">引用者策略</a>
   </h4>
-  <p>The <code>referrerPolicy</code> option controls how much referrer information , the URL of the page making the request is sent along with an HTTP request. This setting affects both privacy and analytics, allowing you to balance data visibility with security considerations.</p>
+  <p>referrerPolicy 选项控制随 HTTP 请求发送多少 referrer 信息，即发起请求的页面的 URL。该设置同时影响隐私和分析，让你能够在数据可见性与安全考量之间取得平衡。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send no referrer information regardless of the current page</span></span>
@@ -781,7 +781,7 @@
   <h2 id="best-practices">
     <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="Link to Best practices">最佳实践</a>
   </h2>
-  <p>While <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> can be injected and used directly from components, generally we recommend you create reusable, injectable services which isolate and encapsulate data access logic. For example, this <code>UserService</code> encapsulates the logic to request data for a user by their id:</p>
+  <p>虽然 <a href="/api/common/http/HttpClient"><code>HttpClient</code></a> 可以直接注入并在组件中使用，但通常我们建议你创建可复用的、可注入的服务，以隔离和封装数据访问逻辑。例如，下面这个 <code>UserService</code> 封装了按用户 id 请求其数据的逻辑：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providedIn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>

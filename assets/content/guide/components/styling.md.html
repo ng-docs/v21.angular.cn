@@ -71,7 +71,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
     <a href="#ng-deep" class="docs-anchor" tabindex="-1" aria-label="Link to ::ng-deep"><code>::ng-deep</code></a>
   </h4>
   <p>Angular 的模拟封装模式支持一个自定义伪类 <code>::ng-deep</code>。<strong>Angular 团队强烈不建议新的 <code>::ng-deep</code> 用法</strong>。这些 API 仅保留用于向后兼容。</p>
-<p>When a selector contains <code>::ng-deep</code>, Angular stops applying view-encapsulation boundaries after that point in the selector. Any part of the selector that follows <code>::ng-deep</code> can match elements outside the component’s template.</p>
+<p>当选择器包含 <code>::ng-deep</code> 时，Angular 会在选择器的该位置之后停止应用视图封装边界。<code>::ng-deep</code> 之后的任何部分都可以匹配组件模板之外的元素。</p>
 <p>例如：</p>
 
   <ul class="docs-list">
@@ -99,9 +99,7 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   <h3 id="viewencapsulationexperimentalisolatedshadowdom">
     <a href="#viewencapsulationexperimentalisolatedshadowdom" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.ExperimentalIsolatedShadowDom">ViewEncapsulation.ExperimentalIsolatedShadowDom</a>
   </h3>
-  <p>Behaves as above, except this mode strictly guarantees that <em>only</em> that component's styles apply to elements in the
-component's template. Global styles cannot affect elements in a shadow tree and styles inside the
-shadow tree cannot affect elements outside of that shadow tree.</p>
+  <p>行为与上述相同，但此模式严格保证<em>只有</em>该组件的样式会作用于该组件模板中的元素。全局样式无法影响 shadow 树中的元素，shadow 树内部的样式也无法影响该 shadow 树之外的元素。</p>
 
   <h3 id="viewencapsulationnone">
     <a href="#viewencapsulationnone" class="docs-anchor" tabindex="-1" aria-label="Link to ViewEncapsulation.None">ViewEncapsulation.None</a>

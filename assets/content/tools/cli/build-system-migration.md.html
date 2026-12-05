@@ -562,20 +562,17 @@ CLI 将合并来自命令行的 <code>--define</code> 值和来自 <code>angular
   <h3 id="order-dependent-side-effectful-imports-in-lazy-modules">
     <a href="#order-dependent-side-effectful-imports-in-lazy-modules" class="docs-anchor" tabindex="-1" aria-label="Link to Order-dependent side-effectful imports in lazy modules">惰性模块中依赖顺序的有副作用导入</a>
   </h3>
-  <p>Import statements that are dependent on a specific ordering and are also used in multiple lazy modules can cause top-level statements to be executed out of order.
-This is not common as it depends on the usage of side-effectful modules and does not apply to the <code>polyfills</code> option.
-This is caused by a <a href="https://github.com/evanw/esbuild/issues/399" target="_blank">defect</a> in the underlying bundler but will be addressed in a future update.</p>
+  <p>依赖于特定顺序并且在多个懒加载模块中使用的导入语句，可能导致顶层语句以错误的顺序执行。 这不常见，因为它取决于有副作用的模块的使用，并且不适用于 <code>polyfills</code> 选项。 这是由底层打包器的<a href="https://github.com/evanw/esbuild/issues/399" target="_blank">缺陷</a>引起的，将在未来的更新中解决。</p>
 <p>
       <div class="docs-alert docs-alert-important">
-        <p><strong>IMPORTANT:</strong> Avoiding the use of modules with non-local side effects (outside of polyfills) is recommended whenever possible regardless of the build system being used and avoids this particular issue. Modules with non-local side effects can have a negative effect on both application size and runtime performance as well.</p>
+        <p><strong>重要：</strong>无论使用哪种构建系统，都建议尽可能避免使用具有非局部副作用的模块（polyfill 除外），这样可以避免这一特定问题。具有非局部副作用的模块还会对应用大小和运行时性能产生负面影响。</p>
       </div>
       </p>
 
   <h3 id="output-location-changes">
     <a href="#output-location-changes" class="docs-anchor" tabindex="-1" aria-label="Link to Output location changes">输出位置变更</a>
   </h3>
-  <p>By default, after a successful build by the application builder the bundle is located in a <code>dist/&lt;project-name&gt;/browser</code> directory (instead of <code>dist/&lt;project-name&gt;</code> for the browser builder).
-This might break some of the toolchains that rely the previous location. In this case, you can <a href="reference/configs/workspace-config#output-path-configuration">configure the output path</a> to suit your needs.</p>
+  <p>默认情况下，应用构建器成功构建后，打包产物位于 <code>dist/&lt;project-name&gt;/browser</code> 目录中（浏览器构建器则位于 <code>dist/&lt;project-name&gt;</code>）。这可能会破坏一些依赖先前位置的工具链。在这种情况下，你可以<a href="reference/configs/workspace-config#output-path-configuration">配置输出路径</a>以满足你的需求。</p>
 
   <h2 id="bug-reports">
     <a href="#bug-reports" class="docs-anchor" tabindex="-1" aria-label="Link to Bug reports">错误报告</a>

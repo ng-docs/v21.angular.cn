@@ -13,7 +13,7 @@
     </header>
     <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> While this guide is being updated for Vitest, some descriptions and examples of utility APIs are currently presented within the context of Karma/Jasmine. We are actively working to provide Vitest equivalents and updated guidance where applicable.</p>
+        <p><strong>注意：</strong> 本指南正在为 Vitest 更新，目前部分实用 API 的描述和示例仍以 Karma/Jasmine 为背景呈现。我们正积极在适用处提供 Vitest 的等价方案和更新后的指导。</p>
       </div>
       </p>
 <p>本页介绍了最有用的 Angular 测试特性。</p>
@@ -85,11 +85,11 @@
       <tbody>
         <tr>
 <td align="left"><code>configureTestingModule</code></td>
-<td align="left">The testing shims establish the <a href="guide/testing">initial test environment</a> and a default testing module. The default testing module is configured with basic declaratives and some Angular service substitutes that every tester needs. <br /> Call <code>configureTestingModule</code> to refine the testing module configuration for a particular set of tests by adding and removing imports, declarations (of components, directives, and pipes), and providers.</td>
+<td align="left">测试垫片会建立 <a href="guide/testing">初始测试环境</a> 和一个默认测试模块。默认测试模块配置了基本的声明以及每个测试人员都需要的一些 Angular 服务替身。 <br> 调用 <code>configureTestingModule</code>，通过添加和移除导入、声明（组件、指令和管道）以及提供者，为特定测试集细化测试模块配置。</td>
 </tr>
 <tr>
 <td align="left"><code>compileComponents</code></td>
-<td align="left">Compile the testing module asynchronously after you've finished configuring it. You <strong>must</strong> call this method if <em>any</em> of the testing module components have asynchronously loaded resources (like @defer blocks). <br /> After calling <code>compileComponents</code>, the <a href="/api/core/testing/TestBed"><code>TestBed</code></a> configuration is frozen for the duration of the current spec.</td>
+<td align="left">配置完测试模块后，请异步编译它。如果测试模块的<em>任何</em>组件具有异步加载的资源（例如 @defer 块），你<strong>必须</strong>调用此方法。<br> 调用 <code>compileComponents</code> 后，在当前 spec 执行期间，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 的配置将被冻结。</td>
 </tr>
 <tr>
 <td align="left"><code>createComponent&lt;T&gt;</code></td>
@@ -266,7 +266,7 @@
 </tr>
 <tr>
 <td align="left"><code>triggerEventHandler</code></td>
-<td align="left">Triggers the event by its name if there is a corresponding listener in the element's <code>listeners</code> collection. The second parameter is the <em>event object</em> expected by the handler. <br /> If the event lacks a listener or there's some other problem, consider calling <code>nativeElement.dispatchEvent(eventObject)</code>.</td>
+<td align="left">如果元素的 <code>listeners</code> 集合中存在对应的监听器，则按事件名称触发该事件。第二个参数是处理器期望的<em>事件对象</em>。<br> 如果事件缺少监听器或存在其他问题，可考虑调用 <code>nativeElement.dispatchEvent(eventObject)</code>。</td>
 </tr>
 <tr>
 <td align="left"><code>listeners</code></td>
