@@ -472,11 +472,11 @@
   
   <ul class="docs-list">
     <li><strong>选择模式</strong> - Tabs activate automatically on focus or require manual activation</li>
-<li><strong>Keyboard navigation</strong> - Arrow keys, Home, and End for efficient tab navigation</li>
-<li><strong>Orientation</strong> - Horizontal or vertical tab list layouts</li>
-<li><strong>Lazy content</strong> - Tab panels render only when first activated</li>
-<li><strong>Disabled tabs</strong> - Disable individual tabs with focus management</li>
-<li><strong>Focus modes</strong> - Roving tabindex or activedescendant focus strategies</li>
+<li><strong>键盘导航</strong> - 使用方向键、Home 和 End 进行高效的选项卡导航</li>
+<li><strong>方向</strong> - 水平或垂直的选项卡列表布局</li>
+<li><strong>惰性内容</strong> - 选项卡面板仅在首次激活时才渲染</li>
+<li><strong>禁用的选项卡</strong> - 通过焦点管理禁用单个选项卡</li>
+<li><strong>焦点模式</strong> - roving tabindex 或 activedescendant 焦点策略</li>
 <li><strong>RTL 支持</strong> - Right-to-left language navigation</li>
 
   </ul>
@@ -898,7 +898,7 @@
   </div>
     </div>
     </div>
-    </div><p>Set <code>[selectionMode]=&quot;&#39;follow&#39;&quot;</code> on the tab list to enable this behavior.</p>
+    </div><p>在选项卡列表上设置 <code>[selectionMode]=&quot;&#39;follow&#39;&quot;</code> 以启用此行为。</p>
 
   <h3 id="manual-activation">
     <a href="#manual-activation" class="docs-anchor" tabindex="-1" aria-label="Link to Manual activation">手动激活</a>
@@ -1313,7 +1313,7 @@
   </div>
     </div>
     </div>
-    </div><p>Use <code>[selectionMode]=&quot;&#39;explicit&#39;&quot;</code> for heavy content panels to avoid unnecessary rendering.</p>
+    </div><p>对于内容繁重的面板，使用 <code>[selectionMode]=&quot;&#39;explicit&#39;&quot;</code> 以避免不必要的渲染。</p>
 
   <h3 id="vertical-tabs">
     <a href="#vertical-tabs" class="docs-anchor" tabindex="-1" aria-label="Link to Vertical tabs">Vertical tabs</a>
@@ -1766,12 +1766,12 @@
   </div>
     </div>
     </div>
-    </div><p>Set <code>[orientation]=&quot;&#39;vertical&#39;&quot;</code> on the tab list. Navigation changes to Up/Down arrow keys.</p>
+    </div><p>在标签列表上设置 <code>[orientation]=&quot;&#39;vertical&#39;&quot;</code>。导航将改为上/下方向键。</p>
 
   <h3 id="lazy-content-rendering">
     <a href="#lazy-content-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Lazy content rendering">惰性内容渲染</a>
   </h3>
-  <p>Use the <code>ngTabContent</code> directive on an <a href="/api/core/ng-template"><code>ng-template</code></a> to defer rendering tab panels until they're first shown.</p>
+  <p>在 <a href="/api/core/ng-template"><code>ng-template</code></a> 上使用 <code>ngTabContent</code> 指令，可将选项卡面板的渲染推迟到它们首次显示时。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/aria/tabs/Tabs">ngTabs</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -1794,7 +1794,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>By default, content remains in the DOM after the panel is hidden. Set <code>[preserveContent]=&quot;false&quot;</code> to remove content when the panel is deactivated.</p>
+  </div><p>默认情况下，面板隐藏后内容仍保留在 DOM 中。设置 <code>[preserveContent]=&quot;false&quot;</code> 可在面板停用时移除内容。</p>
 
   <h3 id="disabled-tabs">
     <a href="#disabled-tabs" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled tabs">Disabled tabs</a>
@@ -2226,7 +2226,7 @@
   </div>
     </div>
     </div>
-    </div><p>When <code>[softDisabled]=&quot;true&quot;</code> on the tab list, disabled tabs can receive focus but cannot be activated. When <code>[softDisabled]=&quot;false&quot;</code>, disabled tabs are skipped during keyboard navigation.</p>
+    </div><p>当选项卡列表上 <code>[softDisabled]=&quot;true&quot;</code> 时，禁用选项卡可以获得焦点但无法被激活。当 <code>[softDisabled]=&quot;false&quot;</code> 时，禁用选项卡在键盘导航期间会被跳过。</p>
 
   <h2 id="apis">
     <a href="#apis" class="docs-anchor" tabindex="-1" aria-label="Link to APIs">APIs</a>
@@ -2236,7 +2236,7 @@
     <a href="#tabs" class="docs-anchor" tabindex="-1" aria-label="Link to Tabs">选项卡</a>
   </h3>
   <p>协调选项卡列表和面板的容器指令。</p>
-<p>This directive has no inputs or outputs. It serves as the root container for <a href="/api/aria/tabs/TabList"><code>ngTabList</code></a>, <a href="/api/aria/tabs/Tab"><code>ngTab</code></a>, and <code>ngTabPanel</code> directives.</p>
+<p>该指令没有输入或输出。它用作 <a href="/api/aria/tabs/TabList"><code>ngTabList</code></a>、<a href="/api/aria/tabs/Tab"><code>ngTab</code></a> 和 <code>ngTabPanel</code> 指令的根容器。</p>
 
   <h3 id="tablist">
     <a href="#tablist" class="docs-anchor" tabindex="-1" aria-label="Link to TabList">TabList</a>
@@ -2275,7 +2275,7 @@
 <td><code>softDisabled</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
-<td>When <code>true</code>, disabled tabs are focusable but not activatable</td>
+<td>当为 <code>true</code> 时，禁用的选项卡可聚焦但不可激活</td>
 </tr>
 <tr>
 <td><code>selectionMode</code></td>
@@ -2387,7 +2387,7 @@
 <td><code>value</code></td>
 <td><code>any</code></td>
 <td>—</td>
-<td><strong>Required.</strong> Must match the <code>value</code> of the associated tab</td>
+<td><strong>必需。</strong>必须与关联选项卡的 <code>value</code> 匹配</td>
 </tr>
 <tr>
 <td><code>preserveContent</code></td>
@@ -2429,7 +2429,7 @@
     <a href="#tabcontent" class="docs-anchor" tabindex="-1" aria-label="Link to TabContent">TabContent</a>
   </h3>
   <p>用于惰性渲染选项卡面板内容的结构型指令。</p>
-<p>This directive has no inputs, outputs, or methods. Apply it to an <a href="/api/core/ng-template"><code>ng-template</code></a> element inside a tab panel:</p>
+<p>该指令没有输入、输出或方法。将它应用到选项卡面板内部的 <a href="/api/core/ng-template"><code>ng-template</code></a> 元素上：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngTabPanel</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"tab1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>

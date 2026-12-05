@@ -230,7 +230,7 @@
   <p><strong>在以下情况下避免手风琴：</strong></p>
 
   <ul class="docs-list">
-    <li>Building navigation menus (use the <a href="guide/aria/menu">Menu</a> component instead)</li>
+    <li>构建导航菜单（请改用 <a href="guide/aria/menu">Menu</a> 组件）</li>
 <li>Creating tabbed interfaces (use the <a href="guide/aria/tabs">选项卡</a> component instead)</li>
 <li>显示单个可折叠部分（改用披露模式）</li>
 <li>Users need to see multiple sections simultaneously (consider a different layout)</li>
@@ -242,12 +242,12 @@
   </h2>
   
   <ul class="docs-list">
-    <li><strong>Expansion modes</strong> - Control whether one or multiple panels can be open at the same time</li>
-<li><strong>Keyboard navigation</strong> - Navigate between triggers using arrow keys, Home, and End</li>
-<li><strong>Lazy rendering</strong> - Content is only created when a panel first expands, improving initial load performance</li>
-<li><strong>Disabled states</strong> - Disable the entire group or individual triggers</li>
-<li><strong>Focus management</strong> - Control whether disabled items can receive keyboard focus</li>
-<li><strong>Programmatic control</strong> - Expand, collapse, or toggle panels from your component code</li>
+    <li><strong>展开模式</strong> - 控制是否可以同时打开一个或多个面板</li>
+<li><strong>键盘导航</strong> - 使用方向键、Home 和 End 在触发器之间导航</li>
+<li><strong>延迟渲染</strong> - 内容仅在面板首次展开时创建，从而改善初始加载性能</li>
+<li><strong>禁用状态</strong> - 禁用整个组或单个触发器</li>
+<li><strong>焦点管理</strong> - 控制禁用项是否能接收键盘焦点</li>
+<li><strong>编程控制</strong> - 从组件代码中展开、折叠或切换面板</li>
 <li><strong>RTL 支持</strong> - Automatic support for right-to-left languages</li>
 
   </ul>
@@ -259,7 +259,7 @@
   <h3 id="single-expansion-mode">
     <a href="#single-expansion-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Single expansion mode">单重展开模式</a>
   </h3>
-  <p>Set <code>[multiExpandable]=&quot;false&quot;</code> to allow only one panel to be open at a time. Opening a new panel automatically closes any previously open panel.</p>
+  <p>设置 <code>[multiExpandable]=&quot;false&quot;</code> 可只允许一次打开一个面板。打开新面板会自动关闭之前打开的任何面板。</p>
 <div class="docs-tab-group" style="display: none;">
       <div class="docs-tab" label="Basic">
       <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/accordion/src/single-expansion/basic/app/app.ts" preview="true" hidecode="true">
@@ -774,7 +774,7 @@
   <h3 id="multiple-expansion-mode">
     <a href="#multiple-expansion-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Multiple expansion mode">多重展开模式</a>
   </h3>
-  <p>Set <code>[multiExpandable]=&quot;true&quot;</code> to allow multiple panels to be open simultaneously. Users can expand as many panels as needed without closing others.</p>
+  <p>设置 <code>[multiExpandable]=&quot;true&quot;</code> 可允许同时打开多个面板。用户可以按需展开任意数量的面板，而无需关闭其他面板。</p>
 <div class="docs-tab-group" style="display: none;">
       <div class="docs-tab" label="Basic">
       <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/accordion/src/multi-expansion/basic/app/app.ts" preview="true" hidecode="true">
@@ -1287,14 +1287,14 @@
     </div><p>此模式适用于表单区块，或用户需要跨多个面板比较内容时。</p>
 <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>multiExpandable</code> input defaults to <code>true</code>. Set it to <code>false</code> explicitly if you want single expansion behavior.</p>
+        <p><strong>注意：</strong><code>multiExpandable</code> 输入默认为 <code>true</code>。如果你希望只允许单项展开，请显式设置为 <code>false</code>。</p>
       </div>
       </p>
 
   <h3 id="disabled-accordion-items">
     <a href="#disabled-accordion-items" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled accordion items">Disabled accordion items</a>
   </h3>
-  <p>Disable specific triggers using the <code>disabled</code> input. Control how disabled items behave during keyboard navigation using the <code>softDisabled</code> input on the accordion group.</p>
+  <p>使用 <code>disabled</code> 输入禁用特定触发器。使用手风琴组上的 <code>softDisabled</code> 输入控制禁用项在键盘导航期间的行为。</p>
 <div class="docs-tab-group" style="display: none;">
       <div class="docs-tab" label="Basic">
       <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/accordion/src/disabled-focusable/basic/app/app.ts" preview="true" hidecode="true">
@@ -1804,12 +1804,12 @@
   </div>
     </div>
     </div>
-    </div><p>When <code>[softDisabled]=&quot;true&quot;</code> (the default), disabled items can receive focus but cannot be activated. When <code>[softDisabled]=&quot;false&quot;</code>, disabled items are skipped entirely during keyboard navigation.</p>
+    </div><p>当 <code>[softDisabled]=&quot;true&quot;</code>（默认值）时，禁用项可以获得焦点但无法被激活。当 <code>[softDisabled]=&quot;false&quot;</code> 时，禁用项在键盘导航期间会被完全跳过。</p>
 
   <h3 id="lazy-content-rendering">
     <a href="#lazy-content-rendering" class="docs-anchor" tabindex="-1" aria-label="Link to Lazy content rendering">惰性内容渲染</a>
   </h3>
-  <p>Use the <code>ngAccordionContent</code> directive on an <a href="/api/core/ng-template"><code>ng-template</code></a> to defer rendering content until the panel first expands. This improves performance for accordions with heavy content like images, charts, or complex components.</p>
+  <p>在 <a href="/api/core/ng-template"><code>ng-template</code></a> 上使用 <code>ngAccordionContent</code> 指令可以延迟渲染内容，直到面板首次展开。这可以改善包含图像、图表或复杂组件等繁重内容的手风琴的性能。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/aria/accordion/AccordionGroup">ngAccordionGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -1824,7 +1824,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>By default, content remains in the DOM after the panel collapses. Set <code>[preserveContent]=&quot;false&quot;</code> to remove the content from the DOM when the panel closes.</p>
+  </div><p>默认情况下，面板折叠后内容仍保留在 DOM 中。设置 <code>[preserveContent]=&quot;false&quot;</code> 可在面板关闭时从 DOM 中移除内容。</p>
 
   <h2 id="apis">
     <a href="#apis" class="docs-anchor" tabindex="-1" aria-label="Link to APIs">APIs</a>
@@ -1867,7 +1867,7 @@
 <td><code>softDisabled</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
-<td>When <code>true</code>, disabled items are focusable. When <code>false</code>, they are skipped</td>
+<td>当为 <code>true</code> 时，禁用项可获得焦点。当为 <code>false</code> 时，它们会被跳过</td>
 </tr>
 <tr>
 <td><code>wrap</code></td>
@@ -1898,7 +1898,7 @@
         <tr>
 <td><code>expandAll</code></td>
 <td>none</td>
-<td>Expands all panels (only works when <code>multiExpandable</code> is <code>true</code>)</td>
+<td>展开所有面板（仅在 <code>multiExpandable</code> 为 <code>true</code> 时有效）</td>
 </tr>
 <tr>
 <td><code>collapseAll</code></td>
@@ -1941,7 +1941,7 @@
 <td><code>panelId</code></td>
 <td><code>string</code></td>
 <td>—</td>
-<td><strong>Required.</strong> Must match the <code>panelId</code> of the associated panel</td>
+<td><strong>必需。</strong>必须与关联面板的 <code>panelId</code> 匹配</td>
 </tr>
 <tr>
 <td><code>disabled</code></td>
@@ -2051,7 +2051,7 @@
 <td><code>panelId</code></td>
 <td><code>string</code></td>
 <td>—</td>
-<td><strong>Required.</strong> Must match the <code>panelId</code> of the associated trigger</td>
+<td><strong>必需。</strong>必须与关联触发器的 <code>panelId</code> 匹配</td>
 </tr>
 <tr>
 <td><code>preserveContent</code></td>
@@ -2127,8 +2127,8 @@
   <h3 id="accordioncontent">
     <a href="#accordioncontent" class="docs-anchor" tabindex="-1" aria-label="Link to AccordionContent">AccordionContent</a>
   </h3>
-  <p>The structural directive applied to an <a href="/api/core/ng-template"><code>ng-template</code></a> inside an accordion panel to enable lazy rendering.</p>
-<p>This directive has no inputs, outputs, or methods. Apply it to an <a href="/api/core/ng-template"><code>ng-template</code></a> element:</p>
+  <p>应用于折叠面板内部 <a href="/api/core/ng-template"><code>ng-template</code></a> 上的结构型指令，用于启用延迟渲染。</p>
+<p>此指令没有输入、输出或方法。将其应用到 <a href="/api/core/ng-template"><code>ng-template</code></a> 元素上：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngAccordionPanel</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> panelId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"item-1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>

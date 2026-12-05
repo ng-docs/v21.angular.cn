@@ -28,8 +28,8 @@
   <h2 id="enabling-zoneless-in-an-application">
     <a href="#enabling-zoneless-in-an-application" class="docs-anchor" tabindex="-1" aria-label="Link to Enabling Zoneless in an application">在应用中启用 Zoneless</a>
   </h2>
-  <p>Zoneless is the default in Angular v21+ so you do not need to do anything to enable it. You should verify that <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> is not used anywhere to override the default configuration.</p>
-<p>If you are using Angular v20, enable zoneless change detection by adding <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> at bootstrap:</p>
+  <p>Zoneless 在 Angular v21+ 中是默认选项，因此你无需执行任何操作来启用它。你应确认任何地方都没有使用 <a href="/api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> 来覆盖默认配置。</p>
+<p>如果你使用的是 Angular v20，请在引导时添加 <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> 以启用无 Zone 变更检测：</p>
 <div class="docs-code" header="standalone bootstrap">
     <div class="docs-code-header"><h3>standalone bootstrap</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp, {providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]});</span></span></code></pre>
@@ -122,8 +122,8 @@ Being a host for a user component means using an API such as <a href="/api/core/
   <h3 id="reactive-forms-in-zoneless-applications">
     <a href="#reactive-forms-in-zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="Link to Reactive forms in zoneless applications">无 Zone 应用中的响应式表单</a>
   </h3>
-  <p>Reactive forms model updates (<code>setValue</code>, <code>patchValue</code>, <a href="/api/forms/FormArray#push"><code>FormArray.push</code></a>, and similar APIs) update form state and emit forms observables, but they do not automatically schedule component change detection.</p>
-<p>If a template depends on reactive forms state, connect forms observables to a change-detection notification (for example <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>), or reflect the data through signals consumed by the template.</p>
+  <p>响应式表单的模型更新（<code>setValue</code>、<code>patchValue</code>、<a href="/api/forms/FormArray#push"><code>FormArray.push</code></a> 及类似 API）会更新表单状态并发出表单 observable，但它们不会自动调度组件变更检测。</p>
+<p>如果模板依赖于响应式表单状态，请将表单 observable 连接到变更检测通知（例如 <a href="/api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>），或通过模板消费的信号来反映数据。</p>
 
   <h2 id="testing-and-debugging">
     <a href="#testing-and-debugging" class="docs-anchor" tabindex="-1" aria-label="Link to Testing and Debugging">测试与排查</a>
@@ -132,8 +132,8 @@ Being a host for a user component means using an API such as <a href="/api/core/
   <h3 id="using-zoneless-in-testbed">
     <a href="#using-zoneless-in-testbed" class="docs-anchor" tabindex="-1" aria-label="Link to Using Zoneless in TestBed">在 <code>TestBed</code> 中使用 Zoneless</a>
   </h3>
-  <p><a href="/api/core/testing/TestBed"><code>TestBed</code></a> uses Zone-based change detection by default when <code>zone.js</code> is loaded via the <code>polyfills</code>.</p>
-<p>If <code>zone.js</code> is not present, <a href="/api/core/testing/TestBed"><code>TestBed</code></a> runs zoneless by default. To force zoneless mode when <code>zone.js</code> is loaded, add <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a>:</p>
+  <p>当通过 <code>polyfills</code> 加载 <code>zone.js</code> 时，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 默认使用基于 Zone 的变更检测。</p>
+<p>如果不存在 <code>zone.js</code>，<a href="/api/core/testing/TestBed"><code>TestBed</code></a> 默认以无 zone 模式运行。要在加载 <code>zone.js</code> 时强制使用无 zone 模式，请添加 <a href="/api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

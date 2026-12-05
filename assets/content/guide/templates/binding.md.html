@@ -80,7 +80,7 @@
   <h3 id="attributes">
     <a href="#attributes" class="docs-anchor" tabindex="-1" aria-label="Link to Attributes">属性（Attribute）</a>
   </h3>
-  <p>When you need to set HTML attributes that do not have corresponding DOM properties, such as SVG attributes, you can bind attributes to elements in your template with the <code>attr.</code> prefix.</p>
+  <p>当你需要设置没有对应 DOM 属性的 HTML 属性（例如 SVG 属性）时，可以在模板中使用 <code>attr.</code> 前缀将属性绑定到元素。</p>
 <!-- prettier-ignore -->
 <div class="docs-code">
     
@@ -264,5 +264,5 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [aria-label]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"actionLabel()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">actionLabel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>Angular writes the string value to the element’s <code>aria-label</code> attribute and removes it when the bound value is <code>null</code>.</p>
+  </div><p>Angular 会将字符串值写入元素的 <code>aria-label</code> 属性，并在绑定值为 <code>null</code> 时移除该属性。</p>
 <p>Some ARIA features expose DOM properties or directive inputs that accept structured values (such as element references). Use standard property bindings for those cases. See the <a href="/best-practices/a11y#aria-attributes-and-properties">accessibility guide</a> for examples and additional guidance.</p>

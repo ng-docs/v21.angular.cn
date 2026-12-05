@@ -17,7 +17,7 @@
     <a href="#what-are-data-resolvers" class="docs-anchor" tabindex="-1" aria-label="Link to What are data resolvers?">什么是数据解析器？</a>
   </h2>
   <p>数据解析器是一个实现了 <a href="api/router/ResolveFn"></a><a href="/api/router/ResolveFn"><code>ResolveFn</code></a> 函数的服务。它在路由激活之前运行，可以从 API、数据库或其他来源获取数据。解析后的数据可以通过 <a href="api/router/ActivatedRoute"></a><a href="/api/router/ActivatedRoute"><code>ActivatedRoute</code></a> 提供给组件。</p>
-<p>Data resolvers have access to <a href="guide/di/defining-dependency-providers#route-providers">services provided at the route level</a> as well as route-specific information via the <code>route</code> argument.</p>
+<p>数据解析器可以访问<a href="guide/di/defining-dependency-providers#route-providers">在路由级别提供的服务</a>，以及通过 <code>route</code> 参数获取的路由特定信息。</p>
 
   <h2 id="why-use-data-resolvers">
     <a href="#why-use-data-resolvers" class="docs-anchor" tabindex="-1" aria-label="Link to Why use data resolvers?">为什么使用数据解析器？</a>

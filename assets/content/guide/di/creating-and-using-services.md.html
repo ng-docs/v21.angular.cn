@@ -16,12 +16,12 @@
   <h2 id="creating-a-service">
     <a href="#creating-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Creating a service">Creating a service</a>
   </h2>
-  <p>You can create a service using the <a href="tools/cli">Angular CLI</a> with the following command:</p>
+  <p>你可以使用 <a href="tools/cli">Angular CLI</a> 通过以下命令创建服务：</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> service</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> CUSTOM_NAME</span></span></code></pre>
-  </div><p>This command creates a dedicated <code>CUSTOM_NAME.ts</code> file in your <code>src</code> directory.</p>
-<p>You can also manually create a service by adding the <a href="/api/core/Injectable"><code>@Injectable()</code></a> decorator to a TypeScript class. This tells Angular that you can use the class as an injectable dependency.</p>
+  </div><p>此命令会在 <code>src</code> 目录中创建一个专用的 <code>CUSTOM_NAME.ts</code> 文件。</p>
+<p>你也可以通过向 TypeScript 类添加 <a href="/api/core/Injectable"><code>@Injectable()</code></a> 装饰器来手动创建服务。这会告诉 Angular 你可以将该类用作可注入的依赖。</p>
 <p>以下示例定义一个服务，允许用户添加和检索数据：</p>
 <div class="docs-code">
     
@@ -44,12 +44,12 @@
   <h2 id="how-services-become-available">
     <a href="#how-services-become-available" class="docs-anchor" tabindex="-1" aria-label="Link to How services become available">服务如何变得可用</a>
   </h2>
-  <p>When you use <code>@Injectable({ providedIn: &#39;root&#39; })</code> in your service, Angular:</p>
+  <p>当你在服务中使用 <code>@Injectable({ providedIn: &#39;root&#39; })</code> 时，Angular 会：</p>
 
   <ul class="docs-list">
-    <li><strong>Creates a single instance</strong> (a singleton) for the entire application</li>
-<li><strong>Makes it available throughout your application</strong> without additional configuration</li>
-<li><strong>Enables tree-shaking</strong> so Angular only includes the service in your JavaScript bundle if you actually use it</li>
+    <li><strong>创建单个实例</strong>（单例）供整个应用使用</li>
+<li><strong>使其在整个应用中可用</strong>，无需额外配置</li>
+<li><strong>启用 tree-shaking</strong>，使 Angular 仅在你实际使用时才将该服务包含进 JavaScript bundle</li>
 
   </ul>
   <p>这是大多数服务的推荐方法。</p>
@@ -57,7 +57,7 @@
   <h2 id="injecting-a-service">
     <a href="#injecting-a-service" class="docs-anchor" tabindex="-1" aria-label="Link to Injecting a service">注入服务</a>
   </h2>
-  <p>Once you've created a service with <code>providedIn: &#39;root&#39;</code>, you can inject it anywhere in your application using the <code>inject()</code> function from <code>@angular/core</code>.</p>
+  <p>一旦你使用 <code>providedIn: &#39;root&#39;</code> 创建了服务，就可以使用 <code>@angular/core</code> 中的 <code>inject()</code> 函数在应用程序的任何地方注入它。</p>
 
   <h3 id="injecting-into-a-component">
     <a href="#injecting-into-a-component" class="docs-anchor" tabindex="-1" aria-label="Link to Injecting into a component">注入到组件</a>
@@ -107,13 +107,13 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>
   </h2>
-  <p>While <code>providedIn: &#39;root&#39;</code> covers most use cases, Angular also provides additional ways you can configure services for more specialized scenarios:</p>
+  <p>虽然 <code>providedIn: &#39;root&#39;</code> 涵盖了大多数用例，但 Angular 还提供了其他方式，可为更专门的场景配置服务：</p>
 
   <ul class="docs-list">
-    <li><strong>Component-specific instances</strong> - When components need their own isolated service instances</li>
-<li><strong>Manual configuration</strong> - For services that require runtime configuration</li>
-<li><strong>Factory providers</strong> - For dynamic service creation based on runtime conditions</li>
-<li><strong>Value providers</strong> - For providing configuration objects or constants</li>
+    <li><strong>组件特定实例</strong> - 当组件需要自己独立的服务实例时</li>
+<li><strong>手动配置</strong> - 适用于需要运行时配置的服务</li>
+<li><strong>工厂提供者</strong> - 用于根据运行时条件动态创建服务</li>
+<li><strong>值提供者</strong> - 用于提供配置对象或常量</li>
 
   </ul>
-  <p>You can learn more about these advanced patterns in the next guide: <a href="/guide/di/defining-dependency-providers">defining dependency providers</a>.</p>
+  <p>你可以在下一篇指南中了解有关这些高级模式的更多内容：<a href="/guide/di/defining-dependency-providers">定义依赖提供者</a>。</p>

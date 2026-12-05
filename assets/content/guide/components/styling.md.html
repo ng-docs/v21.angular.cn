@@ -70,23 +70,20 @@ You can specify the mode in the <a href="/api/core/Component"><code>@Component</
   <h4 id="ng-deep">
     <a href="#ng-deep" class="docs-anchor" tabindex="-1" aria-label="Link to ::ng-deep"><code>::ng-deep</code></a>
   </h4>
-  <p>Angular's emulated encapsulation mode supports a custom pseudo class, <code>::ng-deep</code>.
-<strong>The Angular team strongly discourages new use of <code>::ng-deep</code></strong>. These APIs remain
-exclusively for backwards compatibility.</p>
+  <p>Angular 的模拟封装模式支持一个自定义伪类 <code>::ng-deep</code>。<strong>Angular 团队强烈不建议新的 <code>::ng-deep</code> 用法</strong>。这些 API 仅保留用于向后兼容。</p>
 <p>When a selector contains <code>::ng-deep</code>, Angular stops applying view-encapsulation boundaries after that point in the selector. Any part of the selector that follows <code>::ng-deep</code> can match elements outside the component’s template.</p>
 <p>例如：</p>
 
   <ul class="docs-list">
-    <li><p>a CSS rule selector like <code>p a</code>, using the emulated encapsulation, will match <code>&lt;a&gt;</code> elements that are descendants of a <code>&lt;p&gt;</code> element,
-both being within the component's own template.</p>
+    <li><p>像 <code>p a</code> 这样的 CSS 规则选择器，在使用模拟封装时，将匹配那些是 <code>&lt;p&gt;</code> 元素后代的 <code>&lt;a&gt;</code> 元素，且两者都位于组件自身的模板内。</p>
 </li>
-<li><p>A selector like <code>::ng-deep p a</code> will match <code>&lt;a&gt;</code> elements anywhere in the application, descendants of a <code>&lt;p&gt;</code> element anywhere in the application.</p>
+<li><p>像 <code>::ng-deep p a</code> 这样的选择器会匹配应用程序中任意位置的 <code>&lt;a&gt;</code> 元素，即应用程序中任意位置某个 <code>&lt;p&gt;</code> 元素的后代。</p>
 <p>这实际上使其表现得像全局样式。</p>
 </li>
-<li><p>In <code>p ::ng-deep a</code>, Angular requires the <code>&lt;p&gt;</code> element to come from the component's own template, but the <code>&lt;a&gt;</code> element may be anywhere in the application.</p>
-<p>So, in effect, the <code>&lt;a&gt;</code> element may be in the component's template, or in any of its projected or child content.</p>
+<li><p>在 <code>p ::ng-deep a</code> 中，Angular 要求 <code>&lt;p&gt;</code> 元素来自组件自身的模板，但 <code>&lt;a&gt;</code> 元素可以位于应用程序中的任何位置。</p>
+<p>因此，实际上 <code>&lt;a&gt;</code> 元素可能位于组件的模板中，也可能位于其任何投影内容或子内容中。</p>
 </li>
-<li><p>With <code>:host ::ng-deep p a</code>, both the <code>&lt;a&gt;</code> and <code>&lt;p&gt;</code> elements must be descendants of the component's host element.</p>
+<li><p>使用 <code>:host ::ng-deep p a</code> 时，<code>&lt;a&gt;</code> 和 <code>&lt;p&gt;</code> 元素都必须是组件宿主元素的后代。</p>
 <p>它们可以来自组件的模板或其子组件的视图，但不能来自应用中的其他位置。</p>
 </li>
 

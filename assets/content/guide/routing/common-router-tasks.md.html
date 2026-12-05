@@ -98,8 +98,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'second-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Second},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'**'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: PageNotFound}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Wildcard route for a 404 page</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>The last route with the <code>path</code> of <code>**</code> is a wildcard route.
-The router selects this route if the requested URL doesn't match any of the paths earlier in the list and sends the user to the <code>PageNotFound</code>.</p>
+  </div><p>带有 <code>path</code> 为 <code>**</code> 的最后一条路由是通配路由。如果请求的 URL 与列表中靠前的任何路径都不匹配，路由器会选择此路由，并将用户发送到 <code>PageNotFound</code>。</p>
 
   <h2 id="link-parameters-array">
     <a href="#link-parameters-array" class="docs-anchor" tabindex="-1" aria-label="Link to Link parameters array">链接参数数组</a>
@@ -139,7 +138,7 @@ The router selects this route if the requested URL doesn't match any of the path
     <li>此父路由没有参数</li>
 <li>子路由没有默认值，因此你需要选择一个</li>
 <li>你正在导航到 <code>CrisisListComponent</code>，其路由路径为 <code>/</code>，但你不需要显式添加斜杠</li>
-<li>You're navigating to the <code>CrisisList</code>, whose route path is <code>/</code>, but you don't need to explicitly add the slash</li>
+<li>你要导航到 <code>CrisisList</code>，其路由路径为 <code>/</code>，但不必显式添加斜杠</li>
 
   </ul>
   <p>数组中的第一个条目标识父路由 (<code>/crisis-center</code>)</p>
@@ -156,7 +155,7 @@ The router selects this route if the requested URL doesn't match any of the path
 <li>你还可以使用专门的危机中心路由重新定义 <code>AppComponent</code> 模板：</li>
 
   </ul>
-  <p>You could also redefine the <code>App</code> template with Crisis Center routes exclusively:</p>
+  <p>你也可以只用危机中心路由重新定义 <code>App</code> 模板：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

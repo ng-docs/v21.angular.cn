@@ -16,7 +16,7 @@
   <h2 id="understanding-field-state">
     <a href="#understanding-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Understanding field state">Understanding field state</a>
   </h2>
-  <p>When you create a form with the <a href="api/forms/signals/form"><a href="/api/forms/signals/form"><code>form()</code></a></a> function, it returns a <strong>field tree</strong> - an object structure that mirrors your form model. Each field in the tree is accessible via dot notation (like <a href="api/forms/signals/form#email"><a href="/api/forms/signals/form#email"><code>form.email</code></a></a>).</p>
+  <p>当你使用 <a href="api/forms/signals/form"><a href="/api/forms/signals/form"><code>form()</code></a></a> 函数创建表单时，它会返回一个<strong>字段树</strong>——一种镜像你的表单模型的对象结构。树中的每个字段都可以通过点号语法访问（例如 <a href="api/forms/signals/form#email"><a href="/api/forms/signals/form#email"><code>form.email</code></a></a>）。</p>
 
   <h3 id="accessing-field-state">
     <a href="#accessing-field-state" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing field state">访问字段状态</a>
@@ -54,17 +54,17 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this example, the template checks <code>registrationForm.email().invalid()</code> to determine whether to display an error message.</p>
+  </div><p>在此示例中，模板会检查 <code>registrationForm.email().invalid()</code>，以决定是否显示错误消息。</p>
 
   <h3 id="field-state-signals">
     <a href="#field-state-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Field state signals">字段状态信号</a>
   </h3>
-  <p>The most commonly used signal is <code>value()</code>, a <a href="/api/core/WritableSignal"><code>WritableSignal</code></a> that provides access to the field's current value:</p>
+  <p>最常用的信号是 <code>value()</code>，它是一个 <a href="/api/core/WritableSignal"><code>WritableSignal</code></a>，提供对字段当前值的访问：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> emailValue</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(emailValue); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Current email string</span></span></code></pre>
-  </div><p>Beyond <code>value()</code>, field state includes signals for validation, interaction tracking, and availability control:</p>
+  </div><p>除了 <code>value()</code>，字段状态还包括用于校验、交互跟踪和可用性控制的信号：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -115,7 +115,7 @@
 <tr>
 <td></td>
 <td><a href="/api/forms/signals/hidden"><code>hidden()</code></a></td>
-<td>Indicates field should be hidden; visibility in template is controlled with <code>@if</code></td>
+<td>表示该字段应被隐藏；模板中的可见性由 <code>@if</code> 控制</td>
 </tr>
 <tr>
 <td></td>
@@ -141,7 +141,7 @@
   <h3 id="checking-validity">
     <a href="#checking-validity" class="docs-anchor" tabindex="-1" aria-label="Link to Checking validity">检查有效性</a>
   </h3>
-  <p>Use <code>valid()</code> and <code>invalid()</code> to check validation status:</p>
+  <p>使用 <code>valid()</code> 和 <code>invalid()</code> 检查验证状态：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -188,7 +188,7 @@
   <h3 id="reading-validation-errors">
     <a href="#reading-validation-errors" class="docs-anchor" tabindex="-1" aria-label="Link to Reading validation errors">读取验证错误</a>
   </h3>
-  <p>Access the array of validation errors with <code>errors()</code>. Each error object contains:</p>
+  <p>使用 <code>errors()</code> 访问验证错误数组。每个错误对象包含：</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -210,7 +210,7 @@
 </tr>
 <tr>
 <td><code>fieldTree</code></td>
-<td>Reference to the <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> where the error occurred</td>
+<td>指向发生错误的 <a href="/api/forms/signals/FieldTree"><code>FieldTree</code></a> 的引用</td>
 </tr>
 
       </tbody>
@@ -218,7 +218,7 @@
   </div>
   <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>message</code> property is optional. Validators can provide custom error messages, but if not specified, you may need to map error <code>kind</code> values to your own messages.</p>
+        <p><strong>注意：</strong> <code>message</code> 属性是可选的。校验器可以提供自定义错误消息，但如果未指定，你可能需要将错误的 <code>kind</code> 值映射到你自己的消息。</p>
       </div>
       </p>
 <p>以下是如何在模板中显示错误的示例：</p>
@@ -242,7 +242,7 @@
   <h3 id="pending-validation">
     <a href="#pending-validation" class="docs-anchor" tabindex="-1" aria-label="Link to Pending validation">待定验证</a>
   </h3>
-  <p>The <code>pending()</code> signal indicates async validation is in progress:</p>
+  <p><code>pending()</code> signal 表示异步验证正在进行：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -274,7 +274,7 @@
     <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="Link to Dirty state">Dirty state</a>
   </h3>
   <p>Forms often need to detect whether data has actually changed - for example, to warn users about unsaved changes or to enable a save button only when necessary. The <code>dirty()</code> signal tracks whether the user has modified the field.</p>
-<p>The <code>dirty()</code> signal becomes <code>true</code> when the user modifies an interactive field's value, and remains <code>true</code> even if the value is changed back to match the initial value:</p>
+<p>当用户修改交互式字段的值时，<code>dirty()</code> signal 会变为 <code>true</code>，并且即使值被改回与初始值一致，它仍保持 <code>true</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -293,7 +293,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  profileModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Alice'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, bio: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Developer'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  profileForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Use <code>dirty()</code> for "unsaved changes" warnings or to enable save buttons only when data has changed.</p>
+  </div><p>使用 <code>dirty()</code> 实现「未保存更改」警告，或仅在数据发生变化时启用保存按钮。</p>
 
   <h3 id="touched-vs-dirty">
     <a href="#touched-vs-dirty" class="docs-anchor" tabindex="-1" aria-label="Link to Touched vs dirty">Touched vs dirty</a>
@@ -348,7 +348,7 @@
   </div>
   <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Hidden, disabled, and readonly fields are non-interactive - they don't become touched or dirty from user interactions.</p>
+        <p><strong>注意：</strong>隐藏、禁用和只读字段是非交互的 - 它们不会因用户交互而变为 touched 或 dirty。</p>
       </div>
       </p>
 
@@ -360,7 +360,7 @@
   <h3 id="disabled-fields">
     <a href="#disabled-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled fields">禁用字段</a>
   </h3>
-  <p>The <a href="/api/forms/signals/disabled"><code>disabled()</code></a> signal indicates whether a field accepts user input. Disabled fields appear in the UI but users cannot interact with them.</p>
+  <p><a href="/api/forms/signals/disabled"><code>disabled()</code></a> 信号指示字段是否接受用户输入。禁用的字段会显示在 UI 中，但用户无法与之交互。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span></span>
@@ -388,17 +388,17 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.couponCode, ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.total) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  })</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>In this example, we use <code>valueOf(schemaPath.total)</code> to check the value of the <code>total</code> field to determine whether <code>couponCode</code> should be disabled.</p>
+  </div><p>在此示例中，我们使用 <code>valueOf(schemaPath.total)</code> 检查 <code>total</code> 字段的值，以判断是否应禁用 <code>couponCode</code>。</p>
 <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The schema callback parameter (<code>schemaPath</code> in these examples) is a <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> object that provides paths to all fields in your form. You can name this parameter anything you like.</p>
+        <p><strong>注意：</strong>schema 回调参数（这些示例中的 <code>schemaPath</code>）是一个 <a href="/api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> 对象，它提供指向表单中所有字段的路径。你可以随意命名此参数。</p>
       </div>
       </p>
-<p>When defining rules like <a href="/api/forms/signals/disabled"><code>disabled()</code></a>, <a href="/api/forms/signals/hidden"><code>hidden()</code></a>, or <a href="/api/forms/signals/readonly"><code>readonly()</code></a>, the logic callback receives a <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> object that is typically destructured (such as <code>({valueOf})</code>). Two methods commonly used in validation rules are:</p>
+<p>在定义诸如 <a href="/api/forms/signals/disabled"><code>disabled()</code></a>、<a href="/api/forms/signals/hidden"><code>hidden()</code></a> 或 <a href="/api/forms/signals/readonly"><code>readonly()</code></a> 之类的规则时，逻辑回调会接收一个通常会被解构的 <a href="/api/forms/signals/FieldContext"><code>FieldContext</code></a> 对象（例如 <code>({valueOf})</code>）。校验规则中常用的两个方法是：</p>
 
   <ul class="docs-list">
-    <li><code>valueOf(schemaPath.otherField)</code> - Read the value of another field in the form</li>
-<li><code>value()</code> - A signal containing the value of the field the rule is applied to</li>
+    <li><code>valueOf(schemaPath.otherField)</code> - 读取表单中另一个字段的值</li>
+<li><code>value()</code> - 一个信号，包含规则所应用字段的值</li>
 
   </ul>
   <p>Disabled fields don't contribute to the parent form's validation state. Even if a disabled field would be invalid, the parent form can still be valid. The <a href="/api/forms/signals/disabled"><code>disabled()</code></a> state affects interactivity and validation, but does not change the field's value.</p>
@@ -406,7 +406,7 @@
   <h3 id="hidden-fields">
     <a href="#hidden-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Hidden fields">隐藏字段</a>
   </h3>
-  <p>The <a href="/api/forms/signals/hidden"><code>hidden()</code></a> signal indicates whether a field is conditionally hidden. Use <a href="/api/forms/signals/hidden"><code>hidden()</code></a> with <code>@if</code> to show or hide fields based on conditions:</p>
+  <p><a href="/api/forms/signals/hidden"><code>hidden()</code></a> 信号指示字段是否有条件地隐藏。将 <a href="/api/forms/signals/hidden"><code>hidden()</code></a> 与 <code>@if</code> 一起使用可根据条件显示或隐藏字段：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -439,12 +439,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.publicUrl, ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.isPublic));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Hidden fields don't participate in validation. If a required field is hidden, it won't prevent form submission. The <a href="/api/forms/signals/hidden"><code>hidden()</code></a> state affects availability and validation, but does not change the field's value.</p>
+  </div><p>隐藏字段不参与校验。如果必填字段被隐藏，它不会阻止表单提交。<a href="/api/forms/signals/hidden"><code>hidden()</code></a> 状态会影响可用性和校验，但不会更改字段的值。</p>
 
   <h3 id="readonly-fields">
     <a href="#readonly-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Readonly fields">只读字段</a>
   </h3>
-  <p>The <a href="/api/forms/signals/readonly"><code>readonly()</code></a> signal indicates whether a field is readonly. Readonly fields display their value but users cannot edit them:</p>
+  <p><a href="/api/forms/signals/readonly"><code>readonly()</code></a> 信号指示字段是否只读。只读字段显示其值，但用户无法编辑它们：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -477,10 +477,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> The <code>[formField]</code> directive automatically binds the <code>readonly</code> attribute based on the field's <a href="/api/forms/signals/readonly"><code>readonly()</code></a> state, so you don't need to manually add <code>[readonly]=&quot;field().readonly()&quot;</code>.</p>
+        <p><strong>注意：</strong> <code>[formField]</code> 指令会根据字段的 <a href="/api/forms/signals/readonly"><code>readonly()</code></a> 状态自动绑定 <code>readonly</code> 属性，因此你无需手动添加 <code>[readonly]=&quot;field().readonly()&quot;</code>。</p>
       </div>
       </p>
-<p>Like disabled and hidden fields, readonly fields are non-interactive and don't affect parent form state. The <a href="/api/forms/signals/readonly"><code>readonly()</code></a> state affects editability and validation, but does not change the field's value.</p>
+<p>与禁用和隐藏字段一样，只读字段不可交互，也不会影响父表单状态。<a href="/api/forms/signals/readonly"><code>readonly()</code></a> 状态会影响可编辑性和校验，但不会更改字段的值。</p>
 
   <h3 id="when-to-use-each">
     <a href="#when-to-use-each" class="docs-anchor" tabindex="-1" aria-label="Link to When to use each">When to use each</a>
@@ -528,7 +528,7 @@
   <h2 id="form-level-state">
     <a href="#form-level-state" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level state">表单级状态</a>
   </h2>
-  <p>The root form is also a field in the field tree. When you call it as a function, it also returns a <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> object that aggregates the state of all child fields.</p>
+  <p>根表单也是字段树中的一个字段。当你以函数方式调用它时，它还会返回一个 <a href="/api/forms/signals/FieldState"><code>FieldState</code></a> 对象，该对象聚合了所有子字段的状态。</p>
 
   <h3 id="accessing-form-state">
     <a href="#accessing-form-state" class="docs-anchor" tabindex="-1" aria-label="Link to Accessing form state">访问表单状态</a>
@@ -554,7 +554,7 @@
   <h3 id="form-level-signals">
     <a href="#form-level-signals" class="docs-anchor" tabindex="-1" aria-label="Link to Form-level signals">表单级信号</a>
   </h3>
-  <p>Because the root form is a field, it has the same signals (such as <code>valid()</code>, <code>invalid()</code>, <code>touched()</code>, <code>dirty()</code>, etc.).</p>
+  <p>由于根表单本身就是一个字段，因此它具有相同的信号（例如 <code>valid()</code>、<code>invalid()</code>、<code>touched()</code>、<code>dirty()</code> 等）。</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -657,7 +657,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> orderForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(orderModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.shippingAddress, ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.requiresShipping));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>In this example, when <code>shippingAddress</code> is hidden, it doesn't affect form validity. As a result, even if <code>shippingAddress</code> is empty and required, the form can be valid.</p>
+  </div><p>在此示例中，当 <code>shippingAddress</code> 被隐藏时，它不影响表单的有效性。因此，即使 <code>shippingAddress</code> 为空且必填，表单仍可以是有效的。</p>
 <p>此行为防止隐藏、禁用或只读字段阻止表单提交或影响验证、touched 和 dirty 状态。</p>
 
   <h2 id="using-state-in-templates">
@@ -700,7 +700,7 @@
   <h3 id="conditional-field-availability">
     <a href="#conditional-field-availability" class="docs-anchor" tabindex="-1" aria-label="Link to Conditional field availability">条件字段可用性</a>
   </h3>
-  <p>Use the <a href="/api/forms/signals/hidden"><code>hidden()</code></a> signal with <code>@if</code> to show or hide fields conditionally:</p>
+  <p>将 <a href="/api/forms/signals/hidden"><code>hidden()</code></a> 信号与 <code>@if</code> 配合使用，以有条件地显示或隐藏字段：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -738,7 +738,7 @@
   <h3 id="tracking-values-for-array-fields">
     <a href="#tracking-values-for-array-fields" class="docs-anchor" tabindex="-1" aria-label="Link to Tracking values for array fields">Tracking values for array fields</a>
   </h3>
-  <p>In signal forms, a <code>@for</code> block over a set of fields should be tracked by field identity.</p>
+  <p>在信号表单中，对一组字段的 <code>@for</code> 块应按字段标识进行跟踪。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -759,7 +759,7 @@
   <h2 id="using-field-state-in-component-logic">
     <a href="#using-field-state-in-component-logic" class="docs-anchor" tabindex="-1" aria-label="Link to Using field state in component logic">Using field state in component logic</a>
   </h2>
-  <p>Field state signals work with Angular's reactive primitives like <a href="/api/core/computed"><code>computed()</code></a> and <a href="/api/core/effect"><code>effect()</code></a> for advanced form logic.</p>
+  <p>字段状态信号可与 Angular 的响应式原语（如 <a href="/api/core/computed"><code>computed()</code></a> 和 <a href="/api/core/effect"><code>effect()</code></a>）配合，实现高级表单逻辑。</p>
 
   <h3 id="validation-checks-before-submission">
     <a href="#validation-checks-before-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Validation checks before submission">Validation checks before submission</a>
@@ -830,7 +830,7 @@
   <h4 id="form-submission">
     <a href="#form-submission" class="docs-anchor" tabindex="-1" aria-label="Link to Form submission">表单提交</a>
   </h4>
-  <p>Signal Forms provides a <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> directive that simplifies form submission. It automatically prevents the default browser form submission behavior and sets the <code>novalidate</code> attribute on the <code>&lt;form&gt;</code> element.</p>
+  <p>Signal Forms 提供了一个 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 指令，用于简化表单提交。它会自动阻止浏览器的默认表单提交行为，并在 <code>&lt;form&gt;</code> 元素上设置 <code>novalidate</code> 属性。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -866,7 +866,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Send data to server</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>When you use <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a>, submitting the form automatically calls the <a href="/api/forms/signals/submit"><code>submit()</code></a> function, which marks all fields as touched (revealing validation errors) and executes your <code>action</code> callback if the form is valid.</p>
+  </div><p>当你使用 <a href="/api/forms/signals/FormRoot"><code>FormRoot</code></a> 时，提交表单会自动调用 <a href="/api/forms/signals/submit"><code>submit()</code></a> 函数，该函数会将所有字段标记为已触碰（显示校验错误），并在表单有效时执行你的 <code>action</code> 回调。</p>
 <p>You can also submit a form manually, without using the directive, by calling <code>submit(this.registrationForm)</code>. When explicitly calling the <a href="/api/forms/signals/submit"><code>submit</code></a> function like this, you can pass a <a href="/api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a> to override the default <code>submission</code> logic for the form: <code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>.</p>
 
   <h4 id="resetting-forms-after-submission">
@@ -926,7 +926,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>Checking both <code>touched()</code> and validation state ensures styles only appear after the user has interacted with the field.</p>
+  </div><p>同时检查 <code>touched()</code> 和校验状态，可确保样式仅在用户与该字段交互后才出现。</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="Link to Next steps">后续步骤</a>

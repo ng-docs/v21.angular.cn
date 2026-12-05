@@ -192,7 +192,7 @@
 <tr>
 <td><code>'reloading'</code></td>
 <td align="left">先前的值</td>
-<td>The loader is running as a result of calling the resource's <code>reload</code> method.</td>
+<td>加载器因调用资源的 <code>reload</code> 方法而运行。</td>
 </tr>
 <tr>
 <td><code>'resolved'</code></td>
@@ -218,7 +218,7 @@
   <h2 id="resource-composition-with-snapshots">
     <a href="#resource-composition-with-snapshots" class="docs-anchor" tabindex="-1" aria-label="Link to Resource composition with snapshots">使用快照组合资源</a>
   </h2>
-  <p>A <a href="/api/core/ResourceSnapshot"><code>ResourceSnapshot</code></a> is a structured representation of a resource's current state. Every resource has a <code>snapshot</code> property that provides a signal of its current state.</p>
+  <p><a href="/api/core/ResourceSnapshot"><code>ResourceSnapshot</code></a> 是资源当前状态的结构化表示。每个资源都有一个 <code>snapshot</code> 属性，提供其当前状态的 signal。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getUserId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -229,12 +229,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userSnapshot</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> userResource.snapshot;</span></span></code></pre>
-  </div><p>Each snapshot contains a <code>status</code> and either a <code>value</code> or an <code>error</code>.</p>
+  </div><p>每个快照包含一个 <code>status</code>，以及一个 <code>value</code> 或一个 <code>error</code>。</p>
 
   <h3 id="composing-resources-with-snapshots">
     <a href="#composing-resources-with-snapshots" class="docs-anchor" tabindex="-1" aria-label="Link to Composing resources with snapshots">使用快照组合资源</a>
   </h3>
-  <p>You can create new resources from snapshots using <a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a>. This enables composition with signal APIs like <a href="/api/core/computed"><code>computed</code></a> and <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> to transform resource behavior.</p>
+  <p>你可以使用 <a href="/api/core/resourceFromSnapshots"><code>resourceFromSnapshots</code></a> 从快照创建新资源。这使其能够与 <a href="/api/core/computed"><code>computed</code></a> 和 <a href="/api/core/linkedSignal"><code>linkedSignal</code></a> 等 signal API 组合，以转换资源行为。</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/linkedSignal">linkedSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/resourceFromSnapshots">resourceFromSnapshots</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/Resource">Resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="/api/core/ResourceSnapshot">ResourceSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

@@ -1303,10 +1303,10 @@
   <p>当用户需要从大量选项中选择，且输入比滚动更快时，自动完成效果最佳。在以下情况下考虑使用自动完成：</p>
 
   <ul class="docs-list">
-    <li><strong>The option list is long</strong> (more than 20 items) - Typing narrows down choices faster than scrolling through a dropdown</li>
-<li><strong>Users know what they're looking for</strong> - They can type part of the expected value (like a state name, product, or username)</li>
-<li><strong>Options follow predictable patterns</strong> - Users can guess partial matches (like country codes, email domains, or categories)</li>
-<li><strong>Speed matters</strong> - Forms benefit from quick selection without extensive navigation</li>
+    <li><strong>选项列表很长</strong>（超过 20 项）- 输入比滚动下拉列表能更快地缩小选择范围</li>
+<li><strong>用户知道自己要找什么</strong> - 他们可以输入预期值的一部分（例如州名、产品或用户名）</li>
+<li><strong>选项遵循可预测的模式</strong> - 用户可以猜到部分匹配项（例如国家代码、电子邮件域名或类别）</li>
+<li><strong>速度很重要</strong> - 表单需要无需大量导航即可快速选择</li>
 
   </ul>
   <p>在以下情况下避免使用自动完成：</p>
@@ -1324,12 +1324,12 @@
   <p>Angular 的自动完成提供了一个完全可访问的组合框实现，具有：</p>
 
   <ul class="docs-list">
-    <li><strong>Keyboard Navigation</strong> - Navigate options with arrow keys, select with Enter, close with Escape</li>
-<li><strong>Screen Reader Support</strong> - Built-in ARIA attributes for assistive technologies</li>
-<li><strong>Three Filter Modes</strong> - Choose between auto-select, manual selection, or highlighting behavior</li>
-<li><strong>Signal-Based Reactivity</strong> - Reactive state management using Angular signals</li>
-<li><strong>Popover API Integration</strong> - Leverages the native HTML Popover API for optimal positioning</li>
-<li><strong>Bidirectional Text Support</strong> - Automatically handles right-to-left (RTL) languages</li>
+    <li><strong>键盘导航</strong> - 使用方向键在选项间导航，用 Enter 选择，用 Escape 关闭</li>
+<li><strong>屏幕阅读器支持</strong> - 为辅助技术内置 ARIA 属性</li>
+<li><strong>三种过滤模式</strong> - 在自动选择、手动选择或高亮行为之间选择</li>
+<li><strong>基于信号的响应式</strong> - 使用 Angular 信号进行响应式状态管理</li>
+<li><strong>Popover API 集成</strong> - 利用原生 HTML Popover API 实现最佳定位</li>
+<li><strong>双向文本支持</strong> - 自动处理从右到左（RTL）语言</li>
 
   </ul>
   
@@ -5178,7 +5178,7 @@
   <h3 id="combobox-directive">
     <a href="#combobox-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Combobox Directive">组合框指令</a>
   </h3>
-  <p>The <code>ngCombobox</code> directive provides the container for autocomplete functionality.</p>
+  <p><code>ngCombobox</code> 指令为自动补全功能提供容器。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -5247,7 +5247,7 @@
   <h3 id="comboboxinput-directive">
     <a href="#comboboxinput-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxInput Directive">ComboboxInput 指令</a>
   </h3>
-  <p>The <a href="/api/aria/combobox/ComboboxInput"><code>ngComboboxInput</code></a> directive connects an input element to the combobox.</p>
+  <p><a href="/api/aria/combobox/ComboboxInput"><code>ngComboboxInput</code></a> 指令将输入元素连接到 combobox。</p>
 
   <h4 id="model">
     <a href="#model" class="docs-anchor" tabindex="-1" aria-label="Link to Model">Model</a>
@@ -5267,7 +5267,7 @@
         <tr>
 <td><code>value</code></td>
 <td><code>string</code></td>
-<td>Two-way bindable string value of the input using <code>[(value)]</code></td>
+<td>使用 <code>[(value)]</code> 实现输入的双向绑定字符串值</td>
 </tr>
 
       </tbody>
@@ -5277,8 +5277,8 @@
   <h3 id="comboboxpopupcontainer-directive">
     <a href="#comboboxpopupcontainer-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxPopupContainer Directive">ComboboxPopupContainer 指令</a>
   </h3>
-  <p>The <code>ngComboboxPopupContainer</code> directive wraps the popup content and manages its display.</p>
-<p>Must be used with <code>&lt;ng-template&gt;</code> inside a popover element.</p>
+  <p><code>ngComboboxPopupContainer</code> 指令包裹弹出内容并管理其显示。</p>
+<p>必须在弹出框元素中与 <code>&lt;ng-template&gt;</code> 一起使用。</p>
 
   <h3 id="related-components">
     <a href="#related-components" class="docs-anchor" tabindex="-1" aria-label="Link to Related components">相关组件</a>

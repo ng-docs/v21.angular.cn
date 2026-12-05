@@ -486,15 +486,15 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
   <ul class="docs-list">
     <li><code>宿主</code> and <code>X-Forwarded-Host</code> headers are validated against a strict allowlist and cannot contain path separators.</li>
 <li><code>X-Forwarded-Port</code> header must be numeric.</li>
-<li><code>X-Forwarded-Proto</code> header must be <code>http</code> or <code>https</code>.</li>
-<li><code>X-Forwarded-Prefix</code> header must start with <code>/</code> and contain only alphanumeric characters, hyphens, and underscores, separated by single slashes.</li>
-<li>By default, all <code>X-Forwarded-*</code> headers are treated as untrusted and are removed from the request. To retain them, they must be explicitly allowed by configuring <code>trustProxyHeaders</code>.</li>
+<li><code>X-Forwarded-Proto</code> 头必须是 <code>http</code> 或 <code>https</code>。</li>
+<li><code>X-Forwarded-Prefix</code> 头必须以 <code>/</code> 开头，且只能包含字母数字字符、连字符和下划线，并以单个斜杠分隔。</li>
+<li>默认情况下，所有 <code>X-Forwarded-*</code> 标头都被视为不受信任，并会从请求中移除。要保留它们，必须通过配置 <code>trustProxyHeaders</code> 显式允许。</li>
 
   </ul>
-  <p>Invalid headers trigger an error log, and unallowed proxy headers are removed from the request. Requests with unrecognized hostnames will result in a <code>400 Bad Request</code> is issued.</p>
+  <p>无效的标头会触发错误日志，不允许的代理标头会从请求中移除。主机名无法识别的请求将导致发出 <code>400 Bad Request</code>。</p>
 <p>
       <div class="docs-alert docs-alert-note">
-        <p><strong>NOTE:</strong> Most cloud providers and CDN providers perform automatic validation of these headers before a request ever reaches the application origin. This inherent filtering significantly reduces the practical attack surface.</p>
+        <p><strong>注意：</strong>大多数云服务提供商和 CDN 提供商会在请求到达应用源站之前对这些头执行自动校验。这种固有的过滤大大减少了实际攻击面。</p>
       </div>
       </p>
 
@@ -502,7 +502,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
     <a href="#configuring-allowed-hosts" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring allowed hosts">配置允许的主机</a>
   </h3>
   <p>要允许特定主机名，需要将其添加到允许列表。这对确保应用在部署后正确、安全地运行至关重要。这些模式支持通配符，以实现灵活的主机名匹配。</p>
-<p>You can configure the <code>allowedHosts</code> option in your <code>angular.json</code>:</p>
+<p>你可以在 <code>angular.json</code> 中配置 <code>allowedHosts</code> 选项：</p>
 <div class="docs-code" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -527,7 +527,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>You can also configure <code>allowedHosts</code> when initializing the application engine:</p>
+  </div><p>你还可以在初始化应用引擎时配置 <code>allowedHosts</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appEngine</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/ssr/AngularAppEngine">AngularAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -537,7 +537,7 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> nodeAppEngine</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/ssr/node/AngularNodeAppEngine">AngularNodeAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  allowedHosts: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'example.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*.trusted-example.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>For the Node.js variant <a href="/api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>, you can also provide <code>NG_ALLOWED_HOSTS</code> (comma-separated list) environment variable for authorizing hosts.</p>
+  </div><p>对于 Node.js 变体 <a href="/api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>，你还可以提供 <code>NG_ALLOWED_HOSTS</code>（逗号分隔列表）环境变量来授权主机。</p>
 <div class="docs-code shell" hidedollar="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> NG_ALLOWED_HOSTS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"example.com,*.trusted-example.com"</span></span></code></pre>
@@ -550,8 +550,8 @@ Angular 信任模板代码，因此动态生成模板并对其进行编译，特
   <h3 id="configuring-trusted-proxy-headers">
     <a href="#configuring-trusted-proxy-headers" class="docs-anchor" tabindex="-1" aria-label="Link to Configuring trusted proxy headers">配置受信任的代理头</a>
   </h3>
-  <p>By default, Angular ignores all <code>X-Forwarded-*</code> headers. If your application is behind a trusted reverse proxy (like a load balancer) that sets these headers, you can configure Angular to trust them.</p>
-<p>You can configure <code>trustProxyHeaders</code> when initializing the application engine:</p>
+  <p>默认情况下，Angular 会忽略所有 <code>X-Forwarded-*</code> 头。如果你的应用位于会设置这些头的可信反向代理（如负载均衡器）之后，你可以配置 Angular 信任它们。</p>
+<p>你可以在初始化应用引擎时配置 <code>trustProxyHeaders</code>：</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appEngine</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/ssr/AngularAppEngine">AngularAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

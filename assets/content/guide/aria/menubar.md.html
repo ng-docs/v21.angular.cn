@@ -2113,8 +2113,8 @@
 
   <ul class="docs-list">
     <li>Building dropdown menus for individual actions (use <a href="guide/aria/menu">带触发器的菜单</a> instead)</li>
-<li>Creating context menus (use <a href="guide/aria/menu">Menu</a> guide pattern)</li>
-<li>Simple standalone action lists (use <a href="guide/aria/menu">Menu</a> instead)</li>
+<li>创建上下文菜单（请使用 <a href="guide/aria/menu">Menu</a> 指南中的模式）</li>
+<li>简单的独立操作列表（请改用 <a href="guide/aria/menu">Menu</a>）</li>
 <li>水平空间有限的移动界面</li>
 <li>导航应放在侧边栏或页头导航模式中</li>
 
@@ -2125,12 +2125,12 @@
   </h2>
   
   <ul class="docs-list">
-    <li><strong>Horizontal navigation</strong> - Left/Right arrow keys move between top-level categories</li>
-<li><strong>Persistent visibility</strong> - Always visible, not modal or dismissable</li>
-<li><strong>Hover-to-open</strong> - Submenus open on hover after first keyboard or click interaction</li>
-<li><strong>Nested submenus</strong> - Support multiple levels of menu depth</li>
-<li><strong>Keyboard navigation</strong> - Arrow keys, Enter/Space, Escape, and typeahead search</li>
-<li><strong>Disabled states</strong> - Disable entire menubar or individual items</li>
+    <li><strong>水平导航</strong> - 左右方向键在顶级类别之间移动</li>
+<li><strong>持续可见</strong> - 始终可见，而非模态或可关闭</li>
+<li><strong>悬停打开</strong> - 首次键盘或点击交互后，子菜单在悬停时打开</li>
+<li><strong>嵌套子菜单</strong> - 支持多级菜单深度</li>
+<li><strong>键盘导航</strong> - 方向键、Enter/空格、Escape 以及输入即搜索</li>
+<li><strong>禁用状态</strong> - 禁用整个菜单栏或单个项</li>
 <li><strong>RTL 支持</strong> - Automatic right-to-left language navigation</li>
 
   </ul>
@@ -4210,7 +4210,7 @@
   <h3 id="disabled-menubar-items">
     <a href="#disabled-menubar-items" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled menubar items">Disabled menubar items</a>
   </h3>
-  <p>Disable specific menu items or the entire menubar to prevent interaction. Control whether disabled items can receive keyboard focus with the <code>softDisabled</code> input.</p>
+  <p>禁用特定的菜单项或整个菜单栏以阻止交互。使用 <code>softDisabled</code> 输入控制禁用项能否获得键盘焦点。</p>
 <div class="docs-tab-group" style="display: none;">
       <div class="docs-tab" label="Basic">
       <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/menubar/src/disabled/app/app.ts" preview="true" hidecode="true">
@@ -6273,7 +6273,7 @@
   </div>
     </div>
     </div>
-    </div><p>When <code>[softDisabled]=&quot;true&quot;</code> on the menubar, disabled items can receive focus but cannot be activated. When <code>[softDisabled]=&quot;false&quot;</code>, disabled items are skipped during keyboard navigation.</p>
+    </div><p>当菜单栏上 <code>[softDisabled]=&quot;true&quot;</code> 时，禁用项可以获得焦点但无法被激活。当 <code>[softDisabled]=&quot;false&quot;</code> 时，禁用项在键盘导航期间会被跳过。</p>
 
   <h3 id="rtl-support">
     <a href="#rtl-support" class="docs-anchor" tabindex="-1" aria-label="Link to RTL support">RTL 支持</a>
@@ -8350,12 +8350,12 @@
   </div>
     </div>
     </div>
-    </div><p>The <code>dir=&quot;rtl&quot;</code> attribute enables RTL mode. Left arrow moves right, Right arrow moves left, maintaining natural navigation for RTL language users.</p>
+    </div><p><code>dir=&quot;rtl&quot;</code> 属性启用 RTL 模式。左箭头向右移动，右箭头向左移动，为 RTL 语言用户保持自然的导航。</p>
 
   <h2 id="apis">
     <a href="#apis" class="docs-anchor" tabindex="-1" aria-label="Link to APIs">APIs</a>
   </h2>
-  <p>The menubar pattern uses directives from Angular's Aria library. See the <a href="guide/aria/menu">Menu guide</a> for complete API documentation.</p>
+  <p>菜单栏模式使用 Angular Aria 库中的指令。完整的 API 文档请参阅<a href="guide/aria/menu">菜单指南</a>。</p>
 
   <h3 id="menubar">
     <a href="#menubar" class="docs-anchor" tabindex="-1" aria-label="Link to MenuBar">MenuBar</a>
@@ -8394,29 +8394,29 @@
 <td><code>softDisabled</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
-<td>When <code>true</code>, disabled items are focusable but not interactive</td>
+<td>当为 <code>true</code> 时，禁用的项可聚焦但不可交互</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>See the <a href="guide/aria/menu#apis">Menu API documentation</a> for complete details on all available inputs and signals.</p>
+  <p>有关所有可用输入和信号的完整详细信息，请参阅<a href="guide/aria/menu#apis">菜单 API 文档</a>。</p>
 
   <h3 id="menuitem">
     <a href="#menuitem" class="docs-anchor" tabindex="-1" aria-label="Link to MenuItem">MenuItem</a>
   </h3>
-  <p>Individual items within the menubar. Same API as Menu - see <a href="guide/aria/menu#menuitem">MenuItem</a>.</p>
+  <p>菜单栏中的各个项。API 与 Menu 相同 - 参见 <a href="guide/aria/menu#menuitem">MenuItem</a>。</p>
 <p><strong>菜单栏特定行为：</strong></p>
 
   <ul class="docs-list">
     <li>左/右箭头在菜单栏项之间导航（相对于垂直菜单中的上/下）</li>
 <li>首次键盘交互或单击会为子菜单启用悬停打开</li>
 <li>Enter 或下箭头打开子菜单并聚焦第一项</li>
-<li><code>aria-haspopup=&quot;menu&quot;</code> indicates items with submenus</li>
+<li><code>aria-haspopup=&quot;menu&quot;</code> 表示包含子菜单的项</li>
 
   </ul>
   
   <h3 id="menutrigger">
     <a href="#menutrigger" class="docs-anchor" tabindex="-1" aria-label="Link to MenuTrigger">MenuTrigger</a>
   </h3>
-  <p>Not typically used in menubars - MenuItem handles trigger behavior directly when it has an associated submenu. See <a href="guide/aria/menu#menutrigger">MenuTrigger</a> for standalone menu trigger patterns.</p>
+  <p>通常不用于菜单栏——当 MenuItem 具有关联的子菜单时，它会直接处理触发行为。关于独立的菜单触发模式，请参阅 <a href="guide/aria/menu#menutrigger">MenuTrigger</a>。</p>

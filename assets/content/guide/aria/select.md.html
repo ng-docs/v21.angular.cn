@@ -928,35 +928,35 @@
 <p>在以下情况下考虑使用此模式：</p>
 
   <ul class="docs-list">
-    <li><strong>The option list is fixed</strong> (fewer than 20 items) - Users can scan and choose without filtering</li>
-<li><strong>Options are familiar</strong> - Users recognize the choices without needing to search</li>
-<li><strong>Forms need standard fields</strong> - Country, state, category, or status selection</li>
-<li><strong>Settings and configuration</strong> - Dropdown menus for preferences or options</li>
-<li><strong>Clear option labels</strong> - Each choice has a distinct, scannable name</li>
+    <li><strong>选项列表固定</strong>（少于 20 项） - 用户无需过滤即可浏览和选择</li>
+<li><strong>选项易于识别</strong> - 用户无需搜索即可认出这些选择</li>
+<li><strong>表单需要标准字段</strong> - 国家、州/省、类别或状态选择</li>
+<li><strong>设置与配置</strong> - 用于偏好或选项的下拉菜单</li>
+<li><strong>清晰的选项标签</strong> - 每个选项都有独特且易于浏览的名称</li>
 
   </ul>
   <p>在以下情况下避免此模式：</p>
 
   <ul class="docs-list">
-    <li><strong>The list has more than 20 items</strong> - Use the <a href="guide/aria/autocomplete">Autocomplete pattern</a> for better filtering</li>
-<li><strong>Users need to search options</strong> - <a href="guide/aria/autocomplete">Autocomplete</a> provides text input and filtering</li>
-<li><strong>Multiple selection is needed</strong> - Use the <a href="guide/aria/multiselect">Multiselect pattern</a> instead</li>
-<li><strong>Very few options exist (2-3)</strong> - Radio buttons provide better visibility of all choices</li>
+    <li><strong>列表超过 20 项</strong> - 使用<a href="guide/aria/autocomplete">自动补全模式</a>以获得更好的过滤</li>
+<li><strong>用户需要搜索选项</strong> - <a href="guide/aria/autocomplete">自动补全</a>提供文本输入和筛选</li>
+<li><strong>需要多选</strong> - 请改用 <a href="guide/aria/multiselect">多选模式</a></li>
+<li><strong>选项非常少（2-3 个）</strong> - 单选按钮能更好地展示所有选择</li>
 
   </ul>
   
   <h2 id="features">
     <a href="#features" class="docs-anchor" tabindex="-1" aria-label="Link to Features">特性</a>
   </h2>
-  <p>The select pattern combines <a href="guide/aria/combobox">Combobox</a> and <a href="guide/aria/listbox">Listbox</a> directives to provide a fully accessible dropdown with:</p>
+  <p>select 模式结合 <a href="guide/aria/combobox">Combobox</a> 和 <a href="guide/aria/listbox">Listbox</a> 指令，提供一个完全可访问的下拉框，支持：</p>
 
   <ul class="docs-list">
-    <li><strong>Keyboard Navigation</strong> - Navigate options with arrow keys, select with Enter, close with Escape</li>
-<li><strong>Screen Reader Support</strong> - Built-in ARIA attributes for assistive technologies</li>
-<li><strong>Custom Display</strong> - Show selected values with icons, formatting, or rich content</li>
-<li><strong>Signal-Based Reactivity</strong> - Reactive state management using Angular signals</li>
-<li><strong>Smart Positioning</strong> - CDK Overlay handles viewport edges and scrolling</li>
-<li><strong>Bidirectional Text Support</strong> - Automatically handles right-to-left (RTL) languages</li>
+    <li><strong>键盘导航</strong> - 使用方向键在选项间导航，用 Enter 选择，用 Escape 关闭</li>
+<li><strong>屏幕阅读器支持</strong> - 为辅助技术内置 ARIA 属性</li>
+<li><strong>自定义显示</strong> - 使用图标、格式或富内容显示所选值</li>
+<li><strong>基于信号的响应式</strong> - 使用 Angular 信号进行响应式状态管理</li>
+<li><strong>智能定位</strong> - CDK Overlay 处理视口边缘与滚动</li>
+<li><strong>双向文本支持</strong> - 自动处理从右到左（RTL）语言</li>
 
   </ul>
   
@@ -1758,7 +1758,7 @@
   </div>
     </div>
     </div>
-    </div><p>The <code>readonly</code> attribute on <code>ngCombobox</code> prevents text input while preserving keyboard navigation. Users interact with the dropdown using arrow keys and Enter, just like a native select element.</p>
+    </div><p><code>ngCombobox</code> 上的 <code>readonly</code> 属性会阻止文本输入，同时保留键盘导航。用户使用方向键和 Enter 键与下拉框交互，就像原生 select 元素一样。</p>
 
   <h3 id="select-with-custom-display">
     <a href="#select-with-custom-display" class="docs-anchor" tabindex="-1" aria-label="Link to Select with custom display">带自定义显示的单选</a>
@@ -3457,7 +3457,7 @@
   <h3 id="combobox-directives">
     <a href="#combobox-directives" class="docs-anchor" tabindex="-1" aria-label="Link to Combobox Directives">组合框指令</a>
   </h3>
-  <p>The select pattern uses <code>ngCombobox</code> with the <code>readonly</code> attribute to prevent text input while preserving keyboard navigation.</p>
+  <p>选择模式使用带有 <code>readonly</code> 属性的 <code>ngCombobox</code>，在阻止文本输入的同时保留键盘导航。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -3491,12 +3491,12 @@
       </tbody>
     </table>
   </div>
-  <p>See the <a href="guide/aria/combobox#apis">Combobox API documentation</a> for complete details on all available inputs and signals.</p>
+  <p>有关所有可用输入和信号的完整详细信息，请参阅<a href="guide/aria/combobox#apis">组合框 API 文档</a>。</p>
 
   <h3 id="listbox-directives">
     <a href="#listbox-directives" class="docs-anchor" tabindex="-1" aria-label="Link to Listbox Directives">列表框指令</a>
   </h3>
-  <p>The select pattern uses <code>ngListbox</code> for the dropdown list and <a href="/api/aria/listbox/Option"><code>ngOption</code></a> for each selectable item.</p>
+  <p>选择模式使用 <code>ngListbox</code> 作为下拉列表，并为每个可选项目使用 <a href="/api/aria/listbox/Option"><code>ngOption</code></a>。</p>
 
   <h4 id="model">
     <a href="#model" class="docs-anchor" tabindex="-1" aria-label="Link to Model">Model</a>
@@ -3522,9 +3522,9 @@
       </tbody>
     </table>
   </div>
-  <p>See the <a href="guide/aria/listbox#apis">Listbox API documentation</a> for complete details on listbox configuration, selection modes, and option properties.</p>
+  <p>有关列表框配置、选择模式和选项属性的完整细节，请参阅 <a href="guide/aria/listbox#apis">Listbox API 文档</a>。</p>
 
   <h3 id="positioning">
     <a href="#positioning" class="docs-anchor" tabindex="-1" aria-label="Link to Positioning">Positioning</a>
   </h3>
-  <p>The select pattern integrates with <a href="api/cdk/overlay/CdkConnectedOverlay">CDK Overlay</a> for smart positioning. Use <code>cdkConnectedOverlay</code> to handle viewport edges and scrolling automatically.</p>
+  <p>选择模式与 <a href="api/cdk/overlay/CdkConnectedOverlay">CDK Overlay</a> 集成以实现智能定位。使用 <code>cdkConnectedOverlay</code> 自动处理视口边缘和滚动。</p>
