@@ -6092,7 +6092,7 @@ var init_effect_chunk2 = __esm({
         this.patch = parts.slice(2).join(".");
       }
     };
-    VERSION = /* @__PURE__ */ new Version("0.0.0");
+    VERSION = /* @__PURE__ */ new Version("21.2.27");
     DOC_PAGE_BASE_URL = (() => {
       const full = VERSION.full;
       const isPreRelease = full.includes("-next") || full.includes("-rc") || full === "0.0.0-PLACEHOLDER";
