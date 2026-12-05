@@ -21,9 +21,7 @@
   
     <nav class="docs-pill-row">
       
-    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" target="_blank">
-      Listbox pattern
-    </a>
+    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" target="_blank">列表框模式</a>
     
     <a class="docs-pill" href="/api?query=listbox#angular_aria_listbox">Listbox API 参考</a>
     
@@ -423,7 +421,7 @@
   </h2>
   
   <h3 id="basic-listbox">
-    <a href="#basic-listbox" class="docs-anchor" tabindex="-1" aria-label="Link to Basic listbox">Basic listbox</a>
+    <a href="#basic-listbox" class="docs-anchor" tabindex="-1" aria-label="Link to Basic listbox">基本列表框</a>
   </h3>
   <p>应用有时需要可直接在页面上显示的选择列表，而不是隐藏在下拉框中。独立列表框为这些可见的列表界面提供键盘导航和选择。</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/aria/listbox/src/basic/app/app.ts" preview="true" hidecode="true">
@@ -475,7 +473,7 @@
     </div><p>The <code>values</code> model signal provides two-way binding to the selected items. With <code>selectionMode=&quot;explicit&quot;</code>, users press Space or Enter to select options. For dropdown patterns that combine listbox with combobox and overlay positioning, see the <a href="guide/aria/select">Select</a> pattern.</p>
 
   <h3 id="horizontal-listbox">
-    <a href="#horizontal-listbox" class="docs-anchor" tabindex="-1" aria-label="Link to Horizontal listbox">Horizontal listbox</a>
+    <a href="#horizontal-listbox" class="docs-anchor" tabindex="-1" aria-label="Link to Horizontal listbox">水平列表框</a>
   </h3>
   <p>Lists sometimes work better horizontally, such as toolbar-like interfaces or tab-style selections. The <code>orientation</code> attribute changes both the layout and keyboard navigation direction.</p>
 <div class="docs-tab-group" style="display: none;">
@@ -753,9 +751,9 @@
     </div><p>With <code>orientation=&quot;horizontal&quot;</code>, left and right arrow keys navigate between options instead of up and down. The listbox automatically handles right-to-left (RTL) languages by reversing navigation direction.</p>
 
   <h3 id="selection-modes">
-    <a href="#selection-modes" class="docs-anchor" tabindex="-1" aria-label="Link to Selection modes">Selection modes</a>
+    <a href="#selection-modes" class="docs-anchor" tabindex="-1" aria-label="Link to Selection modes">选择模式</a>
   </h3>
-  <p>Listbox supports two selection modes that control when items become selected.</p>
+  <p>列表框支持两种选择模式，控制项何时被选中。</p>
 <p>The <code>&#39;follow&#39;</code> mode automatically selects the focused item, providing faster interaction when selection changes frequently. The <code>&#39;explicit&#39;</code> mode requires Space or Enter to confirm selection, preventing accidental changes while navigating. Dropdown patterns typically use <code>&#39;follow&#39;</code> mode for single selection.</p>
 
   <h4 id="explicit">
@@ -848,7 +846,7 @@
 </tr>
 <tr>
 <td><code>&#39;explicit&#39;</code></td>
-<td>Requires Space or Enter to confirm selection, preventing accidental changes while navigating</td>
+<td>需要空格或 Enter 确认选择，防止导航时意外更改</td>
 </tr>
 
       </tbody>
@@ -865,7 +863,7 @@
   </h2>
   
   <h3 id="listbox-directive">
-    <a href="#listbox-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Listbox Directive">Listbox Directive</a>
+    <a href="#listbox-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Listbox Directive">列表框指令</a>
   </h3>
   <p>The <code>ngListbox</code> directive creates an accessible list of selectable options.</p>
 
@@ -879,7 +877,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -901,7 +899,7 @@
 <td><code>orientation</code></td>
 <td><code>&#39;vertical&#39;</code> | <code>&#39;horizontal&#39;</code></td>
 <td><code>&#39;vertical&#39;</code></td>
-<td>Layout direction of the list</td>
+<td>列表的布局方向</td>
 </tr>
 <tr>
 <td><code>wrap</code></td>
@@ -937,13 +935,13 @@
 <td><code>readonly</code></td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
-<td>Makes listbox readonly</td>
+<td>使列表框只读</td>
 </tr>
 <tr>
 <td><code>typeaheadDelay</code></td>
 <td><code>number</code></td>
 <td><code>500</code></td>
-<td>Milliseconds before type-ahead search resets</td>
+<td>预输入搜索重置之前的毫秒数</td>
 </tr>
 
       </tbody>
@@ -1018,12 +1016,12 @@
         <tr>
 <td><code>scrollActiveItemIntoView</code></td>
 <td><code>options?: ScrollIntoViewOptions</code></td>
-<td>Scrolls the active item into view</td>
+<td>将活动项滚动到视图中</td>
 </tr>
 <tr>
 <td><code>gotoFirst</code></td>
 <td>none</td>
-<td>Navigates to the first item in the listbox</td>
+<td>导航到列表框中的第一项</td>
 </tr>
 
       </tbody>
@@ -1031,7 +1029,7 @@
   </div>
   
   <h3 id="option-directive">
-    <a href="#option-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Option Directive">Option Directive</a>
+    <a href="#option-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Option Directive">选项指令</a>
   </h3>
   <p>The <a href="/api/aria/listbox/Option"><code>ngOption</code></a> directive marks an item within a listbox.</p>
 
@@ -1045,7 +1043,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -1067,7 +1065,7 @@
 <td><code>label</code></td>
 <td><code>string</code></td>
 <td>-</td>
-<td>Optional label for screen readers</td>
+<td>屏幕阅读器的可选标签</td>
 </tr>
 <tr>
 <td><code>disabled</code></td>
@@ -1111,9 +1109,9 @@
   </div>
   
   <h3 id="related-patterns">
-    <a href="#related-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Related patterns">Related patterns</a>
+    <a href="#related-patterns" class="docs-anchor" tabindex="-1" aria-label="Link to Related patterns">相关模式</a>
   </h3>
-  <p>Listbox is used by these documented dropdown patterns:</p>
+  <p>列表框用于这些文档化的下拉模式：</p>
 
   <ul class="docs-list">
     <li><strong><a href="guide/aria/select">Select</a></strong> - Single-selection dropdown pattern using readonly combobox + listbox</li>
@@ -1125,9 +1123,7 @@
 
     <nav class="docs-pill-row">
       
-    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" target="_blank">
-      Listbox ARIA pattern
-    </a>
+    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" target="_blank">列表框 ARIA 模式</a>
     
     <a class="docs-pill" href="/api/aria/listbox/Listbox">Listbox API 参考</a>
     

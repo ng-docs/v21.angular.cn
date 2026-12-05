@@ -65,7 +65,7 @@
 <td><code>`Hello ${name}`</code></td>
 </tr>
 <tr>
-<td>Tagged template string</td>
+<td>带标签的模板字符串</td>
 <td><code>tag`Hello ${name}`</code></td>
 </tr>
 
@@ -154,7 +154,7 @@
 <td><code>17 % 5</code></td>
 </tr>
 <tr>
-<td>a &gt; b ? true : false</td>
+<td>非（逻辑非）</td>
 <td><code>10 ** 3</code></td>
 </tr>
 <tr>
@@ -174,15 +174,15 @@
 <td><code>||</code></td>
 </tr>
 <tr>
-<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>===</code>, <code>!==</code>, <code>!=</code></td>
+<td>属性访问器</td>
 <td><code>!</code></td>
 </tr>
 <tr>
-<td>-x</td>
+<td>赋值</td>
 <td><code>一元加</code></td>
 </tr>
 <tr>
-<td>+y</td>
+<td>加法赋值</td>
 <td>属性访问器</td>
 </tr>
 <tr>
@@ -190,11 +190,11 @@
 <td><code>赋值</code></td>
 </tr>
 <tr>
-<td>a = b</td>
+<td>乘法赋值</td>
 <td><code>加法赋值</code></td>
 </tr>
 <tr>
-<td>a += b</td>
+<td>除法赋值</td>
 <td><code>减法赋值</code></td>
 </tr>
 <tr>
@@ -214,35 +214,35 @@
 <td><code>在引用组件类成员时，总是隐含 <code>this</code>。但是，如果模板声明了一个与成员同名的 <a href="guide/templates/variables">模板变量</a>，该变量就会覆盖该成员。你可以通过显式使用 <code>this.</code> 来明确引用此类成员。这在创建覆盖类成员的 <code>@let</code> 声明时可能很有用，例如用于信号窄化目的。</code></td>
 </tr>
 <tr>
-<td>a -= b</td>
+<td>求余赋值</td>
 <td><code>乘法赋值</code></td>
 </tr>
 <tr>
-<td>a *= b</td>
+<td>幂赋值</td>
 <td><code>除法赋值</code></td>
 </tr>
 <tr>
-<td>a /= b</td>
+<td>逻辑与赋值</td>
 <td><code>求余赋值</code></td>
 </tr>
 <tr>
-<td>a %= b</td>
+<td>逻辑或赋值</td>
 <td><code>幂赋值</code></td>
 </tr>
 <tr>
-<td>a **= b</td>
+<td>空值合并赋值</td>
 <td><code>逻辑与赋值</code></td>
 </tr>
 <tr>
-<td>a &amp;&amp;= b</td>
+<td>此外，Angular 表达式还支持以下非标准操作符：</td>
 <td><code>逻辑或赋值</code></td>
 </tr>
 <tr>
-<td>a ||= b</td>
+<td>范例</td>
 <td><code>空值合并赋值</code></td>
 </tr>
 <tr>
-<td>a ??= b</td>
+<td>{{ total | currency }}</td>
 <td><code>此外，Angular 表达式还支持以下非标准操作符：</code></td>
 </tr>
 <tr>
@@ -251,18 +251,18 @@
 </tr>
 <tr>
 <td>管道</td>
-<td><code>{{ total | currency }}</code></td>
+<td><code><strong>注意：</strong> Angular 的可选链行为与标准 JavaScript 版本不同，如果可选链运算符的左侧是 <code>null</code> 或 <code>undefined</code>，它将返回 <code>null</code> 而不是 <code>undefined</code>。</code></td>
 </tr>
 <tr>
-<td>Spread in object literals</td>
+<td>对象字面量中的展开</td>
 <td><code>{...obj, foo: &#39;bar&#39;}</code></td>
 </tr>
 <tr>
-<td>Spread in array literals</td>
+<td>数组字面量中的展开</td>
 <td><code>[...arr, 1, 2, 3]</code></td>
 </tr>
 <tr>
-<td>Rest in function calls</td>
+<td>函数调用中的其余</td>
 <td><code>fn(...args)</code></td>
 </tr>
 
@@ -318,19 +318,19 @@
       </thead>
       <tbody>
         <tr>
-<td>const [firstItem] = items</td>
+<td>new</td>
 <td>逗号运算符</td>
 </tr>
 <tr>
-<td>x = (x++, x)</td>
+<td>表达式的词法上下文</td>
 <td><code>instanceof</code></td>
 </tr>
 <tr>
-<td>car instanceof Automobile</td>
+<td>在引用组件类成员时，总是隐含 <code>this</code>。但是，如果模板声明了一个与成员同名的 <a href="guide/templates/variables">模板变量</a>，该变量就会覆盖该成员。你可以通过显式使用 <code>this.</code> 来明确引用此类成员。这在创建覆盖类成员的 <code>@let</code> 声明时可能很有用，例如用于信号窄化目的。</td>
 <td><code>new</code></td>
 </tr>
 <tr>
-<td>new Car()</td>
+<td>一般来说，Angular 表达式不支持对象声明。这包括但不限于：</td>
 <td><code>表达式的词法上下文</code></td>
 </tr>
 <tr>
@@ -389,7 +389,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">Event listener statements</h1>
+    <h1 tabindex="-1">事件侦听器语句</h1>
     <a class="docs-github-links" target="_blank" href="https://github.com/angular/angular/edit/main/adev/src/content/guide/templates/expression-syntax.md" title="Edit this page" aria-label="Edit this page">
       <!-- Pencil -->
       <docs-icon role="presentation">edit</docs-icon>

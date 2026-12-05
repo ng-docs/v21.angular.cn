@@ -21,13 +21,9 @@
   
     <nav class="docs-pill-row">
       
-    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/menubar/" target="_blank">
-      Menu ARIA pattern
-    </a>
+    <a class="docs-pill" href="https://www.w3.org/WAI/ARIA/apg/patterns/menubar/" target="_blank">菜单 ARIA 模式</a>
     
-    <a class="docs-pill" href="/api/aria/menu/Menu">
-      Menu API Reference
-    </a>
+    <a class="docs-pill" href="/api/aria/menu/Menu">菜单 API 参考</a>
     
 
     </nav>
@@ -706,18 +702,18 @@
   <h2 id="usage">
     <a href="#usage" class="docs-anchor" tabindex="-1" aria-label="Link to Usage">用法</a>
   </h2>
-  <p>Menus work well for presenting lists of actions or commands that users can choose from.</p>
+  <p>菜单非常适合呈现用户可选择的操作或命令列表。</p>
 <p><strong>Use menus when:</strong></p>
 
   <ul class="docs-list">
     <li>构建应用程序命令菜单（文件、编辑、视图）</li>
 <li>创建上下文菜单（右键操作）</li>
-<li>Showing dropdown action lists</li>
+<li>显示下拉操作列表</li>
 <li>实现工具栏下拉菜单</li>
-<li>Organizing settings or options</li>
+<li>组织设置或选项</li>
 
   </ul>
-  <p><strong>Avoid menus when:</strong></p>
+  <p><strong>在以下情况下避免菜单：</strong></p>
 
   <ul class="docs-list">
     <li>构建站点导航（改用导航地标）</li>
@@ -738,7 +734,7 @@
 <li><strong>Checkboxes and radios</strong> - Toggle and selection menu items</li>
 <li><strong>Disabled items</strong> - Soft or hard disabled states with focus management</li>
 <li><strong>Auto-close behavior</strong> - Configurable close on selection</li>
-<li><strong>RTL support</strong> - Right-to-left language navigation</li>
+<li><strong>RTL 支持</strong> - Right-to-left language navigation</li>
 
   </ul>
   
@@ -747,7 +743,7 @@
   </h2>
   
   <h3 id="menu-with-trigger">
-    <a href="#menu-with-trigger" class="docs-anchor" tabindex="-1" aria-label="Link to Menu with trigger">Menu with trigger</a>
+    <a href="#menu-with-trigger" class="docs-anchor" tabindex="-1" aria-label="Link to Menu with trigger">带触发器的菜单</a>
   </h3>
   <p>通过将触发按钮与菜单配对来创建下拉菜单。触发器用于打开和关闭菜单。</p>
 <div class="docs-tab-group" style="display: none;">
@@ -1416,7 +1412,7 @@
   </div>
     </div>
     </div>
-    </div><p>The menu automatically closes when a user selects an item or presses Escape.</p>
+    </div><p>当用户选择项或按 Escape 时，菜单自动关闭。</p>
 
   <h3 id="context-menu">
     <a href="#context-menu" class="docs-anchor" tabindex="-1" aria-label="Link to Context menu">Context menu</a>
@@ -1442,7 +1438,7 @@
     </div><p>Position the menu using the <code>contextmenu</code> event coordinates.</p>
 
   <h3 id="standalone-menu">
-    <a href="#standalone-menu" class="docs-anchor" tabindex="-1" aria-label="Link to Standalone menu">Standalone menu</a>
+    <a href="#standalone-menu" class="docs-anchor" tabindex="-1" aria-label="Link to Standalone menu">独立菜单</a>
   </h3>
   <p>独立菜单不需要触发器，并在界面中保持可见。</p>
 <div class="docs-tab-group" style="display: none;">
@@ -2073,7 +2069,7 @@
   </div>
     </div>
     </div>
-    </div><p>Standalone menus work well for always-visible action lists or navigation.</p>
+    </div><p>独立菜单非常适合始终可见的操作列表或导航。</p>
 
   <h3 id="disabled-menu-items">
     <a href="#disabled-menu-items" class="docs-anchor" tabindex="-1" aria-label="Link to Disabled menu items">Disabled menu items</a>
@@ -2770,7 +2766,7 @@
   <h3 id="menu">
     <a href="#menu" class="docs-anchor" tabindex="-1" aria-label="Link to Menu">Menu</a>
   </h3>
-  <p>The container directive for menu items.</p>
+  <p>菜单项的容器指令。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -2782,7 +2778,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2851,7 +2847,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2895,7 +2891,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2917,13 +2913,13 @@
 <td><code>submenu</code></td>
 <td><a href="/api/aria/menu/Menu"><code>Menu</code></a></td>
 <td>—</td>
-<td>Reference to a submenu</td>
+<td>对子菜单的引用</td>
 </tr>
 <tr>
 <td><code>searchTerm</code></td>
 <td><code>string</code></td>
 <td><code>&#39;&#39;</code></td>
-<td>Search term for typeahead (supports two-way binding)</td>
+<td>预输入的搜索词（支持双向绑定）</td>
 </tr>
 
       </tbody>
@@ -2985,7 +2981,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -3062,7 +3058,7 @@
         <tr>
 <td><code>open</code></td>
 <td>none</td>
-<td>Opens the menu</td>
+<td>打开菜单</td>
 </tr>
 <tr>
 <td><code>close</code></td>

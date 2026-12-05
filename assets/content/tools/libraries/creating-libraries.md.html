@@ -303,7 +303,9 @@ TypeScript 路径映射<em>不应</em>指向库源码 <code>.ts</code> 文件。
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p><strong>Full-Ivy</strong></p>
+  </div><p><strong>应用从 npm 将许多 Angular 库安装到其 <code>node_modules</code> 目录中。
+但是，这些库中的代码不能与构建的应用一起直接打捆，因为它尚未完全编译。
+要完成编译，请使用 Angular linker。</strong></p>
 
   <ul class="docs-list">
     <li><code>preserveSymlinks: true</code>: Instructs the build system to follow the symlinks created by your package manager's linking command instead of resolving to the symlink's original location. This is essential to avoid multiple copies of the dependent node packages.</li>

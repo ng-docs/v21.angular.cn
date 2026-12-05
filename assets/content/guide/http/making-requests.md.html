@@ -309,33 +309,33 @@
 <p>事件含义</p>
 
     </div>
-    <p>HttpEventType.Sent</p>
+    <p>一个 <a href="/api/common/http/HttpUploadProgressEvent"><code>HttpUploadProgressEvent</code></a>，报告上传请求正文的进度</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
 <th><strong>请求已调度到服务器</strong></th>
-<th><strong>HttpEventType.UploadProgress</strong></th>
+<th><strong>已接收到响应头，包括状态和标头</strong></th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
 <td><a href="/api/common/http/HttpEventType#Sent"><code>一个 <a href="/api/common/http/HttpUploadProgressEvent"><code>HttpUploadProgressEvent</code></a>，报告上传请求正文的进度</code></a></td>
-<td>HttpEventType.ResponseHeader</td>
+<td>一个 <a href="/api/common/http/HttpDownloadProgressEvent"><code>HttpDownloadProgressEvent</code></a>，报告下载响应正文的进度</td>
 </tr>
 <tr>
 <td><a href="/api/common/http/HttpEventType#UploadProgress"><code>已接收到响应头，包括状态和标头</code></a></td>
-<td>HttpEventType.DownloadProgress</td>
+<td>已接收到整个响应，包括响应主体</td>
 </tr>
 <tr>
 <td><a href="/api/common/http/HttpEventType#ResponseHeader"><code>一个 <a href="/api/common/http/HttpDownloadProgressEvent"><code>HttpDownloadProgressEvent</code></a>，报告下载响应正文的进度</code></a></td>
-<td>HttpEventType.Response</td>
+<td>来自 Http 拦截机制的自定义事件。</td>
 </tr>
 <tr>
 <td><a href="/api/common/http/HttpEventType#DownloadProgress"><code>已接收到整个响应，包括响应主体</code></a></td>
-<td>HttpEventType.User</td>
+<td>HTTP 请求可能失败的三种方式：</td>
 </tr>
 <tr>
 <td><a href="/api/common/http/HttpEventType#Response"><code>来自 Http 拦截机制的自定义事件。</code></a></td>
@@ -696,7 +696,7 @@
       </p>
 
   <h4 id="referrer-policy">
-    <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">Referrer policy</a>
+    <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="Link to Referrer policy">引用者策略</a>
   </h4>
   <p>The <code>referrerPolicy</code> option controls how much referrer information , the URL of the page making the request is sent along with an HTTP request. This setting affects both privacy and analytics, allowing you to balance data visibility with security considerations.</p>
 <div class="docs-code">

@@ -2631,7 +2631,7 @@
     </div><p>The <code>filterMode=&quot;manual&quot;</code> setting gives complete control over filtering and selection. The input updates a signal that filters the options list. Users navigate with arrow keys and select with Enter or click. This mode provides the most flexibility for custom filtering logic. See the <a href="guide/aria/autocomplete">Autocomplete guide</a> for complete filtering patterns and examples.</p>
 
   <h3 id="readonly-mode">
-    <a href="#readonly-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Readonly mode">Readonly mode</a>
+    <a href="#readonly-mode" class="docs-anchor" tabindex="-1" aria-label="Link to Readonly mode">只读模式</a>
   </h3>
   <p>将只读组合框与列表框结合的模式，用于创建支持键盘导航和屏幕阅读器的单选下拉框。</p>
 <div class="docs-tab-group" style="display: none;">
@@ -5070,7 +5070,7 @@
   </h2>
   
   <h3 id="combobox-directive">
-    <a href="#combobox-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Combobox Directive">Combobox Directive</a>
+    <a href="#combobox-directive" class="docs-anchor" tabindex="-1" aria-label="Link to Combobox Directive">组合框指令</a>
   </h3>
   <p>The <code>ngCombobox</code> directive coordinates a text input with a popup.</p>
 
@@ -5084,7 +5084,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -5106,7 +5106,7 @@
 <td><code>readonly</code></td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
-<td>Makes combobox readonly (for Select/Multiselect)</td>
+<td>使组合框只读（用于单选/多选）</td>
 </tr>
 <tr>
 <td><code>firstMatch</code></td>
@@ -5118,13 +5118,13 @@
 <td><code>alwaysExpanded</code></td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
-<td>Keeps popup always open</td>
+<td>保持弹出层始终打开</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p><strong>Filter Modes:</strong></p>
+  <p><strong>筛选模式：</strong></p>
 
   <ul class="docs-list">
     <li><strong><code>&#39;manual&#39;</code></strong> - User controls filtering and selection explicitly. The popup shows options based on your filtering logic. Users select with Enter or click. This mode provides the most flexibility.</li>
@@ -5176,7 +5176,7 @@
         <tr>
 <td><code>open</code></td>
 <td>none</td>
-<td>Opens the combobox</td>
+<td>打开组合框</td>
 </tr>
 <tr>
 <td><code>close</code></td>
@@ -5199,7 +5199,7 @@
   </div>
   
   <h3 id="comboboxinput-directive">
-    <a href="#comboboxinput-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxInput Directive">ComboboxInput Directive</a>
+    <a href="#comboboxinput-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxInput Directive">ComboboxInput 指令</a>
   </h3>
   <p>The <a href="/api/aria/combobox/ComboboxInput"><code>ngComboboxInput</code></a> directive connects an input element to the combobox.</p>
 
@@ -5235,7 +5235,7 @@
   <p>The <a href="/api/aria/combobox/ComboboxPopup"><code>ngComboboxPopup</code></a> directive (host directive) manages popup visibility and coordination. Typically used with <code>ngComboboxPopupContainer</code> in an <a href="/api/core/ng-template"><code>ng-template</code></a> or with CDK Overlay.</p>
 
   <h3 id="comboboxpopupcontainer-directive">
-    <a href="#comboboxpopupcontainer-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxPopupContainer Directive">ComboboxPopupContainer Directive</a>
+    <a href="#comboboxpopupcontainer-directive" class="docs-anchor" tabindex="-1" aria-label="Link to ComboboxPopupContainer Directive">ComboboxPopupContainer 指令</a>
   </h3>
   <p>The <code>ngComboboxPopupContainer</code> directive marks an <a href="/api/core/ng-template"><code>ng-template</code></a> as the popup content.</p>
 <div class="docs-code">
@@ -5257,7 +5257,7 @@
   </div><p>Use for modal popup behavior with backdrop and focus trap.</p>
 
   <h3 id="related-patterns-and-directives">
-    <a href="#related-patterns-and-directives" class="docs-anchor" tabindex="-1" aria-label="Link to Related patterns and directives">Related patterns and directives</a>
+    <a href="#related-patterns-and-directives" class="docs-anchor" tabindex="-1" aria-label="Link to Related patterns and directives">相关模式与指令</a>
   </h3>
   <p>组合框是这些文档化模式的基础指令：</p>
 

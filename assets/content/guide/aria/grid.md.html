@@ -267,7 +267,7 @@
 <li>构建需要二维键盘导航的界面</li>
 
   </ul>
-  <p><strong>Avoid grids when:</strong></p>
+  <p><strong>在以下情况下避免网格：</strong></p>
 
   <ul class="docs-list">
     <li>Displaying simple read-only tables (use semantic HTML <code>&lt;table&gt;</code> instead)</li>
@@ -288,7 +288,7 @@
 <li><strong>Wrapping behavior</strong> - Configure how navigation wraps at grid edges (continuous, loop, or nowrap)</li>
 <li><strong>Range selection</strong> - Select multiple cells with modifier keys or dragging</li>
 <li><strong>Disabled states</strong> - Disable the entire grid or individual cells</li>
-<li><strong>RTL support</strong> - Automatic right-to-left language navigation</li>
+<li><strong>RTL 支持</strong> - Automatic right-to-left language navigation</li>
 
   </ul>
   
@@ -954,7 +954,7 @@
     </div><p>Apply the <a href="/api/aria/grid/Grid"><code>ngGrid</code></a> directive to the table element, <a href="/api/aria/grid/GridRow"><code>ngGridRow</code></a> to each row, and <a href="/api/aria/grid/GridCell"><code>ngGridCell</code></a> to each cell.</p>
 
   <h3 id="calendar-grid">
-    <a href="#calendar-grid" class="docs-anchor" tabindex="-1" aria-label="Link to Calendar grid">Calendar grid</a>
+    <a href="#calendar-grid" class="docs-anchor" tabindex="-1" aria-label="Link to Calendar grid">日历网格</a>
   </h3>
   <p>日历是网格的常见用例。此示例展示了一个月视图，用户可以使用箭头键导航日期。</p>
 <div class="docs-tab-group" style="display: none;">
@@ -1979,7 +1979,7 @@
     </div><p>Users can activate a date by pressing Enter or Space when focused on a cell.</p>
 
   <h3 id="layout-grid">
-    <a href="#layout-grid" class="docs-anchor" tabindex="-1" aria-label="Link to Layout grid">Layout grid</a>
+    <a href="#layout-grid" class="docs-anchor" tabindex="-1" aria-label="Link to Layout grid">布局网格</a>
   </h3>
   <p>Use a layout grid to group interactive elements and reduce tab stops. This example shows a grid of pill buttons.</p>
 <div class="docs-tab-group" style="display: none;">
@@ -2324,10 +2324,10 @@
   </div>
     </div>
     </div>
-    </div><p>Instead of tabbing through each button, users navigate with arrow keys and only one button receives tab focus.</p>
+    </div><p>用户不必逐个按钮切换 Tab，而是使用箭头键导航，只有一个按钮接收 Tab 焦点。</p>
 
   <h3 id="selection-and-focus-modes">
-    <a href="#selection-and-focus-modes" class="docs-anchor" tabindex="-1" aria-label="Link to Selection and focus modes">Selection and focus modes</a>
+    <a href="#selection-and-focus-modes" class="docs-anchor" tabindex="-1" aria-label="Link to Selection and focus modes">选择与焦点模式</a>
   </h3>
   <p>Enable selection with <code>[enableSelection]=&quot;true&quot;</code> and configure how focus and selection interact.</p>
 <div class="docs-code">
@@ -2344,14 +2344,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">td</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="/api/aria/grid/GridCell">ngGridCell</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Cell 2&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">td</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">tr</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">table</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><strong>Selection modes:</strong></p>
+  </div><p><strong>选择模式：</strong></p>
 
   <ul class="docs-list">
     <li><code>follow</code>: Focused cell is automatically selected</li>
 <li><code>explicit</code>: Users select cells with Space or click</li>
 
   </ul>
-  <p><strong>Focus modes:</strong></p>
+  <p><strong>焦点模式：</strong></p>
 
   <ul class="docs-list">
     <li><code>roving</code>: Focus moves to cells using <code>tabindex</code> (better for simple grids)</li>
@@ -2366,7 +2366,7 @@
   <h3 id="grid">
     <a href="#grid" class="docs-anchor" tabindex="-1" aria-label="Link to Grid">Grid</a>
   </h3>
-  <p>The container directive that provides keyboard navigation and focus management for rows and cells.</p>
+  <p>为行和单元格提供键盘导航和焦点管理的容器指令。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -2378,7 +2378,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2412,13 +2412,13 @@
 <td><code>rowWrap</code></td>
 <td><code>&#39;continuous&#39; | &#39;loop&#39; | &#39;nowrap&#39;</code></td>
 <td><code>&#39;loop&#39;</code></td>
-<td>Navigation wrapping behavior along rows</td>
+<td>沿行方向的导航回绕行为</td>
 </tr>
 <tr>
 <td><code>colWrap</code></td>
 <td><code>&#39;continuous&#39; | &#39;loop&#39; | &#39;nowrap&#39;</code></td>
 <td><code>&#39;loop&#39;</code></td>
-<td>Navigation wrapping behavior along columns</td>
+<td>沿列方向的导航回绕行为</td>
 </tr>
 <tr>
 <td><code>multi</code></td>
@@ -2446,7 +2446,7 @@
   <h3 id="gridrow">
     <a href="#gridrow" class="docs-anchor" tabindex="-1" aria-label="Link to GridRow">GridRow</a>
   </h3>
-  <p>Represents a row within a grid and serves as a container for grid cells.</p>
+  <p>表示网格中的一行，并作为网格单元格的容器。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -2458,7 +2458,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2468,7 +2468,7 @@
 <td><code>rowIndex</code></td>
 <td><code>number</code></td>
 <td>auto</td>
-<td>The index of this row within the grid</td>
+<td>此行在网格中的索引</td>
 </tr>
 
       </tbody>
@@ -2478,7 +2478,7 @@
   <h3 id="gridcell">
     <a href="#gridcell" class="docs-anchor" tabindex="-1" aria-label="Link to GridCell">GridCell</a>
   </h3>
-  <p>Represents an individual cell within a grid row.</p>
+  <p>表示网格行中的单个单元格。</p>
 
   <h4 id="inputs">
     <a href="#inputs" class="docs-anchor" tabindex="-1" aria-label="Link to Inputs">Inputs</a>
@@ -2490,7 +2490,7 @@
         <tr>
 <th>属性</th>
 <th>描述</th>
-<th>--read-only</th>
+<th>boolean</th>
 <th>描述</th>
 </tr>
 
@@ -2530,19 +2530,19 @@
 <td><code>rowSpan</code></td>
 <td><code>number</code></td>
 <td>—</td>
-<td>Number of rows the cell spans</td>
+<td>单元格跨越的行数</td>
 </tr>
 <tr>
 <td><code>colSpan</code></td>
 <td><code>number</code></td>
 <td>—</td>
-<td>Number of columns the cell spans</td>
+<td>单元格跨越的列数</td>
 </tr>
 <tr>
 <td><code>rowIndex</code></td>
 <td><code>number</code></td>
 <td>—</td>
-<td>Row index of the cell</td>
+<td>单元格的行索引</td>
 </tr>
 <tr>
 <td><code>colIndex</code></td>
@@ -2554,7 +2554,7 @@
 <td><code>orientation</code></td>
 <td><code>&#39;vertical&#39; | &#39;horizontal&#39;</code></td>
 <td><code>&#39;horizontal&#39;</code></td>
-<td>Orientation for widgets within the cell</td>
+<td>单元格内微件的方向</td>
 </tr>
 <tr>
 <td><code>wrap</code></td>

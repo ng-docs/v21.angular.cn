@@ -614,7 +614,7 @@ Updates from the view to the model and from the model to the view are synchronou
       <li>Fires the 'input' event</li>
 <li><a href="/api/forms/FormControl"><code>FormControl</code></a> 实例通过 <code>valueChanges</code> 可观察者发出新值。</li>
 <li><code>valueChanges</code> 可观察者的任何订阅者都会收到新值。</li>
-<li>User</li>
+<li>来自拦截机制或后端的自定义事件。</li>
 
     </ol>
     flowchart TB
@@ -663,7 +663,7 @@ Updates from the view to the model and from the model to the view are synchronou
     <ol class="docs-ordered-list">
       <li>Fires a 'valueChanges' event to observers</li>
 <li>Updates the value of the &lt;input&gt;</li>
-<li>User</li>
+<li>来自拦截机制或后端的自定义事件。</li>
 <li>&lt;input&gt;</li>
 <li>ControlValueAccessor</li>
 <li>FormControl</li>
@@ -770,7 +770,7 @@ Updates from the view to the model and from the model to the view are synchronou
   <h2 id="testing">
     <a href="#testing" class="docs-anchor" tabindex="-1" aria-label="Link to Testing">如果您想在浏览器测试（例如端到端测试）中测试动画是否正在进行动画，可以通过在测试配置中指定 <code>animationsEnabled: true</code> 来配置 TestBed 以启用动画。</a>
   </h2>
-  <p>Two-way binding</p>
+  <p>双向绑定</p>
 
   <h3 id="testing-reactive-forms">
     <a href="#testing-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="Link to Testing reactive forms">“模型到视图”图演示了当 <code>favoriteColor</code> 从 <em>Blue</em> 更改为 <em>Red</em> 时，数据如何通过以下步骤从模型流向视图</a>
