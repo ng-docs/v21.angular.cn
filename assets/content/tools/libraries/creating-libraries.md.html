@@ -369,7 +369,7 @@ However, the code in these libraries cannot be bundled directly along with the b
 To finish compilation, use the Angular linker.</p>
 <p>For applications that don't use the Angular CLI, the linker is available as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin.
 The plugin is to be imported from <code>@angular/compiler-cli/linker/babel</code>.</p>
-<p>The Angular linker Babel plugin supports build caching, meaning that libraries only need to be processed by the linker a single time, regardless of other npm operations.</p>
+<p>Angular linker Babel 插件支持构建缓存，意味着无论其他 npm 操作如何，库只需由 linker 处理一次。</p>
 <p>Example of integrating the plugin into a custom <a href="https://webpack.js.org" target="_blank">webpack</a> build by registering the linker as a <a href="https://babeljs.io" target="_blank">Babel</a> plugin using <a href="https://webpack.js.org/loaders/babel-loader/#options" target="_blank">babel-loader</a>.</p>
 <div class="docs-code" path="adev/src/content/examples/angular-linker-plugin/webpack.config.mjs" header="webpack.config.mjs">
     <div class="docs-code-header"><h3>webpack.config.mjs</h3></div>
