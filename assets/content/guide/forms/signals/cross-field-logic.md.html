@@ -228,7 +228,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>The <code>stateOf()</code> call returns the other field's <a href="api/forms/signals/FieldState">field state</a>, giving you access to signals like <code>invalid()</code>, <code>touched()</code>, and <code>dirty()</code>. Because these are signals, the rule re-evaluates whenever the password field's validity changes.</p>
-<p>WARNING: Be careful not to read state which depends on your field's validation, as that creates a circular loop. For example, a validator which checks whether the parent field is valid will create an infinite loop because the parent's validity depends on its children's validity (which includes your validator).</p>
+<p>警告：注意不要读取依赖于字段验证的状态，因为那会形成循环。例如，检查父字段是否有效的验证器会造成无限循环，因为父字段的有效性取决于其子字段的有效性（其中包含你的验证器）。</p>
 
   <h2 id="using-validatetree">
     <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="Link to Using validateTree">Using validateTree</a>

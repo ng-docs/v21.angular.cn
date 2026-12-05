@@ -12,15 +12,10 @@
   </div>
     </header>
     <p>服务是一个宽泛的类别，涵盖应用程序需要的任何值、函数或功能。服务通常是一个具有明确且定义良好用途的类。组件是可与依赖注入（DI）一起使用的一种类。</p>
-<p>Angular distinguishes components from services to improve modularity and reusability.
-By separating a component's view-related features from other types of processing, you can keep your component classes lean and efficient.</p>
-<p>Ideally, your component's responsibility is to enable the user experience and nothing more.
-A component should present properties and methods for data binding, to mediate between the view (rendered by the template) and the application logic (which often includes some notion of a model).</p>
-<p>You can delegate tasks from a component to services, such as fetching data from a server, validating user input, or logging to the console.
-By defining such tasks in an injectable service class, you make those capabilities available to any component.
-You can also make your application more adaptable by configuring different providers for the same type of service based on different circumstances.</p>
-<p>Angular does not strictly enforce these principles.
-Angular helps you follow these principles by making it easy to organize your application logic into services and make those services available to components through DI.</p>
+<p>Angular 区分组件与服务以提高模块化和可复用性。通过将组件的视图相关功能与其他类型的处理分离，你可以保持组件类精简高效。</p>
+<p>理想情况下，组件的职责仅仅是支持用户体验。组件应提供用于数据绑定的属性和方法，在视图（由模板渲染）和应用逻辑（通常包含某种模型概念）之间起中介作用。</p>
+<p>你可以将任务从组件委托给服务，例如从服务器获取数据、验证用户输入或记录到控制台。通过在可注入服务类中定义这些任务，你可以使这些能力对任何组件可用。你还可以通过根据不同情况为同一类型的服务配置不同的提供者，使应用更具适应性。</p>
+<p>Angular 并不严格强制这些原则。Angular 通过将应用逻辑组织到服务中并使这些服务可通过 DI 供组件使用，帮助你遵循这些原则。</p>
 
   <h2 id="service-examples">
     <a href="#service-examples" class="docs-anchor" tabindex="-1" aria-label="Link to Service examples">服务范例</a>
